@@ -91,13 +91,8 @@
     </div>
   </div>
 
-  <div style="margin-top:60px;padding-top:30px;border-top:1px solid rgba(38,32,29,.12);display:grid;grid-template-columns:repeat(4,1fr);gap:24px">
-    <sc-for list="{{ stats }}" as="s" hint-placeholder-count="4">
-      <div data-reveal="" style="opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease">
-        <div style="font-family:'Cormorant Garamond',serif;font-weight:700;font-size:40px;line-height:1;color:#26201d">{{ s.n }}</div>
-        <div style="font-size:13.5px;color:#6b615b;margin-top:6px;letter-spacing:.01em">{{ s.label }}</div>
-      </div>
-    </sc-for>
+  <div style="margin-top:60px;padding-top:30px;border-top:1px solid rgba(38,32,29,.12)">
+    <div data-reveal="" style="opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease;font-size:13.5px;color:#6b615b;letter-spacing:.01em">Supporting facts to be added here</div>
   </div>
 </section>
 
@@ -186,13 +181,8 @@
         <h2 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:46px;line-height:1.05;margin:14px 0 0">City-topping scores.<br>National institutes.</h2>
         <p style="font-size:16px;line-height:1.62;color:#c9c1ba;margin:20px 0 0;max-width:420px">Through the MINDS competitive track, our students consistently place into the IITs, NITs and top medical colleges — with coaching aligned to IIT-JEE, NEET and Olympiad patterns.</p>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:20px">
-        <sc-for list="{{ results }}" as="r" hint-placeholder-count="4">
-          <div data-reveal="" data-card="" data-spot="rgba(255,255,255,.12)" style="opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease;border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:26px 24px;background:rgba(255,255,255,.03)">
-            <div style="font-family:'Cormorant Garamond',serif;font-weight:700;font-size:44px;line-height:1;color:#e8541b">{{ r.n }}</div>
-            <div style="font-size:14px;color:#c9c1ba;margin-top:9px;line-height:1.45">{{ r.label }}</div>
-          </div>
-        </sc-for>
+      <div>
+        <div data-reveal="" style="opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease;font-size:14px;color:#c9c1ba;line-height:1.45">Supporting facts to be added here</div>
       </div>
     </div>
   </div>
@@ -243,7 +233,6 @@
         <div style="font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8a7d75;margin-bottom:14px">Schools</div>
         <div style="display:flex;flex-direction:column;gap:9px;font-size:14px">
           <a href="montessori-indus.html" style="align-self:flex-start;padding-bottom:2px;background-image:linear-gradient(#e8541b,#e8541b);background-repeat:no-repeat;background-position:left bottom;background-size:0% 1.5px;transition:background-size .3s ease,color .2s ease" style-hover="color:#fff;background-size:100% 1.5px">Montessori Indus</a>
-          <a href="montessori-indus.html#minds" style="align-self:flex-start;padding-bottom:2px;background-image:linear-gradient(#e8541b,#e8541b);background-repeat:no-repeat;background-position:left bottom;background-size:0% 1.5px;transition:background-size .3s ease,color .2s ease" style-hover="color:#fff;background-size:100% 1.5px">Indus · MINDS</a>
           <a href="monte-international.html" style="align-self:flex-start;padding-bottom:2px;background-image:linear-gradient(#e8541b,#e8541b);background-repeat:no-repeat;background-position:left bottom;background-size:0% 1.5px;transition:background-size .3s ease,color .2s ease" style-hover="color:#fff;background-size:100% 1.5px">Monté International</a>
         </div>
       </div>
@@ -419,19 +408,7 @@ class Component extends DCLogic {
     const M = "";
     return {
       navRef: (el) => { this._navEl = el; },
-      stats: [
-        { n: "1972", label: "Founded in Kurnool" },
-        { n: "2", label: "Schools in the group" },
-        { n: "30-acre", label: "Residential campus" },
-        { n: "IIT · NEET", label: "Competitive tracks" },
-      ],
-      timeline: [
-        { y: "1972", t: "Smt. Kalyanamma opens a Montessori classroom with just twelve children in a rented building." },
-        { y: "1976", t: "The first parent branch is established at Vidyanagar, Kurnool." },
-        { y: "1991", t: "The Montessori Indus residential campus opens, anchoring the group in Kurnool." },
-        { y: "2019", t: "Monté International School launches on NH-44 with Cambridge & CBSE pathways." },
-        { y: "Today", t: "Two schools — Indus, with its elite MINDS competitive track, and Monté International — carry the legacy forward across Rayalaseema." },
-      ],
+      timeline: [],
       schools: [
         { tag: "01", accent: this.props.indusColor ?? "#a51915", ink: "#fff", ink2: this.props.indusColor ?? "#a51915", page: "montessori-indus.html", kicker: "The Original · Residential · MINDS", name: "Montessori Indus School", short: "The founding residential campus — a large green estate with multiple curricula, every amenity, and the elite MINDS 11th & 12th IIT/NEET track.", imgLabel: "indus campus — photo" },
         { tag: "02", accent: this.props.monteColor ?? "#17235c", ink: this.props.monteAccent ?? "#f6c500", ink2: this.props.monteAccent ?? "#c79a12", page: "monte-international.html", kicker: "The International School", name: "Monté International School", short: "Cambridge IGCSE and CBSE pathways, co-educational and semi-residential — shaping the global citizens of tomorrow.", imgLabel: "monté campus — photo" },
@@ -443,12 +420,6 @@ class Component extends DCLogic {
         { icon: "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==", title: "Residential Care", desc: "Separate, highly secure boys' and girls' hostel blocks with balanced daily routines." },
         { icon: "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==", title: "Communication Skills", desc: "Structured training that builds confident speakers, writers and collaborators." },
         { icon: "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==", title: "Achievements", desc: "City-topping results, olympiads and a proud record across boards and entrances." },
-      ],
-      results: [
-        { n: "IITs", label: "Selections into the Indian Institutes of Technology" },
-        { n: "NITs", label: "Placements into National Institutes of Technology" },
-        { n: "NEET", label: "Medical-college admissions through NEET" },
-        { n: "50 yrs", label: "Of city-topping results in Rayalaseema" },
       ],
       form: this.state.form,
       onName: set("name"),

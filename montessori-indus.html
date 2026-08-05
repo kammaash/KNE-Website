@@ -23,11 +23,24 @@
   img{display:block;max-width:100%}
   @keyframes riseIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
   @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes loaderPop{0%{transform:scale(.82);opacity:0}55%{transform:scale(1.04);opacity:1}100%{transform:scale(1);opacity:1}}
+  @keyframes loaderBar{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+  @keyframes wordFloat{from{opacity:0;letter-spacing:.04em}to{opacity:1;letter-spacing:.16em}}
 </style>
 <script src="cursor.js"></script>
 </helmet>
 
 <div style="max-width:100%;overflow:hidden">
+
+<!-- LOADING SCREEN -->
+<div ref="{{ loaderRef }}" style="position:fixed;inset:0;z-index:9998;background:#a51915;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:opacity .6s ease">
+  <div style="position:absolute;inset:0;background:radial-gradient(120% 90% at 85% 10%,rgba(232,84,27,.55),transparent 60%)"></div>
+  <span style="position:relative;display:block;width:112px;height:112px;background:#fff;border:4px solid #e8541b;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.35);animation:loaderPop .9s cubic-bezier(.2,.8,.2,1) both"></span>
+  <div style="position:relative;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:30px;color:#fff;text-transform:uppercase;text-align:center;max-width:90vw;line-height:1.3;animation:wordFloat .9s ease .25s both">Montessori Indus School</div>
+  <div style="position:relative;width:180px;height:4px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden">
+    <div style="height:100%;background:#e8541b;transform-origin:left;animation:loaderBar 1.15s cubic-bezier(.4,0,.2,1) .1s both"></div>
+  </div>
+</div>
 
 <!-- NAV -->
 <header ref="{{ navRef }}" style="position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(38,32,29,.1);transition:box-shadow .3s ease">
@@ -56,13 +69,8 @@
       <div style="font-family:'Space Mono',monospace;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:#ffd9c4;animation:fadeIn .8s ease both">The Original · The Flagship</div>
       <h1 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:66px;line-height:1.02;margin:16px 0 0;animation:riseIn .9s ease both">Where the Montessori<br>journey began.</h1>
       <p style="max-width:500px;font-size:18px;line-height:1.62;color:#f4ddd2;margin:22px 0 0;animation:riseIn .9s ease .1s both">The founding residential campus of the group — a large green estate on NH-44 where the renowned Montessori method meets every amenity a full childhood needs, from smart labs to secure hostels.</p>
-      <div style="display:flex;gap:26px;margin-top:34px;animation:riseIn .9s ease .2s both">
-        <sc-for list="{{ heroStats }}" as="h" hint-placeholder-count="3">
-          <div>
-            <div style="font-family:'Cormorant Garamond',serif;font-weight:700;font-size:34px;line-height:1;color:#fff">{{ h.n }}</div>
-            <div style="font-size:12px;color:#f0cdbf;margin-top:4px">{{ h.label }}</div>
-          </div>
-        </sc-for>
+      <div style="margin-top:34px;animation:riseIn .9s ease .2s both">
+        <div style="font-size:12px;color:#f0cdbf">Supporting facts to be added here</div>
       </div>
       <div style="margin-top:34px;animation:riseIn .9s ease .3s both">
         <a href="#admissions" style="background:#fff;color:#a51915;padding:14px 28px;border-radius:999px;font-weight:700;font-size:15px" style-hover="background:#ffd9c4">Enquire about admission →</a>
@@ -115,13 +123,8 @@
         <p style="max-width:500px;font-size:17px;line-height:1.64;color:#cfc6bd;margin:16px 0 0">Run in collaboration with national bodies like Aakash Medical and IIT-JEE Foundations, the track is recognised across Rayalaseema for city-topping scores and placements into IITs, NITs and top medical colleges.</p>
       </div>
       <div style="display:flex;flex-direction:column;gap:18px">
-        <div style="display:flex;gap:26px">
-          <sc-for list="{{ mindsStats }}" as="h" hint-placeholder-count="3">
-            <div>
-              <div style="font-family:'Cormorant Garamond',serif;font-weight:700;font-size:32px;line-height:1;color:#e8724f">{{ h.n }}</div>
-              <div style="font-size:12px;color:#a89e94;margin-top:4px">{{ h.label }}</div>
-            </div>
-          </sc-for>
+        <div>
+          <div style="font-size:12px;color:#a89e94">Supporting facts to be added here</div>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px">
           <sc-for list="{{ mindsPrograms }}" as="p" hint-placeholder-count="6">
@@ -140,13 +143,8 @@
         <h3 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:32px;margin:0;color:#fff">A proven track record</h3>
         <p style="max-width:360px;font-size:14px;line-height:1.6;color:#a89e94">City-topping scores year after year, and admissions into the country's most competitive institutes.</p>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px">
-        <sc-for list="{{ mindsResults }}" as="r" hint-placeholder-count="4">
-          <div data-reveal style="opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:24px 22px;background:rgba(255,255,255,.03)">
-            <div style="font-family:'Cormorant Garamond',serif;font-weight:700;font-size:40px;line-height:1;color:#e8724f">{{ r.n }}</div>
-            <div style="font-size:13px;color:#a89e94;margin-top:8px;line-height:1.45">{{ r.label }}</div>
-          </div>
-        </sc-for>
+      <div>
+        <div data-reveal style="opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease;font-size:13px;color:#a89e94;line-height:1.45">Supporting facts to be added here</div>
       </div>
       <p style="font-size:14px;line-height:1.6;color:#a89e94;margin:26px 0 0;max-width:640px">The MINDS track begins with a school-specific entrance examination assessing mathematical, analytical and logical reasoning, across MPC (IIT-JEE focus) and BiPC (NEET focus) streams. Mention MINDS in the enquiry form below to register interest.</p>
     </div>
@@ -227,15 +225,21 @@ class Component extends DCLogic {
     this._io = io;
     const nav = this._navEl;
     if (nav) { this._onScroll = () => { nav.style.boxShadow = window.scrollY > 12 ? "0 8px 30px rgba(38,32,29,.09)" : "none"; }; window.addEventListener("scroll", this._onScroll, { passive: true }); }
+
+    // loading screen fade-out
+    const loader = this._loaderEl;
+    if (loader) {
+      this._t1 = setTimeout(() => { loader.style.opacity = "0"; }, 1250);
+      this._t2 = setTimeout(() => { loader.style.display = "none"; }, 1900);
+    }
   }
-  componentWillUnmount() { if (this._io) this._io.disconnect(); if (this._onScroll) window.removeEventListener("scroll", this._onScroll); }
+  componentWillUnmount() { if (this._io) this._io.disconnect(); if (this._onScroll) window.removeEventListener("scroll", this._onScroll); clearTimeout(this._t1); clearTimeout(this._t2); }
 
   renderVals() {
     const set = (k) => (e) => this.setState({ form: { ...this.state.form, [k]: e.target.value } });
     return {
       navRef: (el) => { this._navEl = el; },
-      heroStats: [ { n: "30-acre", label: "Green campus" }, { n: "880+", label: "Boarders" }, { n: "CBSE", label: "Affiliation" } ],
-      mindsStats: [ { n: "IIT-JEE", label: "+ NEET focus" }, { n: "Class 11–12", label: "MPC · BiPC" }, { n: "NTA", label: "Mock frameworks" } ],
+      loaderRef: (el) => { this._loaderEl = el; },
       mindsPrograms: [
         { title: "Differentiated Speed Tracks", desc: "Students grouped by capacity and problem-solving pace, not a rigid uniform standard." },
         { title: "Integrated Coaching", desc: "Specialised modules with Aakash Medical and IIT-JEE Foundations, aligned to live exam patterns." },
@@ -243,12 +247,6 @@ class Component extends DCLogic {
         { title: "Detailed Analytics", desc: "Performance tracked to surface weak chapters, concept gaps and time-management issues early." },
         { title: "Modern Science Labs", desc: "Premium, updated labs for hands-on work reinforcing physics and chemistry modules." },
         { title: "Balanced Well-being", desc: "Mandatory sport and green campus life to manage burnout through a demanding curriculum." },
-      ],
-      mindsResults: [
-        { n: "IITs", label: "Selections into the IITs" },
-        { n: "NITs", label: "Placements into NITs" },
-        { n: "NEET", label: "Medical-college admissions" },
-        { n: "50 yrs", label: "Of city-topping results" },
       ],
       programs: [
         { title: "Montessori Pedagogy", desc: "A student-centric method building independence, curiosity and critical thinking from the earliest years." },
