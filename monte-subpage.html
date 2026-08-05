@@ -30,7 +30,6 @@
 
 <div style="max-width:100%;overflow:hidden">
 
-<!-- TOP BAR -->
 <div style="background:#fff;border-bottom:1px solid #eef0f6">
   <div style="max-width:1280px;margin:0 auto;padding:16px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px">
     <a href="monte-international.html#top" style="display:flex;align-items:center;gap:18px">
@@ -49,7 +48,6 @@
   </div>
 </div>
 
-<!-- YELLOW NAV WITH DROPDOWNS -->
 <header style="position:sticky;top:0;z-index:60;background:#f6c500;box-shadow:0 2px 10px rgba(23,35,92,.12)">
   <nav style="max-width:1280px;margin:0 auto;padding:0 12px;display:flex;align-items:stretch;flex-wrap:wrap">
     <sc-for list="{{ menus }}" as="m" hint-placeholder-count="11">
@@ -67,7 +65,6 @@
   </nav>
 </header>
 
-<!-- PAGE HERO / BREADCRUMB -->
 <section style="background:#17235c;color:#fff">
   <div style="max-width:1280px;margin:0 auto;padding:46px 28px 50px">
     <div style="font-family:'Quicksand',sans-serif;font-weight:600;font-size:13.5px;color:#f6c500;display:flex;gap:9px;align-items:center;flex-wrap:wrap">
@@ -82,7 +79,6 @@
   </div>
 </section>
 
-<!-- CONTENT -->
 <section style="max-width:1280px;margin:0 auto;padding:56px 28px 70px">
   <div style="display:grid;grid-template-columns:1fr;gap:0;max-width:820px">
     <sc-for list="{{ blocks }}" as="b" hint-placeholder-count="3">
@@ -123,7 +119,6 @@
       </div>
     </sc-for>
 
-    <!-- CTA -->
     <div style="margin-top:44px;display:flex;gap:12px;flex-wrap:wrap">
       <a href="monte-international.html#admissions" style="background:#17235c;color:#fff;padding:13px 26px;border-radius:8px;font-family:'Quicksand',sans-serif;font-weight:700;font-size:14.5px" style-hover="background:#0f1a49">Enquire about admission →</a>
       <a href="{{ current.parentHref }}" style="background:#f6c500;color:#17235c;padding:13px 24px;border-radius:8px;font-family:'Quicksand',sans-serif;font-weight:700;font-size:14.5px" style-hover="background:#e0a30d">Back to {{ current.parent }}</a>
@@ -131,7 +126,6 @@
   </div>
 </section>
 
-<!-- FOOTER -->
 <footer style="background:#0f1a49;color:#c8cee6">
   <div style="max-width:1280px;margin:0 auto;padding:52px 28px 30px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;align-items:center">
     <a href="monte-international.html#top" style="display:flex;align-items:center;gap:14px">
@@ -166,7 +160,6 @@ class Component extends DCLogic {
 
   renderVals() {
     const MI = "monte-international.html";
-    // ---- nav menu structure (minor items => this file's hashes) ----
     const rawMenus = [
       { label: "Home", href: MI + "#top", items: [] },
       { label: "About", href: MI + "#about", items: [
@@ -198,7 +191,6 @@ class Component extends DCLogic {
       items: m.items.map(([label, key]) => ({ label, href: "#" + key, color: key === route ? "#17235c" : "#26305a" })),
     }));
 
-    // ---- content map ----
     const P = (parent, parentKey, title, intro, blocks) => ({ parent, parentHref: MI + parentKey, title, intro, blocks });
     const pages = {
       "core-values": P("About", "#about", "Core Values", "Empathy, respect and discipline — the three pillars behind every classroom, playground and interaction at Monté.", [
@@ -336,7 +328,6 @@ class Component extends DCLogic {
     ]);
     const current = pages[route] || fallback;
 
-    // normalize blocks to flagged form
     let k = 0;
     const blocks = [];
     current.blocks.forEach((b) => {

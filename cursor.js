@@ -3,7 +3,6 @@
   var LIGHT_INK = "#f4f7ff";
   var current = null;
 
-  // Parse a computed background-color string into [r,g,b], or null if fully transparent.
   function parseRGB(str) {
     var m = str && str.match(/rgba?\(([^)]+)\)/);
     if (!m) return null;
@@ -12,8 +11,6 @@
     return p;
   }
 
-  // Walk up from the element under (x,y) to the first opaque background and
-  // report whether it's a dark region (e.g. the navy sections) by luminance.
   function isDarkAt(x, y) {
     var el = document.elementFromPoint(x, y), depth = 0;
     while (el && depth < 14) {
@@ -120,8 +117,6 @@
       root.appendChild(pen);
       var penLast = null, writing = false;
       step = function () {
-        // Sample the region under the cursor (throttled) so ink/dot stay
-        // visible over dark navy sections by switching to a light ink.
         if (performance.now() - darkAt > 90) {
           darkAt = performance.now();
           onDark = isDarkAt(mx, my);
@@ -161,8 +156,6 @@
         }
       };
     } else {
-      // "Dot" — a single dot that tracks the pointer precisely, grows over
-      // interactive elements, and recolors to light ink over dark navy regions.
       var dotCur = document.createElement("div");
       dotCur.style.cssText = "position:absolute;top:0;left:0;width:10px;height:10px;margin:-5px 0 0 -5px;background:" + NAVY + ";border-radius:50%;transition:background .15s ease";
       root.append(dotCur);
@@ -187,8 +180,6 @@
     get: function () {
       try {
         var v = localStorage.getItem("monteCursor");
-        // Only two styles remain (plus Native for touch); map anything else
-        // — including legacy "Ring + dot"/"Soft glow"/"Invert lens" — to default.
         return (v === "Dot" || v === "Native") ? v : "Pen (ink)";
       } catch (e) { return "Pen (ink)"; }
     },
