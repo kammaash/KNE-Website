@@ -13,50 +13,49 @@
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;1,500&amp;family=Open+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;background:#ffffff;color:#26305a;font-family:"Nunito",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  body{margin:0;background:#ffffff;color:#2B2B2B;font-family:"Open Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
   a{color:inherit;text-decoration:none}
-  h1,h2,h3,h4{font-family:"Quicksand",system-ui,sans-serif}
-  ::selection{background:#17235c;color:#f6c500}
+  h1,h2,h3,h4{font-family:"Montserrat",system-ui,sans-serif}
+  ::selection{background:#0C0F46;color:#F6CF39}
   img{display:block;max-width:100%}
   @keyframes riseIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
   @keyframes ddIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 </style>
-<script src="cursor.js"></script>
 </helmet>
 
 <div style="max-width:100%;overflow:hidden">
 
-<div style="background:#fff;border-bottom:1px solid #eef0f6">
+<div style="background:#fff;border-bottom:1px solid #EEF0F5">
   <div style="max-width:1280px;margin:0 auto;padding:16px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px">
     <a href="monte-international.html#top" style="display:flex;align-items:center;gap:18px">
       <span style="display:block;line-height:0">
         <img src="assets/monte-logo.png" alt="Monté International School" style="height:74px;width:auto;display:block">
       </span>
       <span style="display:flex;flex-direction:column;line-height:1.15">
-        <span style="font-family:'Quicksand',sans-serif;font-weight:700;font-size:24px;letter-spacing:.06em;color:#17235c;text-transform:uppercase">Monté International School</span>
-        <span style="font-family:'Nunito',sans-serif;font-size:15px;color:#5b6178;margin-top:4px">Help the child to help himself</span>
+        <span style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:22.6px;letter-spacing:.06em;color:#0C0F46;text-transform:uppercase">Monté International School</span>
+        <span style="font-family:'Open Sans',sans-serif;font-size:15px;color:#5b6178;margin-top:4px">Help the child to help oneself</span>
       </span>
     </a>
     <div style="text-align:right">
       <div style="font-size:14px;color:#5b6178">Don't hesitate to call</div>
-      <a href="tel:+918886637308" style="font-family:'Quicksand',sans-serif;font-weight:700;font-size:22px;color:#17235c">+91 8886637308</a>
+      <a href="tel:+918886637308" style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:20.7px;color:#0C0F46">+91 8886637308</a>
     </div>
   </div>
 </div>
 
-<header style="position:sticky;top:0;z-index:60;background:#f6c500;box-shadow:0 2px 10px rgba(23,35,92,.12)">
+<header style="position:sticky;top:0;z-index:60;background:#F6CF39;box-shadow:0 2px 10px rgba(23,35,92,.12)">
   <nav style="max-width:1280px;margin:0 auto;padding:0 12px;display:flex;align-items:stretch;flex-wrap:wrap">
     <sc-for list="{{ menus }}" as="m" hint-placeholder-count="11">
       <div onMouseEnter="{{ m.open }}" onMouseLeave="{{ closeMenu }}" style="position:relative">
-        <a href="{{ m.href }}" style="display:flex;align-items:center;gap:6px;height:52px;padding:0 15px;font-family:'Quicksand',sans-serif;font-weight:600;font-size:14.5px;color:#17235c" style-hover="background:rgba(23,35,92,.1)">{{ m.label }}<sc-if value="{{ m.hasItems }}" hint-placeholder-val="{{ true }}"><span style="font-size:9px;opacity:.7">▾</span></sc-if></a>
+        <a href="{{ m.href }}" style="display:flex;align-items:center;gap:6px;height:52px;padding:0 15px;font-family:'Montserrat',sans-serif;font-weight:600;font-size:13.6px;color:#0C0F46" style-hover="background:rgba(23,35,92,.1)">{{ m.label }}<sc-if value="{{ m.hasItems }}" hint-placeholder-val="{{ true }}"><span style="font-size:9px;opacity:.7">▾</span></sc-if></a>
         <sc-if value="{{ m.isOpen }}" hint-placeholder-val="{{ false }}">
-          <div style="position:absolute;top:52px;left:0;min-width:230px;background:#fff;border:1px solid #eef0f6;border-top:3px solid #f6c500;border-radius:0 0 10px 10px;box-shadow:0 18px 40px rgba(23,35,92,.18);padding:8px;z-index:70;animation:ddIn .16s ease both">
+          <div style="position:absolute;top:52px;left:0;min-width:230px;background:#fff;border:1px solid #EEF0F5;border-top:3px solid #F6CF39;border-radius:0 0 10px 10px;box-shadow:0 18px 40px rgba(23,35,92,.18);padding:8px;z-index:70;animation:ddIn .16s ease both">
             <sc-for list="{{ m.items }}" as="it" hint-placeholder-count="4">
-              <a href="{{ it.href }}" style="display:block;padding:10px 14px;border-radius:8px;font-family:'Nunito',sans-serif;font-size:14px;font-weight:600;color:{{ it.color }}" style-hover="background:#fbf3d0;color:#17235c">{{ it.label }}</a>
+              <a href="{{ it.href }}" style="display:block;padding:10px 14px;border-radius:8px;font-family:'Open Sans',sans-serif;font-size:14px;font-weight:600;color:{{ it.color }}" style-hover="background:#FFF9E8;color:#0C0F46">{{ it.label }}</a>
             </sc-for>
           </div>
         </sc-if>
@@ -65,16 +64,16 @@
   </nav>
 </header>
 
-<section style="background:#17235c;color:#fff">
+<section style="background:#0C0F46;color:#fff">
   <div style="max-width:1280px;margin:0 auto;padding:46px 28px 50px">
-    <div style="font-family:'Quicksand',sans-serif;font-weight:600;font-size:13.5px;color:#f6c500;display:flex;gap:9px;align-items:center;flex-wrap:wrap">
+    <div style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:12.7px;color:#F6CF39;display:flex;gap:9px;align-items:center;flex-wrap:wrap">
       <a href="monte-international.html#top" style="opacity:.85" style-hover="opacity:1">Home</a>
       <span style="opacity:.5">/</span>
       <span style="color:#c8cee6">{{ current.parent }}</span>
       <span style="opacity:.5">/</span>
       <span style="color:#fff">{{ current.title }}</span>
     </div>
-    <h1 style="font-family:'Quicksand',sans-serif;font-weight:700;font-size:44px;line-height:1.1;margin:16px 0 0">{{ current.title }}</h1>
+    <h1 style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:41.4px;line-height:1.1;margin:16px 0 0">{{ current.title }}</h1>
     <p style="font-size:17px;line-height:1.65;color:#c8cee6;margin:14px 0 0;max-width:680px">{{ current.intro }}</p>
   </div>
 </section>
@@ -84,7 +83,7 @@
     <sc-for list="{{ blocks }}" as="b" hint-placeholder-count="3">
       <div key="{{ b.key }}">
         <sc-if value="{{ b.isHeading }}" hint-placeholder-val="{{ false }}">
-          <h2 style="font-family:'Quicksand',sans-serif;font-weight:700;font-size:26px;color:#17235c;margin:34px 0 0">{{ b.text }}</h2>
+          <h2 style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:24.4px;color:#0C0F46;margin:34px 0 0">{{ b.text }}</h2>
         </sc-if>
         <sc-if value="{{ b.isPara }}" hint-placeholder-val="{{ true }}">
           <p style="font-size:17px;line-height:1.72;color:#3f4870;margin:16px 0 0">{{ b.text }}</p>
@@ -92,27 +91,27 @@
         <sc-if value="{{ b.isList }}" hint-placeholder-val="{{ false }}">
           <div style="display:flex;flex-direction:column;gap:12px;margin:18px 0 0">
             <sc-for list="{{ b.items }}" as="li" hint-placeholder-count="4">
-              <div style="display:flex;gap:13px;align-items:flex-start;background:#f6f8fd;border:1px solid #e7ebf5;border-radius:12px;padding:16px 18px">
-                <span style="flex:none;width:9px;height:9px;border-radius:50%;background:#f6c500;margin-top:7px"></span>
-                <div style="font-size:15.5px;line-height:1.55;color:#2f3a63"><strong style="color:#17235c">{{ li.h }}</strong>{{ li.sep }}{{ li.d }}</div>
+              <div style="display:flex;gap:13px;align-items:flex-start;background:#F7F8FB;border:1px solid #EEF0F5;border-radius:12px;padding:16px 18px">
+                <span style="flex:none;width:9px;height:9px;border-radius:50%;background:#F6CF39;margin-top:7px"></span>
+                <div style="font-size:15.5px;line-height:1.55;color:#2f3a63"><strong style="color:#0C0F46">{{ li.h }}</strong>{{ li.sep }}{{ li.d }}</div>
               </div>
             </sc-for>
           </div>
         </sc-if>
         <sc-if value="{{ b.isGallery }}" hint-placeholder-val="{{ false }}">
           <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 0">
-            <div style="aspect-ratio:4/3;border-radius:12px;background:repeating-linear-gradient(45deg,#eef1f9 0 13px,#e6eaf5 13px 26px);border:1px solid #e7ebf5"></div>
-            <div style="aspect-ratio:4/3;border-radius:12px;background:repeating-linear-gradient(45deg,#eef1f9 0 13px,#e6eaf5 13px 26px);border:1px solid #e7ebf5"></div>
-            <div style="aspect-ratio:4/3;border-radius:12px;background:repeating-linear-gradient(45deg,#eef1f9 0 13px,#e6eaf5 13px 26px);border:1px solid #e7ebf5"></div>
-            <div style="aspect-ratio:4/3;border-radius:12px;background:repeating-linear-gradient(45deg,#eef1f9 0 13px,#e6eaf5 13px 26px);border:1px solid #e7ebf5"></div>
-            <div style="aspect-ratio:4/3;border-radius:12px;background:repeating-linear-gradient(45deg,#eef1f9 0 13px,#e6eaf5 13px 26px);border:1px solid #e7ebf5"></div>
-            <div style="aspect-ratio:4/3;border-radius:12px;background:repeating-linear-gradient(45deg,#eef1f9 0 13px,#e6eaf5 13px 26px);border:1px solid #e7ebf5"></div>
+            <div style="aspect-ratio:4/3;border-radius:12px;background:repeating-linear-gradient(45deg,#EEF0F5 0 13px,#EEF0F5 13px 26px);border:1px solid #EEF0F5"></div>
+            <div style="aspect-ratio:4/3;border-radius:12px;background:repeating-linear-gradient(45deg,#EEF0F5 0 13px,#EEF0F5 13px 26px);border:1px solid #EEF0F5"></div>
+            <div style="aspect-ratio:4/3;border-radius:12px;background:repeating-linear-gradient(45deg,#EEF0F5 0 13px,#EEF0F5 13px 26px);border:1px solid #EEF0F5"></div>
+            <div style="aspect-ratio:4/3;border-radius:12px;background:repeating-linear-gradient(45deg,#EEF0F5 0 13px,#EEF0F5 13px 26px);border:1px solid #EEF0F5"></div>
+            <div style="aspect-ratio:4/3;border-radius:12px;background:repeating-linear-gradient(45deg,#EEF0F5 0 13px,#EEF0F5 13px 26px);border:1px solid #EEF0F5"></div>
+            <div style="aspect-ratio:4/3;border-radius:12px;background:repeating-linear-gradient(45deg,#EEF0F5 0 13px,#EEF0F5 13px 26px);border:1px solid #EEF0F5"></div>
           </div>
-          <div style="font-family:'Quicksand',sans-serif;font-weight:600;font-size:13px;color:#e0a30d;margin-top:12px">photos coming soon — share your images and we'll add them</div>
+          <div style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:12.2px;color:#0C0F46;margin-top:12px">photos coming soon — share your images and we'll add them</div>
         </sc-if>
         <sc-if value="{{ b.isNote }}" hint-placeholder-val="{{ false }}">
-          <div style="background:#fbf3d0;border:1px solid #f0e2a6;border-radius:14px;padding:22px 24px;margin:22px 0 0">
-            <div style="font-family:'Quicksand',sans-serif;font-weight:700;font-size:15px;color:#17235c">{{ b.text }}</div>
+          <div style="background:#FFF9E8;border:1px solid #E8D073;border-radius:14px;padding:22px 24px;margin:22px 0 0">
+            <div style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:14.1px;color:#0C0F46">{{ b.text }}</div>
             <div style="font-size:14.5px;color:#5b6178;margin-top:6px">{{ b.sub }}</div>
           </div>
         </sc-if>
@@ -120,24 +119,24 @@
     </sc-for>
 
     <div style="margin-top:44px;display:flex;gap:12px;flex-wrap:wrap">
-      <a href="monte-international.html#admissions" style="background:#17235c;color:#fff;padding:13px 26px;border-radius:8px;font-family:'Quicksand',sans-serif;font-weight:700;font-size:14.5px" style-hover="background:#0f1a49">Enquire about admission →</a>
-      <a href="{{ current.parentHref }}" style="background:#f6c500;color:#17235c;padding:13px 24px;border-radius:8px;font-family:'Quicksand',sans-serif;font-weight:700;font-size:14.5px" style-hover="background:#e0a30d">Back to {{ current.parent }}</a>
+      <a href="monte-international.html#admissions" style="background:#0C0F46;color:#fff;padding:13px 26px;border-radius:8px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:13.6px" style-hover="background:#080A33">Enquire about admission →</a>
+      <a href="{{ current.parentHref }}" style="background:#F6CF39;color:#0C0F46;padding:13px 24px;border-radius:8px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:13.6px" style-hover="background:#F6CF39">Back to {{ current.parent }}</a>
     </div>
   </div>
 </section>
 
-<footer style="background:#0f1a49;color:#c8cee6">
+<footer style="background:#080A33;color:#c8cee6">
   <div style="max-width:1280px;margin:0 auto;padding:52px 28px 30px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;align-items:center">
     <a href="monte-international.html#top" style="display:flex;align-items:center;gap:14px">
-      <span style="display:block;background:#fff;border:3px solid #f6c500;border-radius:8px;padding:3px;line-height:0"><img src="assets/monte-logo.png" alt="Monté" style="height:52px;width:auto;display:block"></span>
-      <span style="font-family:'Quicksand',sans-serif;font-weight:700;font-size:19px;color:#fff">Monté International</span>
+      <span style="display:block;background:#fff;border:3px solid #F6CF39;border-radius:8px;padding:3px;line-height:0"><img src="assets/monte-logo.png" alt="Monté" style="height:52px;width:auto;display:block"></span>
+      <span style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:17.9px;color:#fff">Monté International</span>
     </a>
     <div style="display:flex;gap:22px;font-size:14px;flex-wrap:wrap">
       <a href="monte-international.html#top" style-hover="color:#fff">Home</a>
       <a href="monte-international.html#admissions" style-hover="color:#fff">Admission</a>
-      <a href="index.html" style-hover="color:#fff">Montessori Group</a>
+      <a href="index.html" style-hover="color:#fff">Montessori School</a>
     </div>
-    <span style="font-size:12.5px;color:#7a83a8;font-family:'Quicksand',sans-serif">NH-44, Kallur, Kurnool</span>
+    <span style="font-size:11.8px;color:#7a83a8;font-family:'Montserrat',sans-serif">NH-44, Kallur, Kurnool</span>
   </div>
 </footer>
 
@@ -163,12 +162,12 @@ class Component extends DCLogic {
     const rawMenus = [
       { label: "Home", href: MI + "#top", items: [] },
       { label: "About", href: MI + "#about", items: [
-        ["Core Values", "core-values"], ["Founder's Message", "founders-message"], ["From Principal's Desk", "principals-desk"],
+        ["Core Values", "core-values"], ["From Principal's Desk", "principals-desk"],
         ["Team Monté", "team-monte"], ["Affiliations", "affiliations"], ["Documents", "documents"] ] },
       { label: "School Life", href: "#house", items: [] },
       { label: "Academics", href: MI + "#academics", items: [
         ["Pre-Primary Program", "pre-primary"], ["Cambridge IGCSE", "igcse"],
-        ["CBSE", "cbse"], ["Assessment Policy", "assessment"] ] },
+        ["Assessment Policy", "assessment"] ] },
       { label: "Activities", href: MI + "#life", items: [
         ["School Calendar", "calendar"], ["Co-Curricular Activity", "co-curricular"], ["Physical Education", "physical-education"],
         ["Clubs & Societies", "clubs"], ["Events", "events"] ] },
@@ -188,7 +187,7 @@ class Component extends DCLogic {
     const menus = rawMenus.map((m, i) => ({
       label: m.label, href: m.href, hasItems: m.items.length > 0, isOpen: open === i,
       open: () => this.setState({ openMenu: i }),
-      items: m.items.map(([label, key]) => ({ label, href: "#" + key, color: key === route ? "#17235c" : "#26305a" })),
+      items: m.items.map(([label, key]) => ({ label, href: "#" + key, color: key === route ? "#0C0F46" : "#2B2B2B" })),
     }));
 
     const P = (parent, parentKey, title, intro, blocks) => ({ parent, parentHref: MI + parentKey, title, intro, blocks });
@@ -197,21 +196,16 @@ class Component extends DCLogic {
         { p: "Monté renders a liberal education where the mind flowers without fear. Our values are not posters on a wall; they shape how teachers speak to children, how children treat one another, and how the school engages with families." },
         { list: [["Empathy", "understanding others and acting with kindness."], ["Respect", "for people, property, ideas and the environment."], ["Discipline", "self-direction, focus and follow-through."]] },
       ]),
-      "founders-message": P("About", "#about", "Founder's Message", "A word from the founding vision of the Montessori Group.", [
-        { p: "Our journey began with twelve children and a simple conviction — that every child, given the right environment, will help themselves to learn. Five decades on, that belief still guides everything we do at Monté." },
-        { p: "We invite you to visit our campus, meet our teachers, and see how a value-based, child-centred education prepares your child not just for examinations, but for a meaningful and productive life." },
-        { note: "Full message & founder's portrait", sub: "Send us the founder's photograph and message text and we'll place them here." },
-      ]),
       "principals-desk": P("About", "#about", "From the Principal's Desk", "Leadership notes on learning, character and community at Monté.", [
         { p: "At Monté, academic rigour and genuine care go hand in hand. Our role is to create a happy, progressive journey where children are actively involved in their own learning and connected to the world outside the classroom." },
         { note: "Principal's message & photo", sub: "Share the principal's note and portrait to complete this page." },
       ]),
       "team-monte": P("About", "#about", "Team Monté", "The educators and staff who make Monté a home away from home.", [
-        { p: "Our faculty bring together experience across the Cambridge and CBSE curricula, early-childhood education, sport, the arts and pastoral care." },
+        { p: "Our faculty bring together experience across the Cambridge curriculum, early-childhood education, sport, the arts and pastoral care." },
         { gallery: true },
       ]),
       "affiliations": P("About", "#about", "Affiliations", "Recognitions and curriculum affiliations that underpin a Monté education.", [
-        { list: [["Cambridge Assessment International Education", "for the IGCSE pathway."], ["CBSE", "for the national curriculum stream."], ["K.N. Educational Society", "the governing society of the Montessori Group."]] },
+        { list: [["Cambridge Assessment International Education", "for kindergarten to Grade 12, including IGCSE."]] },
         { note: "Affiliation certificates", sub: "Upload the affiliation documents and we'll link them here." },
       ]),
       "documents": P("About", "#about", "Documents", "Mandatory public disclosure and school documents.", [
@@ -229,9 +223,6 @@ class Component extends DCLogic {
       "igcse": P("Academics", "#academics", "Cambridge IGCSE", "An internationally recognised curriculum with a global perspective.", [
         { p: "The Cambridge IGCSE pathway emphasises skill-based learning, critical analysis and a global perspective, preparing students for higher education anywhere in the world." },
         { list: [["Breadth", "a wide range of subject choices."], ["Skills", "analysis, application and enquiry over rote learning."], ["Recognition", "accepted by universities worldwide."]] },
-      ]),
-      "cbse": P("Academics", "#academics", "CBSE", "A structured, comprehensive national curriculum.", [
-        { p: "The CBSE stream follows national educational standards, focusing on holistic development through academics, co-curricular activities and continuous assessment." },
       ]),
       "assessment": P("Academics", "#academics", "Assessment Policy & Schedule", "Continuous, fair evaluation that promotes growth.", [
         { p: "A well-defined framework ensures continuous assessment through formative and summative methods, promoting academic growth and skill development rather than one-off testing." },
@@ -318,7 +309,7 @@ class Component extends DCLogic {
         { note: "Brochure download", sub: "Upload the brochure PDF and we'll add a download button." },
       ]),
       "fee": P("Admission", "#admissions", "School Fee", "Transparent fee information.", [
-        { p: "Fee structures vary by grade and pathway (Pre-Primary, CBSE, Cambridge IGCSE)." },
+        { p: "Fee structures vary by grade and pathway (Pre-Primary to Grade 12)." },
         { note: "Fee schedule", sub: "Share the fee structure and we'll present it clearly here." },
       ]),
     };
