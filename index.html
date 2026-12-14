@@ -22,10 +22,10 @@
   "url": "https://kneducationalsociety.net/",
   "logo": "https://kneducationalsociety.net/assets/kne-logo.png",
   "foundingDate": "2009",
-  "telephone": "+91-88866-37300",
+  "email": "indusexamcorrections@kneducationalsociety.net",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "NH-44, Indus School Lane, Pandipadu / Kallur",
+    "streetAddress": "NH-44, Pandipadu",
     "addressLocality": "Kurnool",
     "addressRegion": "Andhra Pradesh",
     "postalCode": "518002",
@@ -43,6 +43,7 @@ var KNE_INTRO_EVERY_LOAD = true;
 document.documentElement.classList.add("kne-anim");
 try{if(!KNE_INTRO_EVERY_LOAD&&sessionStorage.getItem("kne-intro-seen")==="1")document.documentElement.classList.add("kne-skip");}catch(e){}
 </script>
+<script src="data/schools.js"></script>
 <style>
   html.kne-loading{overflow:hidden}
   html.kne-skip #kne-loader{display:none}
@@ -92,7 +93,8 @@ try{if(!KNE_INTRO_EVERY_LOAD&&sessionStorage.getItem("kne-intro-seen")==="1")doc
 (function () {
   var root = document.documentElement, start = Date.now(), done = false;
   var el = document.getElementById("kne-loader");
-  function heroGo() { root.classList.add("hero-go"); if (window.kneArrow) window.kneArrow(); }
+  /* once the loader is gone the motto plays on its own; the next scroll plays the stats */
+  function heroGo() { root.classList.add("hero-ready", "hero-go"); if (window.kneArrow) window.kneArrow(); }
   if (root.classList.contains("kne-skip")) { if (el) el.remove(); heroGo(); window.kneHideLoader = function () {}; return; }
   try { sessionStorage.setItem("kne-intro-seen", "1"); } catch (e) {}
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -174,7 +176,7 @@ window.addEventListener("load", function () { window.kneArrow(); });
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;family=Caveat:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;family=Caveat:wght@500;600;700&amp;family=Montserrat:ital,wght@0,600;0,700;1,500&amp;family=Poppins:ital,wght@0,500;0,700;1,500&amp;family=Open+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
 <style>
   :root{--radius-sm:6px;--radius-md:16px;--radius-pill:999px;--card-border:#ebe3dc;--card-shadow:0 1px 3px rgba(0,0,0,.04);--card-shadow-hover:0 6px 16px rgba(0,0,0,.07)}
   *{box-sizing:border-box}
@@ -199,6 +201,11 @@ window.addEventListener("load", function () { window.kneArrow(); });
   .lede{font-size:16.5px;line-height:1.65;color:#5a504a;margin:18px 0 0}
   .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
   .reveal.in{opacity:1;transform:none}
+  /* play-once: .fx-now finishes a reveal instantly (no transition); .hero-final pins the motto intro in its end state */
+  .fx-now,.fx-now *{transition:none!important}
+  .tl.tl-settled .dot{animation:none}
+  .hero-final .hero-motto .m1,.hero-final .hero-motto .m2,.hero-final .motto-label,.hero-final .motto-sub{animation:none!important;opacity:1!important;transform:none!important;clip-path:none!important}
+  .hero-final .motto-arrow path{animation:none!important;stroke-dashoffset:0!important}
 
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 28px;border-radius:var(--radius-pill);font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer;font-family:inherit}
   .btn-primary{background:#16294d;color:#fff}
@@ -236,9 +243,7 @@ window.addEventListener("load", function () { window.kneArrow(); });
   .nl-line path{fill:none;stroke:#1C7E1B;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:opacity .15s ease,stroke-dashoffset 0s .15s}
   .nl:hover .nl-line path,.nl:focus-visible .nl-line path,
   html[data-active="about"] .nl[data-sec="about"] .nl-line path,
-  html[data-active="schools"] .nl[data-sec="schools"] .nl-line path,
-  html[data-active="campus"] .nl[data-sec="campus"] .nl-line path,
-  html[data-active="careers"] .nl[data-sec="careers"] .nl-line path{stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset .25s ease-out,opacity 0s}
+  html[data-active="schools"] .nl[data-sec="schools"] .nl-line path{stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset .25s ease-out,opacity 0s}
   .nav-cta{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 22px;border:1.5px solid #16294d;border-radius:var(--radius-pill);color:#16294d;background:transparent;font-size:15px;font-weight:600;line-height:1;transition:background-color .2s ease,color .2s ease}
   .nav-cta:hover,.nav-cta:focus-visible{background:#16294d;color:#fff}
   .cta-t{display:inline-block;transform:translateX(calc((6px + 1em) / 2));transition:transform .2s ease}
@@ -251,9 +256,6 @@ window.addEventListener("load", function () { window.kneArrow(); });
   .burger .i-close,.burger[aria-expanded="true"] .i-open{display:none}
   .burger[aria-expanded="true"] .i-close{display:block}
   .mobile-menu{display:none}
-  .careers{padding-top:84px;padding-bottom:12px}
-  .careers .sec-head{margin-bottom:0}
-  .careers .sec-head p{color:#6b605a;font-size:17px;line-height:1.6;margin:14px 0 0}
   @media (max-width:899px){
     .nav-row{height:64px}
     .brand-logo{--lift:-69px;height:38px}
@@ -274,9 +276,9 @@ window.addEventListener("load", function () { window.kneArrow(); });
   .hero-sticky{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:48px 0 72px}
   .hero-inner{position:relative;z-index:1;width:100%}
   .hero-stats{margin-top:56px}
-  /* desktop + tablet: the hero pins while the stats arrive (tall wrapper, sticky inner screen) */
+  /* desktop + tablet: one full screen; the motto and stats are placed by JS (two scroll steps) */
   @media (min-width:768px) and (prefers-reduced-motion:no-preference){
-    .hero{height:180vh}
+    .hero{height:100vh;height:100svh}
     .hero-sticky{position:sticky;top:0;height:100vh;height:100svh;justify-content:flex-start;padding:0}
     .hero-stage{will-change:transform}
   }
@@ -421,61 +423,180 @@ window.addEventListener("load", function () { window.kneArrow(); });
   .schools{padding-top:80px;padding-bottom:40px}
   .sec-head{text-align:center;max-width:660px;margin:0 auto 46px}
   .sec-head .kicker{justify-content:center}
-  .school-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .school{display:flex;flex-direction:column;border:1px solid var(--card-border);border-radius:var(--radius-md);overflow:hidden;background:#fff;box-shadow:var(--card-shadow);transition:opacity .7s ease,box-shadow .2s ease,transform .2s ease}
-  .school:hover{box-shadow:var(--card-shadow-hover);transform:translateY(-2px)}
-  .school .band{position:relative;padding:28px 28px 26px;color:#fff;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
-  .school .band::after{content:"";position:absolute;right:-60px;bottom:-80px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.08)}
-  .school .mono{width:58px;height:58px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:26px}
-  .school .band img{height:64px;width:auto;align-self:flex-start;object-fit:contain}
-  .school .mono{align-self:flex-start}
-  .school .tagline{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.85;margin-top:22px}
-  .school h3{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:29px;line-height:1.04;margin:6px 0 0}
-  .school .motto{font-size:12.5px;opacity:.85;margin-top:8px;font-style:italic}
+  /* School cards: one template for all three. Each card sets its brand through custom properties. */
+  .school-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+  .school{--hf:'Hanken Grotesk',sans-serif;display:flex;flex-direction:column;border:1px solid var(--card-border);border-radius:var(--radius-md);overflow:hidden;background:#fff;box-shadow:var(--card-shadow);transition:opacity .7s ease,box-shadow .2s ease,transform .25s ease}
+  @supports (grid-template-rows:subgrid){   /* header, description, tiles and buttons share one row each across the three cards */
+    .school-grid{grid-template-rows:repeat(4,auto)}
+    .school{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0}
+  }
+  .school.in:hover{box-shadow:var(--card-shadow-hover);transform:translateY(-3px)}
+  .school .band{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;padding:24px 28px 26px;color:#fff;background:var(--hd);box-shadow:inset 0 -4px 0 var(--ac)}
+  .school .band::after{content:"";position:absolute;right:-72px;top:-72px;width:224px;height:224px;border-radius:50%;background:rgba(255,255,255,.06);z-index:0;pointer-events:none}
+  .school .band > *{position:relative;z-index:1}
+  .school .logo-tile{flex:none;width:112px;height:112px;padding:16px;background:#fff;border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center}
+  .school .logo-tile img{display:block;height:72px;width:auto;max-width:80px;object-fit:contain}
+  .school .eyebrow{margin-top:22px;height:16px;font-family:var(--hf);font-weight:600;font-size:10px;line-height:16px;letter-spacing:.1em;text-transform:uppercase;color:var(--eb);white-space:nowrap}
+  .school h3{margin:8px 0 0;min-height:56px;font-family:var(--hf);font-weight:700;font-size:23px;line-height:28px;color:#fff}
+  .school .tagline{margin-top:8px;height:22px;font-family:var(--hf);font-style:italic;font-weight:500;font-size:15px;line-height:22px;color:#fff;white-space:nowrap}
+  .school .tagline img{display:block;height:22px;width:auto}
+  .school .values{margin-top:2px;height:20px;font-family:var(--hf);font-style:italic;font-weight:500;font-size:13px;line-height:20px;color:#fff;opacity:.85;white-space:nowrap}
+  .school .desc{margin:0;padding:22px 28px 0;min-height:calc(22px + 4 * 24px);font-size:15px;line-height:24px;color:#2B2B2B}
+  .school .facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0;padding:20px 28px 0}
+  .school .fact{min-width:0;background:var(--tile);border-radius:var(--radius-md);padding:12px 14px}
+  .school .fact .k{font-family:'Space Mono',monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--lab)}
+  .school .fact .v{margin-top:4px;font-weight:600;font-size:14.5px;line-height:1.35;color:#2B2B2B;white-space:nowrap}
+  .school .actions{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-top:auto;padding:22px 28px 28px}
+  .school .actions .btn{height:44px;padding:0 20px;font-family:var(--hf);font-weight:600;font-size:14px;border-radius:var(--radius-pill)}
+  .school .actions .btn-primary{background:var(--btn);color:var(--btn-ink)}
+  .school .arr{display:inline-block;transition:transform .2s ease}
+  .school:hover .arr{transform:translateX(4px)}
   .minds-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#F41067;margin-right:7px;vertical-align:1px}
-  .school .body{padding:24px 28px 28px;display:flex;flex-direction:column;flex:1}
-  .school .body > p{font-size:15px;line-height:1.6;color:#5a504a;margin:0}
-  .facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0 0}
-  .fact{background:#faf5f1;border-radius:var(--radius-md);padding:12px 14px}
-  .fact .k{font-family:'Space Mono',monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#8a7d75}
-  .fact .v{font-weight:600;font-size:14.5px;margin-top:4px;line-height:1.35}
-  .school .actions{display:flex;gap:10px;margin-top:auto;padding-top:22px;flex-wrap:wrap}
-  .school .actions .btn{padding:12px 20px;font-size:14px}
+  @media (max-width:1100px){   /* tablet and mobile: one column, same internal order */
+    .school-grid{grid-template-columns:minmax(0,640px);grid-template-rows:none;justify-content:center}
+    .school{display:flex;grid-row:auto}
+    .school .desc{min-height:0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .school,.school .arr{transition:none}
+    .school.in:hover{transform:none}
+    .school:hover .arr{transform:none}
+  }
 
-  .compare{margin-top:26px;border:1px solid var(--card-border);border-radius:var(--radius-md);box-shadow:var(--card-shadow);overflow:hidden}
-  .compare-head{display:grid;grid-template-columns:.9fr 1fr 1fr 1fr;background:#faf5f1;font-weight:700;font-size:13.5px}
-  .compare-head > div,.compare-row > div{padding:14px 20px}
-  .compare-head > div:first-child{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#16294d;font-weight:400;display:flex;align-items:center}
-  .compare-row{display:grid;grid-template-columns:.9fr 1fr 1fr 1fr;border-top:1px solid rgba(38,32,29,.08);font-size:14px;line-height:1.45}
-  .compare-row > div:first-child{color:#6b615b}
-  .ok{display:inline-flex;align-items:center;gap:7px}
-  .ok::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c,#16294d);flex:none}
-  .no{color:#b3a79f}
-  .ok.minds::before{background:#F41067!important}
+  /* "At a glance": a real table, fixed columns (19 / 27 / 27 / 27), every value under its school name */
+  .compare{margin-top:26px;border:1px solid var(--card-border);border-radius:var(--radius-md);box-shadow:var(--card-shadow);overflow:hidden;background:#fff}
+  .compare-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .cmp{width:100%;min-width:680px;border-collapse:collapse;table-layout:fixed;font-variant-numeric:lining-nums tabular-nums}
+  .cmp thead th{width:27%}
+  .cmp thead th:first-child{width:19%}   /* fixed layout takes column widths from the first row (the page runtime drops <colgroup>) */
+  .cmp th,.cmp td{height:64px;padding:0 24px;text-align:left;vertical-align:middle;white-space:nowrap;background:#fff;transition:background-color .15s ease}
+  .cmp thead th{height:auto;padding-top:22px;padding-bottom:22px;vertical-align:baseline;background:#faf5f1;font-weight:600;font-size:14.5px;line-height:19px}
+  .cmp thead th:first-child{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#16294d;font-weight:400}
+  .cmp thead th[data-s]::after{content:"";display:block;width:40px;height:3px;margin-top:8px;border-radius:var(--radius-pill);background:var(--bar)}
+  .cmp tbody tr{border-top:1px solid rgba(38,32,29,.08)}
+  .cmp tbody th{font-weight:400;font-size:14px;color:#8a7d75}
+  .cmp tbody td{font-weight:400;font-size:14.5px;color:#2B2B2B}
+  .cmp tbody tr:hover > *{background:#FBF8F3}
+  .cmp th:first-child{position:sticky;left:0;z-index:1}
+  .cmp th:first-child::after{content:"";position:absolute;top:0;bottom:0;right:-10px;width:10px;pointer-events:none;background:linear-gradient(to right,rgba(38,32,29,.10),rgba(38,32,29,0));opacity:0;transition:opacity .2s ease}
+  .compare-scroll.is-scrolled .cmp th:first-child::after{opacity:1}
+  /* swipe affordance, only while the table is wider than its box (phones): hint above, fade on the right edge, one-time peek */
+  .compare{position:relative}
+  .compare::after{content:"";position:absolute;top:0;right:0;bottom:0;width:44px;pointer-events:none;border-radius:0 var(--radius-md) var(--radius-md) 0;background:linear-gradient(to left,rgba(255,255,255,.95),rgba(255,255,255,0));opacity:0;transition:opacity .25s ease}
+  .compare.can-scroll:not(.at-end)::after{opacity:1}
+  .cmp-hint{display:none;align-items:center;justify-content:flex-end;gap:6px;margin:22px 4px -12px 0;font-family:'Caveat',cursive;font-weight:600;font-size:22px;line-height:1;color:#1C7E1B;transition:opacity .3s ease}
+  .cmp-hint.can-scroll{display:flex}
+  .cmp-hint.used{opacity:0}
+  .cmp-hint-arr{display:inline-block;animation:cmpNudge 1.4s ease-in-out infinite}
+  @keyframes cmpNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+  @media (prefers-reduced-motion:reduce){.cmp-hint-arr{animation:none}}
+  .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
 
-  .campus{padding-top:84px;padding-bottom:84px}
-  .fac-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .fac{background:#faf5f1;border:1px solid var(--card-border);border-radius:var(--radius-md);box-shadow:var(--card-shadow);padding:24px}
-  .fac .ic{width:50px;height:50px;border-radius:var(--radius-sm);background:#fff;border:1px solid rgba(38,32,29,.08);display:flex;align-items:center;justify-content:center;color:#e8541b}
-  .fac .ic svg{width:26px;height:26px}
-  .fac h4{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:22px;margin:16px 0 0}
-  .fac p{font-size:14px;line-height:1.55;color:#6b615b;margin:7px 0 0}
-  .fac .where{margin-top:12px;display:flex;gap:6px;flex-wrap:wrap}
-  .fac .where span{font-size:11px;font-weight:600;padding:4px 9px;border-radius:var(--radius-sm);background:#fff;border:1px solid rgba(38,32,29,.1)}
 
-  .contact{padding-bottom:90px}
-  .contact-box{background:#faf5f1;border:1px solid var(--card-border);border-radius:var(--radius-md);box-shadow:var(--card-shadow);padding:52px;display:grid;grid-template-columns:1.05fr .95fr;gap:48px}
-  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:28px;counter-reset:s}
-  .step{position:relative;background:#fff;border:1px solid var(--card-border);border-radius:var(--radius-md);padding:14px 12px}
-  .step .n{width:26px;height:26px;border-radius:50%;background:#16294d;color:#fff;font-family:'Space Mono',monospace;font-size:12px;display:flex;align-items:center;justify-content:center}
-  .step .t{font-weight:700;font-size:13.5px;margin-top:10px;line-height:1.3}
-  .step .d{font-size:12px;color:#6b615b;margin-top:4px;line-height:1.4}
-  .reach{margin-top:26px;display:flex;flex-direction:column;gap:10px;font-size:14.5px}
-  .reach a,.reach div{display:flex;gap:10px;align-items:flex-start}
-  .reach .k{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8a7d75;width:64px;flex:none;padding-top:3px}
-  .reach a:hover{color:#e8541b}
-  .form{background:#fff;border:1px solid var(--card-border);border-radius:var(--radius-md);box-shadow:var(--card-shadow);padding:28px}
+  .contact{padding-top:24px;padding-bottom:90px}
+  /* Our Partners */
+  .partners{background:#fffaf5;border-top:1px solid rgba(38,32,29,.07);border-bottom:1px solid rgba(38,32,29,.07);padding:88px 0;margin-top:56px}
+  .partners .h2{margin:0}
+  .partner-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
+  .partner{--p-name:#26201d;--p-link:#16294d;--p-tag-bg:#faf5f1;--p-tag-ink:#6b605a;--p-tag-line:rgba(38,32,29,.08);--p-tile-line:var(--card-border);--p-logo-w:96px;--p-img-w:72px;display:flex;flex-direction:column;align-items:flex-start;background:#fff;border:1px solid var(--card-border);border-radius:var(--radius-md);box-shadow:var(--card-shadow);padding:32px;transition:opacity .7s ease,transform .7s ease,box-shadow .2s ease}
+  .partner.in{transition:opacity .7s ease,transform .25s ease,box-shadow .2s ease}
+  .partner.in:hover{transform:translateY(-3px);box-shadow:var(--card-shadow-hover)}
+  /* hover/focus: card fills with the partner's brand colour, white type; logo tile stays white */
+  .partner{--p-paint:#16294d;position:relative;isolation:isolate;overflow:hidden}
+  .partner::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--p-paint);transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.22,.61,.36,1)}
+  .partner h3,.partner .p-desc,.partner .p-link,.partner .p-tag{transition:color .3s ease,background-color .3s ease,border-color .3s ease}
+  .partner .nl-line path{transition:stroke .3s ease}
+  .partner:focus-within::before{transform:scaleY(1)}
+  .partner:focus-within h3,.partner:focus-within .p-desc,.partner:focus-within .p-link{color:#fff}
+  .partner:focus-within .p-tag{color:#fff;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4)}
+  .partner:focus-within .nl-line path{stroke:#fff}
+  @media (hover:hover){
+    .partner:hover::before{transform:scaleY(1)}
+    .partner:hover h3,.partner:hover .p-desc,.partner:hover .p-link{color:#fff}
+    .partner:hover .p-tag{color:#fff;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4)}
+    .partner:hover .nl-line path{stroke:#fff}
+  }
+  .partner .p-logo{width:var(--p-logo-w);height:96px;flex:none;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--p-tile-line);border-radius:var(--radius-md);padding:12px;box-sizing:border-box}
+  .partner .p-logo img{display:block;max-height:56px;max-width:var(--p-img-w);width:auto;height:auto;object-fit:contain}
+  .partner .p-logo img.p-logo-wide{width:var(--p-img-w)}
+  .partner .p-tag{margin-top:20px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--p-tag-ink);background:var(--p-tag-bg);border:1px solid var(--p-tag-line);border-radius:var(--radius-sm);padding:5px 10px;line-height:1.2}
+  .partner h3{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:26px;line-height:1.15;margin:14px 0 0;color:var(--p-name)}
+  .partner .p-desc{margin:10px 0 0;font-size:15px;line-height:24px;min-height:72px;color:#2B2B2B}
+  .partner .p-link{margin-top:auto;padding-top:22px;display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:15px;color:var(--p-link)}
+  .partner .p-t{position:relative;display:inline-block}
+  .partner .p-link .arr{display:inline-block;transition:transform .2s ease}
+  .partner .p-link:hover .arr,.partner .p-link:focus-visible .arr{transform:translateX(4px)}
+  .partner .p-link:hover .nl-line path,.partner .p-link:focus-visible .nl-line path{stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset .25s ease-out,opacity 0s}
+  .partner .p-link[aria-disabled="true"]{opacity:.45;cursor:default;pointer-events:none}
+  @media (max-width:1100px){.partner-grid{grid-template-columns:minmax(0,640px);justify-content:center}.partner .p-desc{min-height:0}}
+  @media (max-width:640px){.partners{padding:64px 0;margin-top:40px}.partner{padding:24px}}
+  @media (prefers-reduced-motion:reduce){.partner::before{transition:opacity .2s ease;transform:scaleY(1);opacity:0}.partner:hover::before,.partner:focus-within::before{opacity:1}.partner,.partner.in,.partner .p-link .arr{transition:none}.partner.in:hover{transform:none}.partner .p-link:hover .arr{transform:none}}
+  /* Reach out to us: info column (vertically centred) beside the form card; the hand-written note follows the toggle */
+  .c-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:64px;align-items:center}
+  .c-lede{max-width:440px}
+  .c-note-wrap{display:grid;margin-top:30px;width:max-content;max-width:100%}
+  .c-note{grid-area:1/1;position:relative;display:flex;align-items:flex-start;gap:6px;font-family:'Caveat',cursive;font-weight:600;font-size:27px;line-height:1.08;color:#1C7E1B;transform:rotate(-3deg);transform-origin:left center;opacity:0;visibility:hidden;transition:opacity .15s ease,visibility 0s .15s}
+  .c-note.is-on{opacity:1;visibility:visible;transition:opacity .15s ease .15s,visibility 0s .15s}
+  .c-note-t{display:inline-block;clip-path:inset(-20% 100% -20% -6%)}
+  .c-note-arr{flex:none;width:204px;height:62px;margin-top:14px;overflow:visible}
+  .c-note-arr path{fill:none;stroke:#1C7E1B;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+  .c-note-wrap.in .c-note.is-on .c-note-t{animation:cNoteWrite .5s ease-out .15s both}
+  .c-note-wrap.in .c-note.is-on .c-note-arr path{animation:cNoteDraw .32s ease-out .65s forwards}
+  .c-note-wrap.in .c-note.is-on .c-note-arr .c-note-head{animation-delay:.97s;animation-duration:.08s}
+  .c-note-wrap.in .c-note:not(.is-on) .c-note-t{clip-path:none}
+  .c-note-wrap.in .c-note:not(.is-on) .c-note-arr path{stroke-dashoffset:0}
+  @keyframes cNoteWrite{from{clip-path:inset(-20% 100% -20% -6%)}to{clip-path:inset(-20% -6% -20% -6%)}}
+  @keyframes cNoteDraw{to{stroke-dashoffset:0}}
+  .c-reach{margin:30px 0 0;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.55}
+  .c-reach > div{display:flex;gap:14px;align-items:flex-start}
+  .c-reach dt{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8a7d75;width:84px;flex:none;padding-top:4px}
+  .c-reach dd{margin:0;min-width:0;overflow-wrap:break-word;color:#2B2B2B}
+  .c-reach a:hover{color:#e8541b}
+  .c-campus{margin:0}
+  .c-campus + .c-campus{margin-top:8px}
+  .c-campus strong{font-weight:600;color:#26201d}
+  .opt{font-weight:400;color:#8a7d75}
+  .field select.is-hint{color:#8a7d75}
+  .field select option{color:#26201d}
+  .f-err{margin:2px 0 0;font-size:12.5px;line-height:1.4;color:#b3261e}
+  .field input[aria-invalid="true"],.f-consent input[aria-invalid="true"]{border-color:#b3261e}
+  .f-file{padding:10px 12px!important;font-size:13.5px!important;cursor:pointer}
+  .f-file::file-selector-button{margin-right:12px;padding:7px 14px;border:1px solid rgba(38,32,29,.18);border-radius:var(--radius-pill);background:#faf5f1;color:#16294d;font-family:inherit;font-weight:600;font-size:13px;cursor:pointer}
+  .f-consent{display:flex;gap:10px;align-items:flex-start;margin:4px 0 14px;font-size:13.5px;line-height:1.45;color:#4a413c}
+  .f-consent input{flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:#16294d;cursor:pointer}
+  .f-consent label em{color:#e8541b;font-style:normal}
+  .f-err-consent{margin:-8px 0 12px 28px}
+  .submit:disabled{opacity:.65;cursor:progress}
+  .submit:disabled:hover{background:#16294d}
+  .fine a{color:#16294d;text-decoration:underline;text-underline-offset:2px}
+  .fine a:hover{color:#e8541b}
+  .c-done{min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px 6px}
+  .c-done h3{margin-top:18px}
+  .c-done p{margin:8px 0 0;max-width:320px;font-size:15.5px;line-height:1.6;color:#4a413c}
+  .c-tick{width:84px;height:84px;overflow:visible}
+  .c-tick path{fill:none;stroke:#1C7E1B;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:cNoteDraw .5s ease-out .1s forwards}
+  .c-tick .c-tick-v{animation-delay:.55s;animation-duration:.35s}
+  .c-again{margin-top:20px;border:0;background:none;padding:4px 2px;font-family:inherit;font-weight:600;font-size:14px;color:#16294d;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .c-again:hover{color:#e8541b}
+  @media (max-width:1100px){
+    .c-grid{grid-template-columns:minmax(0,1fr);gap:36px;max-width:640px;margin:0 auto}
+    .c-info{display:flex;flex-direction:column;align-items:flex-start}
+    .c-reach{order:1}
+    .c-note-wrap{order:2;margin-top:28px}
+    .c-note-arr{width:104px;height:34px;margin:44px 0 0 -12px;transform:rotate(62deg)}
+  }
+  @media (max-width:640px){
+    .c-note{font-size:24px}
+    .c-reach > div{flex-direction:column;gap:4px}
+    .c-reach dt{width:auto;padding-top:0}
+    .seg button{font-size:13px;padding:10px 4px;white-space:nowrap}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .c-note,.c-note.is-on{transition:none}
+    .c-note-t,.c-note-wrap.in .c-note.is-on .c-note-t,.c-note-arr path,.c-note-wrap.in .c-note.is-on .c-note-arr path,.c-tick path{animation:none;clip-path:none;stroke-dashoffset:0}
+  }
+  .form{background:#fff;border:1px solid var(--card-border);border-radius:var(--radius-md);box-shadow:var(--card-shadow);padding:34px}
   .form h3{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:26px;margin:0}
   .form .sub{font-size:13.5px;color:#6b615b;margin:6px 0 18px}
   .field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
@@ -485,6 +606,12 @@ window.addEventListener("load", function () { window.kneArrow(); });
   .field textarea{resize:vertical;min-height:84px}
   .field input:focus,.field select:focus,.field textarea:focus{border-color:#16294d;box-shadow:0 0 0 3px rgba(22,41,77,.12)}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .seg-label{font-size:12.5px;font-weight:600;color:#4a413c;margin-bottom:6px}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin-bottom:16px;background:#faf5f1;border:1px solid var(--card-border);border-radius:var(--radius-pill)}
+  .seg button{border:0;background:transparent;border-radius:var(--radius-pill);padding:10px 8px;font-family:inherit;font-weight:600;font-size:13.5px;color:#4a413c;cursor:pointer;transition:background-color .2s ease,color .2s ease}
+  .seg button:hover{color:#16294d}
+  .seg button[aria-checked="true"]{background:#16294d;color:#fff}
+  .seg button:focus-visible{outline:2px solid #16294d;outline-offset:2px}
   .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
   .submit{width:100%;padding:14px;border:none;border-radius:var(--radius-pill);background:#16294d;color:#fff;font-family:inherit;font-weight:600;font-size:15px;cursor:pointer;transition:background .2s ease}
   .submit:hover{background:#e8541b}
@@ -510,11 +637,8 @@ window.addEventListener("load", function () { window.kneArrow(); });
   .foot-bottom{margin-top:48px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12.5px;color:#8a93ab}
 
   @media (max-width:1020px){
-    .hero-grid,.school-grid,.contact-box{grid-template-columns:1fr}
-    .compare{overflow-x:auto}
-    .compare-head,.compare-row{min-width:640px}
-    .fac-grid{grid-template-columns:1fr 1fr}
-    .foot-grid{grid-template-columns:1fr 1fr}
+    .hero-grid{grid-template-columns:1fr}
+      .foot-grid{grid-template-columns:1fr 1fr}
   }
   @media (max-width:1020px){
   }
@@ -533,16 +657,11 @@ window.addEventListener("load", function () { window.kneArrow(); });
     .topbar .wrap{justify-content:center}
     .h2{font-size:34px}
     .pillars{grid-template-columns:1fr}
-    .facts,.row2{grid-template-columns:1fr}
-    .fac-grid,.foot-grid{grid-template-columns:1fr}
-    .steps{grid-template-columns:1fr 1fr}
-    .contact-box{padding:24px}
+    .row2,.foot-grid{grid-template-columns:1fr}
     .form{padding:22px}
-    .compare-head > div,.compare-row > div{padding:12px 12px;font-size:13px}
 
-    .school .band,.school .body{padding-left:22px;padding-right:22px}
-    .campus{padding-top:60px;padding-bottom:60px}
-  }
+    .school .band,.school .desc,.school .facts,.school .actions{padding-left:22px;padding-right:22px}
+    }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     .reveal{opacity:1;transform:none;transition:none}
@@ -562,8 +681,6 @@ window.addEventListener("load", function () { window.kneArrow(); });
     <div class="menu">
       <a href="#about" class="nl" data-sec="about"><span>Our Story</span><svg class="nl-line" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M2 5C18 3 34 6 52 4S84 3 98 5"/></svg></a>
       <a href="#schools" class="nl" data-sec="schools"><span>Our Schools</span><svg class="nl-line" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M2 5C18 3 34 6 52 4S84 3 98 5"/></svg></a>
-      <a href="#campus" class="nl" data-sec="campus"><span>Campus Life</span><svg class="nl-line" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M2 5C18 3 34 6 52 4S84 3 98 5"/></svg></a>
-      <a href="#careers" class="nl" data-sec="careers"><span>Careers</span><svg class="nl-line" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M2 5C18 3 34 6 52 4S84 3 98 5"/></svg></a>
       <a href="#contact" class="nav-cta"><span class="cta-t">Contact</span><span class="cta-arr" aria-hidden="true">→</span></a>
     </div>
     <button class="burger" onClick="{{ toggleMenu }}" aria-label="{{ burgerLabel }}" aria-expanded="{{ menuOpenStr }}" aria-controls="mobile-menu"><svg class="i-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M4 15h16"/></svg><svg class="i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -572,8 +689,6 @@ window.addEventListener("load", function () { window.kneArrow(); });
     <div class="mobile-menu" id="mobile-menu">
       <a href="#about" class="nl" data-sec="about" onClick="{{ closeMenu }}"><span>Our Story</span><svg class="nl-line" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M2 5C18 3 34 6 52 4S84 3 98 5"/></svg></a>
       <a href="#schools" class="nl" data-sec="schools" onClick="{{ closeMenu }}"><span>Our Schools</span><svg class="nl-line" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M2 5C18 3 34 6 52 4S84 3 98 5"/></svg></a>
-      <a href="#campus" class="nl" data-sec="campus" onClick="{{ closeMenu }}"><span>Campus Life</span><svg class="nl-line" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M2 5C18 3 34 6 52 4S84 3 98 5"/></svg></a>
-      <a href="#careers" class="nl" data-sec="careers" onClick="{{ closeMenu }}"><span>Careers</span><svg class="nl-line" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M2 5C18 3 34 6 52 4S84 3 98 5"/></svg></a>
       <a href="#contact" onClick="{{ closeMenu }}" class="nav-cta"><span class="cta-t">Contact</span><span class="cta-arr" aria-hidden="true">→</span></a>
     </div>
   </sc-if>
@@ -641,9 +756,7 @@ window.addEventListener("load", function () { window.kneArrow(); });
           <li class="tl" style="--c:#F20D0D"><div class="yr">1972</div><span class="dot" aria-hidden="true"></span><div class="card"><h3>Where it began</h3><p>One classroom, one idea, and a handful of children in Kurnool.</p></div></li>
           <li class="tl" style="--c:#FC850E"><div class="yr">1976</div><span class="dot" aria-hidden="true"></span><div class="card"><h3>Our first school</h3><p>The pre-school grows into Montessori School, Vidyanagar.</p></div></li>
           <li class="tl" style="--c:#1C7E1B"><div class="yr">1990</div><span class="dot" aria-hidden="true"></span><div class="card"><h3>A second campus</h3><p>Montessori School, A-Camp opens its doors across the city.</p></div></li>
-          <li class="tl" style="--c:#16294d"><div class="yr">2011</div><span class="dot" aria-hidden="true"></span><div class="card"><h3>Our first residential campus</h3><p>Montessori Indus Residential School opens on 13 green acres on NH-44.</p></div></li>
-          <li class="tl" style="--c:#F20D0D"><div class="yr">2016</div><span class="dot" aria-hidden="true"></span><div class="card"><h3>Going international</h3><p>Monté International School brings the Cambridge curriculum to Kurnool.</p></div></li>
-          <li class="tl" style="--c:#FC850E"><div class="yr">2022</div><span class="dot" aria-hidden="true"></span><div class="card"><h3>MINDS — Montessori Indus Network for Dynamic Students</h3><p>A residential programme for Grades 6 to 12.</p></div></li>
+          <sc-for list="{{ schoolsByYear }}" as="t"><li class="tl" style="--c:{{ t.timeline.colour }}"><div class="yr">{{ t.established }}</div><span class="dot" aria-hidden="true"></span><div class="card"><h3>{{ t.timeline.title }}</h3><p>{{ t.timeline.text }}</p></div></li></sc-for>
           <li class="tl tl-next"><div class="yr">Next</div><span class="dot" aria-hidden="true"></span><div class="card"><h3>What’s next <span class="tl-soon">coming soon</span></h3><p>A new campus is taking shape.</p></div></li>
         </ol>
       </div>
@@ -654,193 +767,159 @@ window.addEventListener("load", function () { window.kneArrow(); });
 <section id="schools" class="wrap schools">
   <div class="sec-head">
     <div class="kicker">Our Schools</div>
-    <h2 class="h2">Two distinct paths,<br>one shared foundation.</h2>
-    <p class="lede" style="max-width:540px;margin-left:auto;margin-right:auto">Each of our schools has its own campus, curriculum and colours. Compare them below, or visit each school's own page.</p>
+    <h2 class="h2">Three schools, one foundation.</h2>
+    <p class="lede" style="max-width:540px;margin-left:auto;margin-right:auto">Two CBSE schools and one Cambridge school, each with its own campus and character. Compare them below, or visit each school's own page.</p>
   </div>
 
   <div class="school-grid">
-    <article class="school reveal">
-      <div class="band" style="background:linear-gradient(135deg,#971A14,#7A1410)">
-        <div class="mono" style="background:#fff;color:#971A14">MI</div>
-        <div style="position:relative;z-index:1">
-          <div class="tagline">Residential · CBSE · Est. 2011</div>
-          <h3>Montessori Indus Residential School</h3>
-          <div class="motto">“First Among Equals” · Discipline · Perseverance · Excellence</div>
-        </div>
+    <sc-for list="{{ schools }}" as="s">
+    <article class="school reveal" style="{{ s.cardStyle }}">
+      <div class="band">
+        <div class="logo-tile"><img src="{{ s.logo }}" alt="{{ s.logoAlt }}"></div>
+        <div class="eyebrow">{{ s.eyebrow }}</div>
+        <h3>{{ s.name }}</h3>
+        <sc-if value="{{ s.taglineImage }}"><div class="tagline"><img src="{{ s.taglineImage }}" alt="{{ s.tagline }}"></div></sc-if>
+        <sc-if value="{{ !s.taglineImage }}"><div class="tagline">{{ s.tagline }}</div></sc-if>
+        <div class="values">{{ s.valuesLine }}</div>
       </div>
-      <div class="body">
-        <p>A fully residential CBSE school on a 13-acre green campus on NH-44, combining the Montessori method with secure boarding, strong academics, sport and the arts.</p>
-        <div class="facts">
-          <div class="fact"><div class="k">Board</div><div class="v">CBSE</div></div>
-          <div class="fact"><div class="k">Grades</div><div class="v">K–10</div></div>
-          <div class="fact"><div class="k">Type</div><div class="v">Fully residential</div></div>
-          <div class="fact"><div class="k">Students</div><div class="v">3,827</div></div>
-        </div>
-        <div class="actions">
-          <a href="montessori-indus.html" class="btn btn-primary" style="background:#971A14">Visit Indus →</a>
-          <a href="#contact" onClick="{{ pickIndus }}" class="btn btn-ghost">Enquire</a>
-        </div>
+      <p class="desc">{{ s.description }}</p>
+      <div class="facts">
+        <div class="fact"><div class="k">Board</div><div class="v">{{ s.board }}</div></div>
+        <div class="fact"><div class="k">Grades</div><div class="v">{{ s.grades }}</div></div>
+        <div class="fact"><div class="k">Type</div><div class="v">{{ s.type }}</div></div>
+        <div class="fact"><div class="k">Students</div><div class="v">{{ s.studentsLabel }}</div></div>
       </div>
-    </article>
-
-    <article class="school reveal">
-      <div class="band" style="background:linear-gradient(135deg,#151E34,#36444E)">
-        <div class="mono" style="background:#F41067;color:#fff;font-family:'Space Mono',monospace;font-size:17px">∞</div>
-        <div style="position:relative;z-index:1">
-          <div class="tagline">Residential · CBSE · Aakash · Est. 2022</div>
-          <h3>MINDS</h3>
-          <div class="motto">Montessori Indus Network for Dynamic Students</div>
-        </div>
-      </div>
-      <div class="body">
-        <p>A residential programme on the NH-44 campus pairing the CBSE curriculum with IIT coaching delivered with Aakash — differentiated speed tracks, NTA-pattern testing and detailed performance analytics.</p>
-        <div class="facts">
-          <div class="fact"><div class="k">Board</div><div class="v"><span class="minds-dot"></span>CBSE + Aakash</div></div>
-          <div class="fact"><div class="k">Grades</div><div class="v">6–12</div></div>
-          <div class="fact"><div class="k">Type</div><div class="v">Residential</div></div>
-          <div class="fact"><div class="k">Students</div><div class="v">1,669</div></div>
-        </div>
-        <div class="actions">
-          <a href="montessori-indus.html#minds" class="btn btn-primary" style="background:#36444E">Visit MINDS →</a>
-          <a href="#contact" onClick="{{ pickMinds }}" class="btn btn-ghost">Enquire</a>
-        </div>
+      <div class="actions">
+        <a href="{{ s.url }}" class="btn btn-primary">{{ s.cta }} <span class="arr" aria-hidden="true">→</span></a>
+        <a href="#contact" onClick="{{ s.pick }}" class="btn btn-ghost">Enquire</a>
       </div>
     </article>
-
-    <article class="school reveal">
-      <div class="band" style="background:linear-gradient(135deg,#0C0F46,#080A33)">
-        <img src="assets/monte-logo-light.png" alt="Monté International School logo">
-        <div style="position:relative;z-index:1">
-          <div class="tagline" style="color:#F6CF39">International · Cambridge IGCSE · Est. 2016</div>
-          <h3>Monté International School</h3>
-          <div class="motto">“Help the child to help oneself” · Empathy · Respect · Discipline</div>
-        </div>
-      </div>
-      <div class="body">
-        <p>A co-educational school offering the Cambridge (UK) curriculum, including IGCSE, from kindergarten to Grade 12, with centrally air-conditioned classrooms, AI-integrated learning and a 9-acre green campus on the outskirts of Kurnool.</p>
-        <div class="facts">
-          <div class="fact"><div class="k">Board</div><div class="v">Cambridge (IGCSE)</div></div>
-          <div class="fact"><div class="k">Grades</div><div class="v">K–12</div></div>
-          <div class="fact"><div class="k">Type</div><div class="v">Hybrid · day &amp; residential</div></div>
-          <div class="fact"><div class="k">Students</div><div class="v">1,500</div></div>
-        </div>
-        <div class="actions">
-          <a href="monte-international.html" class="btn btn-primary" style="background:#0C0F46">Visit Monté →</a>
-          <a href="#contact" onClick="{{ pickMonte }}" class="btn btn-ghost">Enquire</a>
-        </div>
-      </div>
-    </article>
-  </div>
-
-  <div class="compare reveal" role="table" aria-label="Compare our schools">
-    <div class="compare-head" role="row">
-      <div role="columnheader">At a glance</div>
-      <div role="columnheader" style="color:#971A14">Montessori Indus</div>
-      <div role="columnheader" style="color:#36444E">MINDS</div>
-      <div role="columnheader" style="color:#0C0F46">Monté International</div>
-    </div>
-    <sc-for list="{{ compare }}" as="r" hint-placeholder-count="6">
-      <div class="compare-row" role="row">
-        <div role="cell">{{ r.k }}</div>
-        <div role="cell"><span class="ok" style="--c:#971A14">{{ r.a }}</span></div>
-        <div role="cell"><span class="ok" style="--c:#F41067">{{ r.b }}</span></div>
-        <div role="cell"><span class="ok" style="--c:#0C0F46">{{ r.c }}</span></div>
-      </div>
     </sc-for>
   </div>
+
+  <div class="cmp-hint" aria-hidden="true">Swipe to compare <span class="cmp-hint-arr">→</span></div>
+  <div class="compare reveal">
+    <div class="compare-scroll">
+      <table class="cmp">
+        <caption class="sr-only">Comparison of Montessori Indus, MINDS and Monté International</caption>
+        <thead>
+          <tr>
+            <th scope="col">At a glance</th>
+            <th scope="col" data-s style="{{ S.indus.headStyle }}">{{ S.indus.shortName }}</th>
+            <th scope="col" data-s style="{{ S.minds.headStyle }}">{{ S.minds.shortName }}</th>
+            <th scope="col" data-s style="{{ S.monte.headStyle }}">{{ S.monte.shortName }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Board</th><td>{{ S.indus.board }}</td><td>{{ S.minds.board }}</td><td>{{ S.monte.board }}</td></tr>
+          <tr><th scope="row">Grades</th><td>{{ S.indus.grades }}</td><td>{{ S.minds.grades }}</td><td>{{ S.monte.grades }}</td></tr>
+          <tr><th scope="row">Type</th><td>{{ S.indus.type }}</td><td>{{ S.minds.type }}</td><td>{{ S.monte.type }}</td></tr>
+          <tr><th scope="row">Students</th><td>{{ S.indus.studentsLabel }}</td><td>{{ S.minds.studentsLabel }}</td><td>{{ S.monte.studentsLabel }}</td></tr>
+          <tr><th scope="row">Location</th><td>{{ S.indus.location }}</td><td>{{ S.minds.location }}</td><td>{{ S.monte.location }}</td></tr>
+          <tr><th scope="row">Established</th><td>{{ S.indus.established }}</td><td>{{ S.minds.established }}</td><td>{{ S.monte.established }}</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 </section>
 
-<section id="campus" class="wrap campus">
-  <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:18px;margin-bottom:36px">
-    <div>
-      <div class="kicker">Life on campus</div>
-      <h2 class="h2">Everything a complete<br>childhood needs.</h2>
-    </div>
-    <p style="max-width:360px;font-size:15px;line-height:1.6;color:#6b615b;margin:0">Across our green campuses near NH-44, learning spills well beyond the classroom — into labs, playing fields, studios and safe, caring residences.</p>
-  </div>
-  <div class="fac-grid">
-    <div class="fac reveal">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg></div>
-      <h4>Sports &amp; Swimming</h4><p>Expansive playgrounds, a swimming pool and daily physical education for every child.</p>
-    </div>
-    <div class="fac reveal">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"></path><path d="M7 15h10"></path></svg></div>
-      <h4>Science &amp; Maths Labs</h4><p>Well-equipped labs for hands-on experiments in physics, chemistry and biology.</p>
-    </div>
-    <div class="fac reveal">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg></div>
-      <h4>Smart Classrooms</h4><p>Audio-visual smart classes, and centrally air-conditioned classrooms at Monté.</p>
-    </div>
-    <div class="fac reveal">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path></svg></div>
-      <h4>Safe Residences</h4><p>Separate, secure hostels for boys and girls with warm, structured daily routines.</p>
-    </div>
-    <div class="fac reveal">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2"></path><path d="M19 17v4H6"></path></svg></div>
-      <h4>Library &amp; Language</h4><p>Well-stocked libraries and structured training that builds confident readers and speakers.</p>
-    </div>
-    <div class="fac reveal">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg></div>
-      <h4>Arts &amp; Culture</h4><p>Music, dance, art clubs and exhibitions that nurture talent and teamwork.</p>
+<section id="partners" class="partners" aria-labelledby="partners-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="h2" id="partners-h">Our Partners</h2></div>
+    <div class="partner-grid">
+      <sc-for list="{{ partners }}" as="p">
+      <article class="partner reveal" style="{{ p.style }}">
+        <div class="p-logo">
+          <sc-if value="{{ p.logo }}"><img src="{{ p.logo }}" alt="{{ p.logoAlt }}" class="{{ p.logoClass }}"></sc-if>
+        </div>
+        <div class="p-tag">{{ p.tag }}</div>
+        <h3>{{ p.name }}</h3>
+        <p class="p-desc">{{ p.description }}</p>
+        <a class="p-link" href="{{ p.href }}" target="_blank" rel="noopener" aria-label="{{ p.linkLabel }}" aria-disabled="{{ p.disabled }}"><span class="p-t">Visit website<svg class="nl-line" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M2 5C18 3 34 6 52 4S84 3 98 5"/></svg></span><span class="arr" aria-hidden="true">→</span></a>
+      </article>
+      </sc-for>
     </div>
   </div>
 </section>
+
 
 <section id="contact" class="wrap contact">
-  <div class="contact-box">
-    <div>
-      <div class="kicker">Admissions 2026–27 open</div>
-      <h2 class="h2">Begin your child's<br>journey with us.</h2>
-      <p class="lede" style="max-width:460px">Send one enquiry for either school. Our admissions team will call you back to guide you through campus visits, assessment and enrolment.</p>
-      <div class="steps">
-        <div class="step"><div class="n">1</div><div class="t">Enquire</div><div class="d">Fill the form or call us</div></div>
-        <div class="step"><div class="n">2</div><div class="t">Visit</div><div class="d">Tour the campus</div></div>
-        <div class="step"><div class="n">3</div><div class="t">Assess</div><div class="d">Entrance interaction</div></div>
-        <div class="step"><div class="n">4</div><div class="t">Enrol</div><div class="d">Confirm admission</div></div>
+  <div class="c-grid">
+    <div class="c-info">
+      <div class="kicker">{{ cEyebrow }}</div>
+      <h2 class="h2"><span class="hand-ul">Reach out to us<svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M3 9C40 5 78 11 120 7S205 3 246 8 288 9 297 6"/></svg></span>.</h2>
+      <p class="lede c-lede">{{ cLede }}</p>
+      <div class="c-note-wrap" aria-hidden="true">
+        <div class="c-note {{ admNoteCls }}"><span class="c-note-t">Fill this in,<br>we'll take it from here!</span><svg class="c-note-arr" viewBox="0 0 230 70" aria-hidden="true" focusable="false"><path pathLength="1" d="M6 10C48 50 140 64 218 38"/><path class="c-note-head" pathLength="1" d="M203 31L218 38L206 51"/></svg></div>
+        <div class="c-note {{ facNoteCls }}"><span class="c-note-t">We'd love to<br>meet you!</span><svg class="c-note-arr" viewBox="0 0 230 70" aria-hidden="true" focusable="false"><path pathLength="1" d="M6 10C48 50 140 64 218 38"/><path class="c-note-head" pathLength="1" d="M203 31L218 38L206 51"/></svg></div>
       </div>
-      <div class="reach">
-        <a href="tel:+918886637300"><span class="k">Call</span><span>+91 88866 37300</span></a>
-        <a href="mailto:{{ contactEmail }}"><span class="k">Email</span><span>{{ contactEmail }}</span></a>
-        <a href="https://www.google.com/maps/search/?api=1&amp;query=Montessori+Indus+School+Kurnool" target="_blank" rel="noopener"><span class="k">Visit</span><span>NH-44, Indus School Lane, Pandipadu / Kallur, Kurnool, Andhra Pradesh 518002</span></a>
-      </div>
+      <dl class="c-reach">
+        <div><dt>Email</dt><dd><a href="mailto:{{ contactEmail }}">{{ contactEmail }}</a></dd></div>
+        <div><dt>Campuses</dt><dd>
+          <sc-for list="{{ campuses }}" as="c" hint-placeholder-count="2"><p class="c-campus"><strong>{{ c.name }}</strong> — {{ c.address }}</p></sc-for>
+        </dd></div>
+      </dl>
     </div>
 
     <div class="form" role="form" aria-labelledby="enq-title">
-      <h3 id="enq-title">Enquire now</h3>
-      <p class="sub">We usually respond within one working day.</p>
-      <div class="row2">
-        <div class="field"><label for="f-name">Parent's name <em>*</em></label><input id="f-name" autocomplete="name" value="{{ form.name }}" onInput="{{ onName }}"></div>
-        <div class="field"><label for="f-phone">Phone <em>*</em></label><input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" value="{{ form.phone }}" onInput="{{ onPhone }}"></div>
+      <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+      <h3 id="enq-title">Send us a message</h3>
+      <p class="sub">We'll reply on WhatsApp within one working day.</p>
+      <div class="seg-label" id="f-type-l">I'm reaching out about</div>
+      <div class="seg" role="radiogroup" aria-labelledby="f-type-l" onKeyDown="{{ segKey }}">
+        <button type="button" role="radio" aria-checked="{{ isAdmissionStr }}" tabindex="{{ admTab }}" onClick="{{ pickAdmission }}">Admission</button>
+        <button type="button" role="radio" aria-checked="{{ isFacultyStr }}" tabindex="{{ facTab }}" onClick="{{ pickFaculty }}">Joining our faculty</button>
       </div>
-      <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" autocomplete="email" value="{{ form.email }}" onInput="{{ onEmail }}"></div>
+      <div class="row2">
+        <div class="field"><label for="f-name">{{ nameLabel }} <em>*</em></label><input id="f-name" autocomplete="name" required aria-required="true" aria-invalid="{{ nameInvalid }}" aria-describedby="f-name-err" value="{{ form.name }}" onInput="{{ onName }}">
+          <sc-if value="{{ errors.name }}" hint-placeholder-val="{{ false }}"><p class="f-err" id="f-name-err">{{ errors.name }}</p></sc-if></div>
+        <div class="field"><label for="f-phone">WhatsApp number <em>*</em></label><input id="f-phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="10-digit mobile number" required aria-required="true" aria-invalid="{{ phoneInvalid }}" aria-describedby="f-phone-err" value="{{ form.phone }}" onInput="{{ onPhone }}">
+          <sc-if value="{{ errors.phone }}" hint-placeholder-val="{{ false }}"><p class="f-err" id="f-phone-err">{{ errors.phone }}</p></sc-if></div>
+      </div>
+      <div class="field"><label for="f-email">Email <span class="opt">(optional)</span></label><input id="f-email" type="email" autocomplete="email" aria-invalid="{{ emailInvalid }}" aria-describedby="f-email-err" value="{{ form.email }}" onInput="{{ onEmail }}">
+        <sc-if value="{{ errors.email }}" hint-placeholder-val="{{ false }}"><p class="f-err" id="f-email-err">{{ errors.email }}</p></sc-if></div>
       <div class="row2">
         <div class="field"><label for="f-school">School</label>
           <select id="f-school" value="{{ form.school }}" onChange="{{ onSchool }}">
-            <option>Montessori Indus Residential School</option>
-            <option>MINDS (Grades 6–12 · CBSE + Aakash)</option>
-            <option>Monté International School</option>
-            <option>Not sure yet — help me choose</option>
+            <sc-for list="{{ schoolOptions }}" as="o" hint-placeholder-count="3"><option value="{{ o }}">{{ o }}</option></sc-for>
           </select>
         </div>
-        <div class="field"><label for="f-grade">Child's class</label><input id="f-grade" placeholder="e.g. Class 6" value="{{ form.grade }}" onInput="{{ onGrade }}"></div>
+        <sc-if value="{{ isAdmission }}" hint-placeholder-val="{{ true }}">
+        <div class="field"><label for="f-class">Child's class</label>
+          <select id="f-class" class="{{ gradeCls }}" value="{{ form.grade }}" onChange="{{ onGrade }}">
+            <option value="" disabled="{{ yes }}" hidden="{{ yes }}">Enrolling in class?</option>
+            <sc-for list="{{ classOptions }}" as="o" hint-placeholder-count="5"><option value="{{ o }}">{{ o }}</option></sc-for>
+          </select>
+        </div>
+        </sc-if>
+        <sc-if value="{{ isFaculty }}" hint-placeholder-val="{{ false }}">
+        <div class="field"><label for="f-subject">Subject you teach</label><input id="f-subject" placeholder="e.g. Mathematics" value="{{ form.subject }}" onInput="{{ onSubject }}"></div>
+        </sc-if>
       </div>
-      <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" rows="3" value="{{ form.message }}" onInput="{{ onMessage }}"></textarea></div>
-      <div class="hp" aria-hidden="true"><input tabindex="-1" autocomplete="off" value="{{ form.honey }}" onInput="{{ onHoney }}"></div>
-      <button class="submit" onClick="{{ submit }}">{{ submitLabel }}</button>
+      <sc-if value="{{ isFaculty }}" hint-placeholder-val="{{ false }}">
+      <div class="field"><label for="f-cv">Upload CV <span class="opt">(optional · PDF or Word, max 5 MB)</span></label><input id="f-cv" class="f-file" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-invalid="{{ cvInvalid }}" aria-describedby="f-cv-err" onChange="{{ onCv }}">
+        <sc-if value="{{ errors.cv }}" hint-placeholder-val="{{ false }}"><p class="f-err" id="f-cv-err">{{ errors.cv }}</p></sc-if></div>
+      </sc-if>
+      <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" rows="3" placeholder="{{ msgPlaceholder }}" value="{{ form.message }}" onInput="{{ onMessage }}"></textarea></div>
+      <div class="hp" aria-hidden="true"><label for="f-hp">Leave this empty</label><input id="f-hp" tabindex="-1" autocomplete="off" value="{{ form.honey }}" onInput="{{ onHoney }}"></div>
+      <div class="f-consent"><input id="f-consent" type="checkbox" required aria-required="true" aria-invalid="{{ consentInvalid }}" aria-describedby="f-consent-err" checked="{{ form.consent }}" onChange="{{ onConsent }}"><label for="f-consent">I agree to be contacted on WhatsApp about this enquiry. <em>*</em></label></div>
+      <sc-if value="{{ errors.consent }}" hint-placeholder-val="{{ false }}"><p class="f-err f-err-consent" id="f-consent-err">{{ errors.consent }}</p></sc-if>
+      <button class="submit" type="button" disabled="{{ sending }}" aria-busy="{{ sendingStr }}" onClick="{{ submit }}">{{ submitLabel }}</button>
       <sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}"><div class="msg err" role="alert">{{ error }}</div></sc-if>
-      <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}"><div class="msg ok" role="status">Thank you — your enquiry has been sent. Our admissions team will be in touch soon.</div></sc-if>
-      <div class="fine">Your details are used only to respond to your enquiry.</div>
+      <div class="fine">Your details are used only to respond to your message. <a href="privacy.html">Privacy notice</a></div>
+      </sc-if>
+      <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+      <div class="c-done" role="status">
+        <svg class="c-tick" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><path pathLength="1" d="M40 6C20 5 6 20 7 40S22 74 41 74 74 58 73 39 59 7 43 8"/><path class="c-tick-v" pathLength="1" d="M24 41C29 45 33 50 36 55C43 43 51 32 60 24"/></svg>
+        <h3 id="enq-title-done">Thank you.</h3>
+        <p>We'll be in touch on WhatsApp within one working day.</p>
+        <button type="button" class="c-again" onClick="{{ sendAnother }}">Send another message</button>
+      </div>
+      </sc-if>
     </div>
   </div>
 </section>
 
-<section id="careers" class="wrap careers">
-  <div class="sec-head">
-    <div class="kicker">Careers</div>
-    <h2 class="h2">Careers</h2>
-    <p>We’re always looking for teachers who believe in our approach. Write to us at <a href="mailto:{{ contactEmail }}">{{ contactEmail }}</a>.</p>
-  </div>
-</section>
 
 <footer class="footer">
   <div class="wrap">
@@ -856,12 +935,7 @@ window.addEventListener("load", function () { window.kneArrow(); });
       <div>
         <div class="foot-h">Our Schools</div>
         <div class="foot-links">
-          <a href="montessori-indus.html">Montessori Indus Residential School</a>
-          <span class="muted">Residential · CBSE · K–10 · Est. 2011</span>
-          <a href="montessori-indus.html#minds">MINDS</a>
-          <span class="muted">Residential · CBSE + Aakash · Grades 6–12 · Est. 2022</span>
-          <a href="monte-international.html">Monté International School</a>
-          <span class="muted">Cambridge IGCSE · K–12 · Est. 2016</span>
+          <sc-for list="{{ schools }}" as="s"><a href="{{ s.url }}">{{ s.name }}</a><span class="muted">{{ s.footerLine }}</span></sc-for>
         </div>
       </div>
       <div>
@@ -869,16 +943,15 @@ window.addEventListener("load", function () { window.kneArrow(); });
         <div class="foot-links">
           <a href="#about">About us</a>
           <a href="#schools">Compare schools</a>
-          <a href="#campus">Campus life</a>
+          <a href="#partners">Our Partners</a>
           <a href="#contact">Admissions</a>
         </div>
       </div>
       <div>
         <div class="foot-h">Contact</div>
         <div class="foot-links">
-          <a href="tel:+918886637300">+91 88866 37300</a>
           <a href="mailto:{{ contactEmail }}">{{ contactEmail }}</a>
-          <span style="font-size:14px;line-height:1.6">NH-44, Indus School Lane, Pandipadu / Kallur, Kurnool, Andhra Pradesh 518002, India</span>
+          <sc-for list="{{ campuses }}" as="c" hint-placeholder-count="2"><span style="font-size:14px;line-height:1.6"><strong style="font-weight:600;color:#fff">{{ c.name }}</strong><br>{{ c.address }}</span></sc-for>
           <sc-for list="{{ social }}" as="so" hint-placeholder-count="0">
             <a href="{{ so.href }}" target="_blank" rel="noopener">{{ so.label }}</a>
           </sc-for>
@@ -902,7 +975,28 @@ window.addEventListener("load", function () { window.kneArrow(); });
 const ENQUIRY_EMAIL = "indusexamcorrections@kneducationalsociety.net";
 
 /* Public contact email shown on the page. */
-const CONTACT_EMAIL = "info@monteis.org";
+const CONTACT_EMAIL = "indusexamcorrections@kneducationalsociety.net";
+
+/* Campus addresses shown in the contact section and the footer. */
+const CAMPUSES = [
+  { name: "Montessori Indus & MINDS", address: "NH-44, Pandipadu, Kurnool, Andhra Pradesh 518002" },
+  { name: "Monté International", address: "NH-44, Near Gooty Flyover, Kallur, Kurnool, Andhra Pradesh 518003" },
+];
+
+/* Class options for the admission form, derived from each school's grade range in data/schools.js
+   ("K–10" → Nursery, LKG, UKG, Grade 1 … Grade 10; "6–12" → Grade 6 … Grade 12). */
+const classOptionsFor = (shortName) => {
+  const sc = window.KNE_SCHOOLS.SCHOOLS.find((x) => x.shortName === shortName);
+  if (!sc) return [];
+  const [from, to] = sc.grades.split("–");
+  const out = from === "K" ? ["Nursery", "LKG", "UKG"] : [];
+  for (let g = from === "K" ? 1 : parseInt(from, 10); g <= parseInt(to, 10); g++) out.push("Grade " + g);
+  return out;
+};
+const SCHOOL_SHORT = window.KNE_SCHOOLS.SCHOOLS.map((x) => x.shortName);
+const ANY_SCHOOL = "Any school";
+const CV_MAX = 5 * 1024 * 1024;
+const RESEND_MS = 60 * 1000;
 
 /* Social links — add the real URLs; empty ones are hidden. */
 const SOCIAL = [
@@ -914,9 +1008,33 @@ const SOCIAL = [
 
 /* ================================================================ */
 
+/* Our Partners. A card without a URL shows a disabled link. */
+const PARTNERS = [
+  /* MSC Education: the Montessori logo (same file as the site header); colours from the A-Camp brand guidelines 2026-27 */
+  { name: "MSC Education", tag: "Related trust", logo: "assets/kne-logo.svg", url: "https://www.msceducation.net/",
+    style: "--p-name:#A51915;--p-link:#A51915;--p-tag-bg:#FBF3F2;--p-tag-ink:#7F120F;--p-tag-line:#FFD9C4;--p-tile-line:#FBF3F2;--p-paint:#A51915",
+    description: "The related trust that runs Montessori School, Vidyanagar and Montessori School, A-Camp." },
+  /* GRAARR: wordmark from the GRAARR Brand Profile (Dec 2026); dark mark on white, at least 160px wide on screen; charcoal #171717 + Commerce paint #B65336 */
+  { name: "GRAARR", tag: "School services", logo: "assets/graarr-wordmark.png", logoWide: true, url: "https://graarr.com/",
+    style: "--p-name:#171717;--p-link:#171717;--p-tag-bg:#FDF6F3;--p-tag-ink:#B65336;--p-tag-line:#F3CDBD;--p-tile-line:#DEDEDE;--p-logo-w:auto;--p-img-w:160px;--p-paint:#B65336",
+    description: "School services for our students: books, uniforms, cafeteria and coaching." },
+  /* SmartLearners.ai: horizontal logo from the SmartLearners logo pack; colours from the logo (wordmark #3171A1, deep indigo #1E2F92, sky #9BE6FC) */
+  { name: "SmartLearners.ai", tag: "Technology", logo: "assets/smartlearners-logo.svg", logoWide: true, url: "https://www.smartlearners.ai/",
+    style: "--p-name:#1E2F92;--p-link:#3171A1;--p-tag-bg:#F1F9FE;--p-tag-ink:#1E2F92;--p-tag-line:#CBEAF8;--p-tile-line:#E3EEF7;--p-logo-w:auto;--p-img-w:160px;--p-paint:#1E2F92",
+    description: "AI-assisted exam correction that helps teachers mark faster and more consistently." },
+].map((p) => ({
+  ...p,
+  logoAlt: p.name + " logo",
+  logoClass: p.logoWide ? "p-logo-wide" : undefined,
+  href: p.url || undefined,
+  disabled: p.url ? undefined : "true",
+  linkLabel: "Visit " + p.name + " website (opens in a new tab)",
+}));
+
 class Component extends DCLogic {
   state = {
-    form: { name: "", phone: "", email: "", school: "Montessori Indus Residential School", grade: "", message: "", honey: "" },
+    form: { type: "admission", name: "", phone: "", email: "", school: window.KNE_SCHOOLS.SCHOOLS[0].shortName, grade: "", subject: "", message: "", honey: "", consent: false },
+    errors: {},
     status: "idle",
     error: "",
     menuOpen: false,
@@ -928,9 +1046,9 @@ class Component extends DCLogic {
         if (!e.isIntersecting) return;
         const el = e.target;
         const sibs = Array.from(el.parentElement ? el.parentElement.querySelectorAll(":scope > .reveal") : [el]);
-        const delay = (Math.max(0, sibs.indexOf(el)) * (el.classList.contains("pillar") ? 100 : 80)) + "ms";
+        const delay = (Math.max(0, sibs.indexOf(el)) * (el.classList.contains("pillar") ? 100 : (el.classList.contains("school") || el.classList.contains("partner")) ? 120 : 80)) + "ms";
         el.style.transitionDelay = delay; el.style.setProperty("--d", delay);
-        el.classList.add("in");
+        el.classList.add("in"); el.dataset.revealed = "true";
         io.unobserve(el);
       });
     }, { threshold: 0.12 });
@@ -938,23 +1056,6 @@ class Component extends DCLogic {
     this._io = io;
 
     const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const countIO = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        countIO.unobserve(e.target);
-        const el = e.target, target = +el.getAttribute("data-count");
-        if (reduce || !target) return;
-        const t0 = performance.now(), dur = 1400;
-        const tick = (now) => {
-          const p = Math.min(1, (now - t0) / dur), eased = 1 - Math.pow(1 - p, 3);
-          el.textContent = Math.round(target * eased).toLocaleString("en-IN");
-          if (p < 1) requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-      });
-    }, { threshold: 0.4 });
-    document.querySelectorAll("[data-count]").forEach((el) => countIO.observe(el));
-    this._countIO = countIO;
 
     const nav = this._navEl;
     if (nav) {
@@ -965,7 +1066,7 @@ class Component extends DCLogic {
 
     const root = document.documentElement;
     /* one observer drives both the active nav underline and the URL hash */
-    const navFor = { about: "about", journey: "about", schools: "schools", campus: "campus", careers: "careers" };
+    const navFor = { about: "about", journey: "about", schools: "schools" };
     const secIO = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
         if (!e.isIntersecting) return;
@@ -983,6 +1084,8 @@ class Component extends DCLogic {
     if (window.kneArrow) window.kneArrow();
     this.initStats(reduce);
     this.initScrollFx(reduce);
+    this.initJumps();
+    this.initCompareSwipe(reduce);
     this.wireButtons();
     if (window.kneHideLoader) window.kneHideLoader();
   }
@@ -992,7 +1095,12 @@ class Component extends DCLogic {
     const root = document.documentElement, hero = sec.closest(".hero"), box = hero.querySelector(".hero-sticky"), stage = hero.querySelector(".hero-stage"), group = hero.querySelector(".hero-group"), mark = sec.querySelector(".grow-mark");
     const stats = Array.from(sec.querySelectorAll(".st")), stu = sec.querySelector(".st-stu"), tea = sec.querySelector(".st-tea");
     const fmt = (n) => n.toLocaleString("en-US");
-    const finish = (st) => { st.classList.add("done"); if (stu.classList.contains("done") && tea.classList.contains("done")) sec.classList.add("grow"); };
+    let locked = false, lockFn = null;
+    const finish = (st) => {
+      st.classList.add("done");
+      if (stu.classList.contains("done") && tea.classList.contains("done")) sec.classList.add("grow");
+      if (lockFn && stats.every((x) => x.classList.contains("done"))) lockFn(false);   /* sequence complete: never reverse again */
+    };
     /* "and growing": note centred over the Students | Teachers divider, two mirrored curly arrows ending 12px above the digits */
     const layoutGrow = () => {
       const grid = sec.querySelector(".st-grid"), note = sec.querySelector(".grow-note"), paths = sec.querySelectorAll(".grow-svg path");
@@ -1030,7 +1138,7 @@ class Component extends DCLogic {
       });
     };
     this._layoutGrow = layoutGrow;
-    if (reduce) { layoutGrow(); stats.forEach(finish); window.addEventListener("resize", layoutGrow); if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutGrow); return; }
+    if (reduce) { root.classList.add("hero-final"); layoutGrow(); stats.forEach(finish); window.addEventListener("resize", layoutGrow); if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutGrow); return; }
     /* reserve each number's final width so nothing shifts while counting */
     const reserve = () => { stats.forEach((st) => { const n = st.querySelector(".st-n"), t = n.textContent; n.style.minWidth = ""; n.textContent = fmt(+n.dataset.to); n.style.minWidth = n.getBoundingClientRect().width + "px"; n.textContent = t; }); layoutGrow(); };
     reserve();
@@ -1040,6 +1148,7 @@ class Component extends DCLogic {
       if (st._counted) return; st._counted = true;
       const n = st.querySelector(".st-n"), to = +n.dataset.to, dur = 1200, t0 = performance.now();
       const tick = (now) => {
+        if (st._final) return;                                           /* finished instantly by a jump */
         const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
         n.textContent = fmt(Math.round(to * e));
         if (p < 1) requestAnimationFrame(tick); else finish(st);
@@ -1047,22 +1156,43 @@ class Component extends DCLogic {
       requestAnimationFrame(tick);
     };
 
-    /* ≥768: scroll-driven sequence while the hero is pinned. <768: each stat blurs in when it enters the viewport */
+    /* ≥768: the first scroll plays the sequence while the hero is briefly pinned. <768: each stat blurs in when it enters the viewport */
     const mq = window.matchMedia("(min-width: 768px)");
     const c01 = (v) => Math.max(0, Math.min(1, v)), ease = (t) => 1 - Math.pow(1 - t, 3);
     const HDR = 72;                     /* floating header: 12px offset + 60px bar */
-    let geo = null, ty = 0, ticking = false, mobIO = null, ready = false, restTop = null, lastSolid = null, follow = 0;
+    let geo = null, ty = 0, ticking = false, mobIO = null, ready = false, restTop = null, lastSolid = null, follow = 0, pv = 0, lastT = 0;
+    const END = 0.6, PLAY_MS = 1400, BACK_MS = 800;
+    /* steps: 1 = motto + "Our Motto" + arrow (plays on load), 2 = lift + stats + "and growing" on the next scroll (≥768 only) */
+    let step = 0, lastStep = 0, lastWheel = 0, held = false, touchY = null, touchUsed = false;
+    const maxStep = () => (mq.matches ? 2 : 1);
+    const isReady = () => root.classList.contains("hero-ready") && !root.classList.contains("kne-loading");
+    const setStep = (n) => {
+      n = Math.max(0, Math.min(maxStep(), n));
+      if (n === step) return false;
+      step = n; lastStep = performance.now();
+      if (step >= 1 && !root.classList.contains("hero-go")) { root.classList.add("hero-go"); if (window.kneArrow) window.kneArrow(); }
+      if (this._heroFx) this._heroFx();
+      return true;
+    };
+    const move = (dir) => {                                              /* one gesture = at most one step */
+      if (locked) return false;
+      if (!isReady() || performance.now() - lastStep < 700) return false;
+      return dir > 0 ? setStep(step + 1) : (step === 2 && setStep(1));
+    };
+    /* while a step is still to come, a downward gesture at the top plays it instead of scrolling the page */
+    const wants = (dir) => !locked && window.scrollY <= 4 && isReady() && (dir > 0 ? step < maxStep() : step === 2);   /* sequence progress: motto lifts 0–.35, stats blur in .2–.6 */
     const measure = () => {
       if (!mq.matches) { geo = null; return; }
       const vh = window.innerHeight, B = box.getBoundingClientRect(), S = stage.getBoundingClientRect(), Gp = group.getBoundingClientRect(), M = group.querySelector(".hero-motto").getBoundingClientRect();
       const sTop = S.top - ty - B.top;                                   /* stage top inside the pinned screen, without its transform */
       const mC = sTop + (Gp.top - S.top) + Gp.height / 2, bC = sTop + S.height / 2;
       const docTop = hero.getBoundingClientRect().top + window.scrollY;
+      const navEl = document.querySelector(".nav"), navB = navEl ? navEl.getBoundingClientRect().bottom : HDR;
       if (window.scrollY <= 40 || restTop == null) restTop = docTop + (window.scrollY > 40 ? 16 : 0);   /* hero top with the full 76px header bar */
       geo = {
         mC,
         y0: (restTop + vh) / 2 - ((M.top + M.height / 2) - (Gp.top + Gp.height / 2)),   /* load: the motto line centred in the screen below the header */
-        y1: (HDR + vh) / 2 - (bC - mC),                                  /* pinned: motto + stats centred below the header */
+        y1: (navB + vh) / 2 - (bC - mC),                                 /* step 2: motto + stats centred below the header */
       };
     };
     const startMobile = () => {
@@ -1078,6 +1208,10 @@ class Component extends DCLogic {
     };
     const update = () => {
       ticking = false;
+      if (locked) { if (step < maxStep()) step = maxStep(); pv = END; lastT = 0; }
+      else if (hero.getBoundingClientRect().bottom <= 0) { lockFn(true); return; }   /* safety net: hero passed before its sequence finished */
+      if (isReady() && step === 0) setStep(1);                          /* the motto plays on load */
+      if (window.scrollY > 4 && isReady() && step < maxStep()) setStep(maxStep());   /* reached by a link, the keyboard or a restored scroll */
       if (!mq.matches) {
         if (stage.style.transform) { stage.style.transform = ""; ty = 0; }
         stats.forEach((st) => { st.style.opacity = st.style.filter = st.style.transform = ""; if (st._counted) st.classList.add("st-in"); });
@@ -1087,19 +1221,27 @@ class Component extends DCLogic {
       }
       if (mobIO) { mobIO.disconnect(); mobIO = null; }
       if (!geo) measure();
-      const vh = window.innerHeight, H = hero.getBoundingClientRect();   /* live: the header shrinks once scrolled, moving the hero */
-      const range = H.top + window.scrollY + H.height - vh;
-      const p = range > 0 ? c01(window.scrollY / range) : 1;
+      const H = hero.getBoundingClientRect();                            /* live: the header shrinks once scrolled, moving the hero */
+      /* one scroll notch plays the whole sequence on a timer; back at the top it reverses */
+      const now = performance.now(), dt = lastT ? Math.min(64, now - lastT) : 0;
+      const target = step >= 2 ? END : 0;
+      if (pv !== target) {
+        const step = dt / (target > pv ? PLAY_MS : BACK_MS) * END;
+        pv = target > pv ? Math.min(target, pv + step) : Math.max(target, pv - step);
+      }
+      lastT = pv !== target ? now : 0;
+      if (pv !== target) this._heroFx();
+      const p = pv;
       const boxTop = Math.max(0, H.top);                                 /* the screen scrolls up until it pins */
       const solid = root.classList.contains("nav-solid");
       if (solid !== lastSolid) { lastSolid = solid; follow = performance.now() + 320; }   /* keep tracking while the header bar animates its height */
-      if (performance.now() < follow) this._heroFx();
+      if (now < follow) this._heroFx();
       ty = geo.y0 + (geo.y1 - geo.y0) * ease(c01(p / 0.35)) - boxTop - geo.mC;
       stage.style.transform = "translate3d(0," + ty.toFixed(1) + "px,0)";
       let last = 0;
       stats.forEach((st, i) => {
         st.classList.remove("st-in");
-        const a = c01((p - 0.2 - i * 0.08) / 0.16), e = ease(a);
+        const a = c01((p - 0.2 - i * 0.08) / 0.16 + 1e-6), e = ease(a);   /* epsilon: the last stat lands exactly on END */
         st.style.opacity = e.toFixed(3);
         st.style.filter = a >= 1 ? "none" : "blur(" + (12 * (1 - e)).toFixed(2) + "px)";
         st.style.transform = a >= 1 ? "none" : "translateY(" + (16 * (1 - e)).toFixed(1) + "px)";
@@ -1109,12 +1251,52 @@ class Component extends DCLogic {
       mark.style.opacity = last.toFixed(3);                              /* note + arrows fade with the last stat when scrolling back */
     };
     const relayout = () => { reserve(); geo = null; update(); };
+    /* lock the hero in its final layout: motto lifted, every stat counted, underlines and "and growing" drawn */
+    lockFn = (instant) => {
+      if (locked && !instant) return;
+      locked = true;
+      try { sessionStorage.setItem("kne-hero-done", "1"); } catch (e) {}
+      if (!instant) return;
+      root.classList.add("hero-go", "hero-final"); sec.classList.add("fx-now");
+      if (step < maxStep()) step = maxStep();
+      pv = END; lastT = 0;
+      stats.forEach((st) => { st._final = st._counted = true; const n = st.querySelector(".st-n"); n.textContent = fmt(+n.dataset.to); st.classList.add("st-in", "done"); });
+      sec.classList.add("grow"); mark.style.opacity = "1";
+      geo = null; update(); void sec.offsetWidth; sec.classList.remove("fx-now");
+    };
+    this._heroLock = () => lockFn(true);
     this._heroFx = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
     this._heroRelayout = relayout;
     window.addEventListener("scroll", this._heroFx, { passive: true });
     window.addEventListener("resize", relayout);
+    this._heroWheel = (e) => {
+      if (Math.abs(e.deltaY) < Math.abs(e.deltaX) || e.ctrlKey) return;
+      const now = performance.now(), fresh = now - lastWheel > 250, dir = e.deltaY > 0 ? 1 : -1;
+      lastWheel = now;
+      if (fresh) held = false;
+      if (held || wants(dir)) { e.preventDefault(); if (!held && fresh && move(dir)) held = true; }   /* swallow the rest of that gesture (trackpad momentum) */
+    };
+    this._heroKey = (e) => {
+      if (e.repeat || e.altKey || e.ctrlKey || e.metaKey || /^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test((e.target && e.target.tagName) || "")) return;
+      const dir = (e.key === "ArrowDown" || e.key === "PageDown" || (e.key === " " && !e.shiftKey)) ? 1 : (e.key === "ArrowUp" || e.key === "PageUp" || (e.key === " " && e.shiftKey)) ? -1 : 0;
+      if (dir && wants(dir)) { e.preventDefault(); move(dir); }
+    };
+    this._heroTouchStart = (e) => { touchY = e.touches[0].clientY; touchUsed = false; };
+    this._heroTouchMove = (e) => {
+      if (touchY == null) return;
+      const dy = touchY - e.touches[0].clientY, dir = dy > 0 ? 1 : -1;
+      if (touchUsed || wants(dir)) { e.preventDefault(); if (!touchUsed && Math.abs(dy) > 24) { move(dir); touchUsed = true; } }
+    };
+    window.addEventListener("wheel", this._heroWheel, { passive: false });
+    window.addEventListener("keydown", this._heroKey);
+    window.addEventListener("touchstart", this._heroTouchStart, { passive: true });
+    window.addEventListener("touchmove", this._heroTouchMove, { passive: false });
+    new MutationObserver(() => this._heroFx()).observe(root, { attributes: true, attributeFilter: ["class"] });
     window.addEventListener("load", relayout);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
+    /* a reload in the same visit shows the finished hero (editing mode replays it, like the intro) */
+    let seen = false; try { seen = sessionStorage.getItem("kne-hero-done") === "1"; } catch (e) {}
+    if (seen && !window.KNE_INTRO_EVERY_LOAD) lockFn(true);
     update();
     /* phones: wait for the motto intro before revealing the stats */
     const go = () => { setTimeout(() => { ready = true; update(); }, 1500); };
@@ -1123,30 +1305,83 @@ class Component extends DCLogic {
   }
 
   initScrollFx(reduce) {
-    const ul = document.querySelector(".hand-ul");
-    if (ul) {
-      if (reduce) ul.classList.add("drawn");
-      else { const uio = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) { ul.classList.add("drawn"); uio.disconnect(); } }); }, { threshold: 1 }); uio.observe(ul); this._ulIO = uio; }
+    const uls = document.querySelectorAll(".hand-ul");
+    if (uls.length) {
+      if (reduce) uls.forEach((ul) => ul.classList.add("drawn"));
+      else { const uio = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("drawn"); uio.unobserve(e.target); } }); }, { threshold: 1 }); uls.forEach((ul) => uio.observe(ul)); this._ulIO = uio; }
+    }
+    const cn = document.querySelector(".c-note-wrap");
+    if (cn) {
+      if (reduce) cn.classList.add("in");
+      else { const cio = new IntersectionObserver((es) => { if (es[0].isIntersecting) { cn.classList.add("in"); cio.disconnect(); } }, { threshold: 0.6 }); cio.observe(cn); this._cnIO = cio; }
     }
     const tl = document.querySelector(".timeline");
     const fill = tl && tl.querySelector(".tl-fill");
-    let ticking = false;
+    let ticking = false, full = false, best = 0;
+    /* finish instantly (no transition): used for jumps and the safety net */
+    const now = (el, fn) => { el.classList.add("fx-now"); fn(); void el.offsetWidth; el.classList.remove("fx-now"); };
+    const revealNow = (el) => {
+      if (el.classList.contains("in")) return;
+      if (this._io) this._io.unobserve(el);
+      now(el, () => { el.classList.add("in"); el.dataset.revealed = "true"; });
+    };
     const update = () => {
       ticking = false;
+      /* safety net: anything already above the viewport is shown in its final state */
+      document.querySelectorAll(".reveal:not(.in)").forEach((el) => { if (el.getBoundingClientRect().bottom < 0) revealNow(el); });
+      uls.forEach((ul) => { if (!ul.classList.contains("drawn") && ul.getBoundingClientRect().bottom < 0) now(ul, () => ul.classList.add("drawn")); });
       if (!tl || !fill) return;
       const vh = window.innerHeight, r = tl.getBoundingClientRect(), h = r.height - 16;
-      const filled = reduce ? h : Math.min(h, Math.max(0, vh * .6 - (r.top + 8)));
-      fill.style.transform = "scaleY(" + (h > 0 ? filled / h : 0).toFixed(4) + ")";
+      if (r.bottom < 0) full = true;
+      /* the line only ever grows: scrolling back up never empties it */
+      best = Math.max(best, reduce || full ? h : Math.min(h, Math.max(0, vh * .6 - (r.top + 8))));
+      fill.style.transform = "scaleY(" + (h > 0 ? best / h : 0).toFixed(4) + ")";
       tl.querySelectorAll(".tl").forEach((item) => {
+        if (item.classList.contains("on")) return;
         const dot = item.querySelector(".dot"); if (!dot) return;
         const dr = dot.getBoundingClientRect(), y = dr.top + dr.height / 2 - (r.top + 8);
-        item.classList.toggle("on", reduce || y <= filled);
+        if (reduce || y <= best) {
+          if (full) { item.classList.add("tl-settled"); now(item, () => item.classList.add("on")); }
+          else item.classList.add("on");
+        }
       });
+    };
+    /* jump to a section: everything above it is finished at once, before the scroll starts */
+    this._settleAbove = (target) => {
+      const y = target.getBoundingClientRect().top;
+      if (this._heroLock && target.id !== "top") { const hero = document.querySelector(".hero"); if (hero && hero.getBoundingClientRect().top < y) this._heroLock(); }
+      document.querySelectorAll(".reveal:not(.in)").forEach((el) => { if (el.getBoundingClientRect().top < y) revealNow(el); });
+      uls.forEach((ul) => { if (!ul.classList.contains("drawn") && ul.getBoundingClientRect().top < y) now(ul, () => ul.classList.add("drawn")); });
+      if (tl && tl.getBoundingClientRect().top < y) {
+        if (tl.getBoundingClientRect().bottom <= y) full = true;
+        if (fill) now(fill, () => update());
+      }
     };
     this._fx = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
     window.addEventListener("scroll", this._fx, { passive: true });
     window.addEventListener("resize", this._fx);
     update();
+  }
+
+  initJumps() {
+    const settle = (id) => {
+      const t = id && document.getElementById(decodeURIComponent(id));
+      if (t && this._settleAbove) this._settleAbove(t);
+      return t;
+    };
+    /* capture phase: runs before the link's own smooth scroll begins */
+    this._onJumpClick = (e) => {
+      const a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (a && a.getAttribute("href").length > 1) settle(a.getAttribute("href").slice(1));
+    };
+    document.addEventListener("click", this._onJumpClick, true);
+    this._onHash = () => settle(location.hash.slice(1));
+    window.addEventListener("hashchange", this._onHash);
+    /* loaded with a #hash: settle, then land on the section (it did not exist yet when the browser tried) */
+    if (location.hash.length > 1) {
+      const t = settle(location.hash.slice(1));
+      if (t) requestAnimationFrame(() => t.scrollIntoView({ behavior: "instant", block: "start" }));
+    }
   }
 
   setMenu(open) {
@@ -1198,60 +1433,149 @@ class Component extends DCLogic {
     });
   }
 
+  initCompareSwipe(reduce) {
+    const cmp = document.querySelector(".compare-scroll"); if (!cmp) return;
+    const box = cmp.parentElement, hint = document.querySelector(".cmp-hint");
+    const sync = () => {
+      const max = cmp.scrollWidth - cmp.clientWidth, can = max > 4;
+      cmp.classList.toggle("is-scrolled", cmp.scrollLeft > 2);
+      box.classList.toggle("can-scroll", can);
+      box.classList.toggle("at-end", cmp.scrollLeft >= max - 4);
+      if (hint) hint.classList.toggle("can-scroll", can);
+    };
+    let peeking = false;
+    cmp.addEventListener("scroll", () => { sync(); if (!peeking && cmp.scrollLeft > 8 && hint) hint.classList.add("used"); }, { passive: true });
+    this._cmpResize = sync; window.addEventListener("resize", sync); sync();
+    if (reduce) return;
+    /* one gentle peek the first time the table comes into view on a narrow screen */
+    const peekIO = new IntersectionObserver((entries) => {
+      if (!entries[0].isIntersecting) return;
+      peekIO.disconnect();
+      if (cmp.scrollWidth - cmp.clientWidth <= 4 || cmp.scrollLeft > 0) return;
+      peeking = true;
+      setTimeout(() => {
+        cmp.scrollTo({ left: 64, behavior: "smooth" });
+        setTimeout(() => { cmp.scrollTo({ left: 0, behavior: "smooth" }); setTimeout(() => { peeking = false; }, 500); }, 650);
+      }, 500);
+    }, { threshold: 0.6 });
+    peekIO.observe(cmp); this._cmpPeek = peekIO;
+  }
+
   componentWillUnmount() {
+    if (this._cmpResize) window.removeEventListener("resize", this._cmpResize);
+    if (this._cmpPeek) this._cmpPeek.disconnect();
     if (this._io) this._io.disconnect();
-    if (this._countIO) this._countIO.disconnect();
     if (this._onScroll) window.removeEventListener("scroll", this._onScroll);
     if (this._secIO) this._secIO.disconnect();
+    if (this._onJumpClick) { document.removeEventListener("click", this._onJumpClick, true); window.removeEventListener("hashchange", this._onHash); }
     if (this._fx) { window.removeEventListener("scroll", this._fx); window.removeEventListener("resize", this._fx); }
+    if (this._heroWheel) { window.removeEventListener("wheel", this._heroWheel); window.removeEventListener("keydown", this._heroKey); window.removeEventListener("touchstart", this._heroTouchStart); window.removeEventListener("touchmove", this._heroTouchMove); }
     if (this._heroFx) { window.removeEventListener("scroll", this._heroFx); window.removeEventListener("resize", this._heroRelayout); window.removeEventListener("load", this._heroRelayout); }
     if (this._ulIO) this._ulIO.disconnect();
+    if (this._cnIO) this._cnIO.disconnect();
     if (this._onKey) window.removeEventListener("keydown", this._onKey);
+  }
+
+  validateForm() {
+    const f = this.state.form, errors = {};
+    const faculty = f.type === "faculty";
+    if (!f.name.trim()) errors.name = faculty ? "Please enter your name." : "Please enter the parent's name.";
+    if (!/^[6-9]\d{9}$/.test(this.cleanPhone(f.phone))) errors.phone = "Please enter a valid 10-digit mobile number";
+    if (f.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) errors.email = "That email address doesn't look right.";
+    if (this.state.errors.cv && faculty) errors.cv = this.state.errors.cv;
+    if (!f.consent) errors.consent = "Please tick this box so we can contact you on WhatsApp.";
+    return errors;
+  }
+
+  cleanPhone(v) {
+    let d = String(v || "").replace(/[\s\-()]/g, "");
+    if (/^\+91\d{10}$/.test(d)) d = d.slice(3);
+    else if (/^0\d{10}$/.test(d)) d = d.slice(1);
+    return d;
   }
 
   async sendEnquiry() {
     const f = this.state.form;
     if (this.state.status === "sending") return;
-    if (f.honey) { this.setState({ status: "sent", error: "" }); return; }
-    if (!f.name.trim()) return this.setState({ status: "error", error: "Please enter the parent's name." });
-    if (f.phone.replace(/\D/g, "").length < 10) return this.setState({ status: "error", error: "Please enter a valid 10-digit phone number." });
-    if (f.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) return this.setState({ status: "error", error: "That email address doesn't look right." });
+    const faculty = f.type === "faculty";
+    if (f.honey) { this.setState({ status: "sent", error: "", errors: {} }); return; }
+    const errors = this.validateForm();
+    if (Object.keys(errors).length) {
+      this.setState({ status: "idle", error: "", errors });
+      const first = document.querySelector(errors.name ? "#f-name" : errors.phone ? "#f-phone" : errors.email ? "#f-email" : errors.cv ? "#f-cv" : "#f-consent");
+      if (first) first.focus();
+      return;
+    }
+    let last = 0;
+    try { last = parseInt(localStorage.getItem("kneLastEnquiry") || "0", 10); } catch (e) {}
+    if (Date.now() - last < RESEND_MS) return this.setState({ status: "error", error: "You've just sent a message. Please wait a minute before sending another.", errors: {} });
+    const failMsg = "Something went wrong. Please write to us at " + CONTACT_EMAIL + ".";
     if (!ENQUIRY_EMAIL) {
       console.warn("ENQUIRY_EMAIL is not set in index.html — enquiries cannot be delivered.");
-      return this.setState({ status: "error", error: "Online enquiries are being set up. Please call us on +91 88866 37300 meanwhile." });
+      return this.setState({ status: "error", error: failMsg, errors: {} });
     }
-    this.setState({ status: "sending", error: "" });
+    this.setState({ status: "sending", error: "", errors: {} });
     try {
-      const payload = {
-        "Parent name": f.name.trim(),
-        "Phone": f.phone.trim(),
-        "Email": f.email.trim() || "—",
-        "School": f.school,
-        "Child's class": f.grade.trim() || "—",
-        "Message": f.message.trim() || "—",
-        "Page": location.href,
-        _subject: "New admission enquiry — " + f.school,
-        _template: "table",
-        _captcha: "false",
-      };
-      if (f.email.trim()) payload._replyto = f.email.trim();
+      const fd = new FormData();
+      const add = (k, v) => fd.append(k, v);
+      add("Type", faculty ? "Faculty" : "Admission");
+      add(faculty ? "Name" : "Parent name", f.name.trim());
+      add("WhatsApp", this.cleanPhone(f.phone));
+      add("Email", f.email.trim() || "—");
+      add("School", f.school);
+      if (faculty) add("Subject", f.subject.trim() || "—");
+      else add("Child's class", f.grade || "—");
+      add("Message", f.message.trim() || "—");
+      add("Consent", "Agreed to be contacted on WhatsApp");
+      add("Submitted at", new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" }) + " IST");
+      add("Page", location.href);
+      add("_subject", (faculty ? "Faculty application — " : "Admission enquiry — ") + f.school);
+      add("_template", "table");
+      add("_captcha", "false");
+      if (f.email.trim()) add("_replyto", f.email.trim());
+      if (faculty && this._cvFile) add("attachment", this._cvFile, this._cvFile.name);
       const res = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(ENQUIRY_EMAIL), {
         method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify(payload),
+        headers: { "Accept": "application/json" },
+        body: fd,
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || String(data.success) !== "true") throw new Error(data.message || "Send failed");
-      this.setState({ status: "sent", error: "", form: { ...this.state.form, name: "", phone: "", email: "", grade: "", message: "" } });
+      try { localStorage.setItem("kneLastEnquiry", String(Date.now())); } catch (e) {}
+      this._cvFile = null;
+      this.setState({ status: "sent", error: "", errors: {}, form: { ...this.state.form, name: "", phone: "", email: "", grade: "", subject: "", message: "", consent: false } });
     } catch (err) {
       console.warn("Enquiry failed:", err);
-      this.setState({ status: "error", error: "Sorry, we couldn't send your enquiry. Please try again, or call +91 88866 37300." });
+      this.setState({ status: "error", error: failMsg });
     }
   }
 
+  /* every school fact comes from data/schools.js */
+  schoolVals(pick) {
+    if (!this._schoolVals) {
+      const K = window.KNE_SCHOOLS;
+      const schools = K.SCHOOLS.map((s) => ({ ...K.view(s), pick: pick(s.shortName) }));
+      this._schoolVals = {
+        schools,
+        S: Object.fromEntries(schools.map((s) => [s.id, s])),
+        schoolsByYear: [...schools].sort((a, b) => a.established - b.established),
+      };
+    }
+    return this._schoolVals;
+  }
+
   renderVals() {
-    const set = (k) => (e) => this.setState({ form: { ...this.state.form, [k]: e.target.value }, status: this.state.status === "sending" ? "sending" : "idle", error: "" });
-    const pick = (school) => () => { document.documentElement.classList.remove("menu-open"); this.setState({ form: { ...this.state.form, school }, menuOpen: false }); };
+    const set = (k) => (e) => this.setState({ form: { ...this.state.form, [k]: e.target.value }, status: this.state.status === "sending" ? "sending" : "idle", error: "", errors: { ...this.state.errors, [k]: undefined } });
+    const pick = (school) => () => { document.documentElement.classList.remove("menu-open"); this.setState({ form: { ...this.state.form, school, type: "admission" }, menuOpen: false }); };
+    const setType = (type) => () => {
+      const f = this.state.form;
+      if (f.type === type) return;
+      let school = f.school;
+      if (type === "admission" && !SCHOOL_SHORT.includes(school)) school = SCHOOL_SHORT[0];
+      if (type === "faculty") school = ANY_SCHOOL;
+      this.setState({ form: { ...f, type, school, grade: classOptionsFor(school).includes(f.grade) ? f.grade : "" }, status: this.state.status === "sending" ? "sending" : "idle", error: "", errors: {} });
+    };
+    const faculty = this.state.form.type === "faculty";
     const st = this.state.status;
 
     return {
@@ -1261,36 +1585,74 @@ class Component extends DCLogic {
       burgerLabel: this.state.menuOpen ? "Close menu" : "Open menu",
       toggleMenu: () => this.setMenu(!this.state.menuOpen),
       closeMenu: () => this.setMenu(false),
-      pickIndus: pick("Montessori Indus Residential School"),
-      pickMonte: pick("Monté International School"),
-      pickMinds: pick("MINDS (Grades 6–12 · CBSE + Aakash)"),
+      ...this.schoolVals(pick),
 
 
-      compare: [
-        { k: "Board", a: "CBSE", b: "CBSE + Aakash", c: "Cambridge (IGCSE)" },
-        { k: "Grades", a: "K–10", b: "6–12", c: "K–12" },
-        { k: "Type", a: "Fully residential", b: "Residential", c: "Hybrid · day & residential" },
-        { k: "Campus", a: "13 acres · NH-44, Kurnool", b: "NH-44, Kurnool", c: "9 acres · outskirts of Kurnool" },
-        { k: "Students", a: "3,827", b: "1,669", c: "1,500" },
-        { k: "Established", a: "2011", b: "2022", c: "2016" },
-      ],
 
 
 
       contactEmail: CONTACT_EMAIL,
       social: SOCIAL.filter((s) => s.href),
+      partners: PARTNERS,
       year: new Date().getFullYear(),
 
       form: this.state.form,
       onName: set("name"),
       onPhone: set("phone"),
       onEmail: set("email"),
-      onSchool: set("school"),
+      onSchool: (e) => { const school = e.target.value; const f = this.state.form; this.setState({ form: { ...f, school, grade: classOptionsFor(school).includes(f.grade) ? f.grade : "" } }); },
+      onSubject: set("subject"),
+      onConsent: (e) => this.setState({ form: { ...this.state.form, consent: e.target.checked }, errors: { ...this.state.errors, consent: undefined } }),
+      onCv: (e) => {
+        const file = e.target.files && e.target.files[0];
+        let cv;
+        if (file && !/\.(pdf|docx?)$/i.test(file.name)) cv = "Please choose a PDF or Word file.";
+        else if (file && file.size > CV_MAX) cv = "That file is larger than 5 MB. Please choose a smaller one.";
+        this._cvFile = file && !cv ? file : null;
+        if (cv) e.target.value = "";
+        this.setState({ errors: { ...this.state.errors, cv } });
+      },
+      segKey: (e) => {
+        if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(e.key)) return;
+        e.preventDefault();
+        const next = (e.key === "Home") ? "admission" : (e.key === "End") ? "faculty" : (this.state.form.type === "admission" ? "faculty" : "admission");
+        setType(next)();
+        setTimeout(() => { const b = document.querySelector('.seg [aria-checked="true"]'); if (b) b.focus(); }, 0);
+      },
+      sendAnother: () => this.setState({ status: "idle", error: "", errors: {} }),
       onGrade: set("grade"),
       onMessage: set("message"),
       onHoney: set("honey"),
       submit: (e) => { if (e && e.preventDefault) e.preventDefault(); this.sendEnquiry(); },
-      submitLabel: st === "sending" ? "Sending…" : st === "sent" ? "✓ Enquiry sent — send another" : "Send enquiry",
+      submitLabel: st === "sending" ? "Sending…" : "Send message",
+      sending: st === "sending",
+      sendingStr: String(st === "sending"),
+      notSent: st !== "sent",
+      errors: this.state.errors,
+      nameInvalid: String(!!this.state.errors.name),
+      phoneInvalid: String(!!this.state.errors.phone),
+      emailInvalid: String(!!this.state.errors.email),
+      cvInvalid: String(!!this.state.errors.cv),
+      consentInvalid: String(!!this.state.errors.consent),
+      admTab: faculty ? "-1" : "0",
+      facTab: faculty ? "0" : "-1",
+      admNoteCls: faculty ? "" : "is-on",
+      facNoteCls: faculty ? "is-on" : "",
+      cEyebrow: faculty ? "Careers" : "Admissions 2026–27",
+      cLede: faculty ? "Want to teach with us? Share a few details and we'll get back to you." : "Looking for the right school for your child? Tell us a little about them and we'll guide you.",
+      campuses: CAMPUSES,
+      schoolOptions: faculty ? [ANY_SCHOOL, ...SCHOOL_SHORT] : SCHOOL_SHORT,
+      classOptions: classOptionsFor(this.state.form.school),
+      yes: true,
+      gradeCls: this.state.form.grade ? "" : "is-hint",
+      isAdmission: !faculty,
+      isAdmissionStr: String(!faculty),
+      isFacultyStr: String(faculty),
+      isFaculty: faculty,
+      pickAdmission: setType("admission"),
+      pickFaculty: setType("faculty"),
+      nameLabel: faculty ? "Your name" : "Parent's name",
+      msgPlaceholder: faculty ? "Your qualifications and teaching experience" : "Your child's previous school? Your location? Anything else you'd like us to know",
       hasError: st === "error",
       error: this.state.error,
       sent: st === "sent",
