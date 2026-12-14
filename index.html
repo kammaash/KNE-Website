@@ -39,7 +39,7 @@
 </script>
 <script>
 /* EDITING MODE: true = play the intro on every reload. Set to false before going live (then it plays once per session). */
-var KNE_INTRO_EVERY_LOAD = true;
+var KNE_INTRO_EVERY_LOAD = false;
 document.documentElement.classList.add("kne-anim");
 try{if(!KNE_INTRO_EVERY_LOAD&&sessionStorage.getItem("kne-intro-seen")==="1")document.documentElement.classList.add("kne-skip");}catch(e){}
 </script>
