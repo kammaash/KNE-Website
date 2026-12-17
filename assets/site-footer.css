@@ -1,0 +1,39 @@
+/* Shared site footer (index, montessori-indus, monte-international, privacy):
+   one slim row: © K.N. Educational Society · Privacy notice | hand-written "back to top".
+   ≤767px: the two parts stack and centre. Hover motion is off for reduced motion. */
+.site-footer{
+  --sf-ink:#EEE7DD;
+  --sf-muted:rgba(238,231,221,.64);      /* ≈7:1 on the navy */
+  --sf-green:#7ccf79;
+  background:#0f1c38;color:var(--sf-muted);
+  font-family:'Hanken Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5
+}
+.site-footer a{color:inherit;text-decoration:none}
+.site-footer a:focus-visible{outline:2px solid #e8541b;outline-offset:4px;border-radius:2px}
+.sf-wrap{max-width:1240px;margin:0 auto;padding:22px 32px}
+.sf-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 32px;font-size:14px}
+.sf-bottom p{margin:0}
+.sf-bottom a{color:var(--sf-muted);transition:color .25s ease}
+.sf-bottom a:hover,.sf-bottom a:focus-visible{color:var(--sf-ink)}
+.sf-dot{margin:0 10px;opacity:.6}
+/* underline grows from the left */
+.sf-u{padding-bottom:3px;background-image:linear-gradient(currentColor,currentColor);background-repeat:no-repeat;background-position:left bottom;background-size:0% 1px;transition:background-size .35s cubic-bezier(.22,.61,.36,1)}
+a:hover > .sf-u,a:focus-visible > .sf-u{background-size:100% 1px}
+.sf-end{display:flex;align-items:center}
+/* hand-written "back to top" */
+.sf-bottom .sf-back{position:relative;font-family:'Caveat',cursive;font-weight:600;font-size:20px;line-height:1;color:var(--sf-green);transform:rotate(-3deg)}
+.sf-bottom .sf-back:hover,.sf-bottom .sf-back:focus-visible{color:#a6e6a3}
+.sf-up{display:inline-block;transition:transform .3s cubic-bezier(.22,.61,.36,1)}
+.sf-back:hover .sf-up,.sf-back:focus-visible .sf-up{transform:translateY(-4px)}
+.sf-back svg{position:absolute;left:-2%;bottom:-7px;width:104%;height:7px;overflow:visible}
+.sf-back path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.sf-back:hover path,.sf-back:focus-visible path{animation:sfRedraw .5s ease-out}
+@keyframes sfRedraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media (max-width:767px){
+  .sf-wrap{padding:20px 20px 22px}
+  .sf-bottom{flex-direction:column;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  .site-footer *{transition:none!important;animation:none!important}
+  .sf-back:hover .sf-up{transform:none}
+}

@@ -8,7 +8,8 @@
 <link rel="icon" type="image/png" href="assets/kne-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=Hanken+Grotesk:wght@400;600&amp;family=Space+Mono&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;family=Hanken+Grotesk:wght@400;600&amp;family=Caveat:wght@600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site-footer.css">
 <style>
   *{box-sizing:border-box}
   body{margin:0;background:#fffaf5;color:#26201d;font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:16.5px;line-height:1.7}
@@ -16,15 +17,15 @@
   .back{display:inline-flex;align-items:center;gap:8px;margin-bottom:36px;color:#16294d;font-weight:600;font-size:14.5px;text-decoration:none}
   .back:hover{color:#e8541b}
   .back img{height:34px;width:auto}
-  .kicker{font-family:'Space Mono',monospace;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#16294d}
+  .kicker{font-weight:600;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:#16294d}
   h1{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:44px;line-height:1.1;margin:10px 0 8px}
   h2{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:25px;margin:36px 0 6px}
   p,li{color:#4a413c}
   ul{padding-left:20px;margin:8px 0}
   li{margin:4px 0}
-  a{color:#16294d}
+  a{color:#16294d;overflow-wrap:anywhere}
   a:hover{color:#e8541b}
-  .updated{font-size:14px;color:#8a7d75;margin:0}
+  .updated{font-size:14px;color:#655a53;margin:0}
 </style>
 </head>
 <body>
@@ -60,5 +61,15 @@
   <h2>Contact</h2>
   <p>Questions about this notice: <a href="mailto:indusexamcorrections@kneducationalsociety.net">indusexamcorrections@kneducationalsociety.net</a></p>
 </main>
+<footer class="site-footer">
+  <div class="sf-wrap">
+    <div class="sf-bottom">
+      <p>© 2026 K.N. Educational Society<span class="sf-dot" aria-hidden="true">·</span><a href="privacy.html"><span class="sf-u">Privacy notice</span></a><span class="sf-dot" aria-hidden="true">·</span><span class="sf-cbse">CBSE disclosure: <a href="cbse-disclosure-indus.html"><span class="sf-u">Montessori Indus</span></a>, <a href="cbse-disclosure-monte.html"><span class="sf-u">Monté International</span></a></span></p>
+      <div class="sf-end">
+        <a href="#" class="sf-back">back to top <span class="sf-up" aria-hidden="true">↑</span><svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M2 5C18 3 34 6 52 4S84 3 98 5"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

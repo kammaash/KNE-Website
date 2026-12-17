@@ -1,0 +1,43 @@
+/* CBSE mandatory public disclosure pages (cbse-disclosure-indus.html, cbse-disclosure-monte.html).
+   Same palette and type as privacy.html. ≤640px: each table row stacks (label above value). */
+*{box-sizing:border-box}
+body{margin:0;background:#fffaf5;color:#26201d;font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+main{max-width:920px;margin:0 auto;padding:48px 24px 88px}
+a{color:#16294d}
+a:hover{color:#e8541b}
+.back{display:inline-block;margin-bottom:32px;font-weight:600;font-size:14.5px;text-decoration:none}
+.kicker{font-weight:600;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:#655a53}
+h1{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:44px;line-height:1.1;margin:10px 0 6px;color:#16294d}
+.sub{margin:0 0 18px;font-weight:600;color:#26201d}
+.intro{margin:0 0 8px;color:#4a413c;max-width:680px}
+.also{margin:0 0 8px;font-size:14.5px;color:#655a53}
+section{margin-top:44px}
+h2{display:flex;align-items:center;gap:12px;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:27px;margin:0 0 12px;color:#16294d}
+h2 .sl{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#16294d;color:#fffaf5;font-family:'Hanken Grotesk',sans-serif;font-size:15px;font-weight:700}
+h3{font-size:15px;font-weight:700;margin:22px 0 8px;color:#26201d}
+.t{width:100%;border-collapse:collapse;background:#fff;border:1px solid #eadfd3;border-radius:10px;overflow:hidden}
+.t th,.t td{text-align:left;vertical-align:top;padding:13px 16px;border-top:1px solid #f0e7dd}
+.t tr:first-child th,.t tr:first-child td{border-top:0}
+.t tbody th{width:44%;font-weight:600;color:#26201d}
+.t .n{display:inline-block;min-width:24px;color:#655a53;font-weight:600;font-variant-numeric:tabular-nums}
+.t td{color:#3b332f;overflow-wrap:anywhere}
+.res thead th{font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#655a53;background:#fbf5ee;border-top:0}
+.lead{display:block;margin-bottom:6px}
+.note{display:block;margin-top:4px;font-size:14px;color:#655a53}
+.doc{display:flex;align-items:center;gap:8px;margin:4px 0;font-weight:600;text-decoration:none}
+.doc::before{content:"PDF";flex:none;font-size:10.5px;font-weight:700;letter-spacing:.06em;color:#fff;background:#b4232a;border-radius:4px;padding:2px 5px}
+.doc:hover{text-decoration:underline}
+.st{display:inline-block;font-size:13.5px;font-weight:600;padding:2px 10px;border-radius:999px}
+.st-tbu{background:#f4ece2;color:#6b5b4e}
+.st-req{background:#e8eef7;color:#16294d}
+.fine{font-size:13.5px;color:#655a53;margin:10px 2px 0}
+@media (max-width:640px){
+  main{padding:32px 16px 64px}
+  h1{font-size:34px}
+  .t:not(.res) tr,.t:not(.res) th,.t:not(.res) td{display:block;width:auto}
+  .t:not(.res) tbody th{padding-bottom:2px}
+  .t:not(.res) td{border-top:0;padding-top:4px;padding-left:40px}
+  .res th,.res td{padding:10px 8px;font-size:14px}
+  .res thead th{font-size:11px;letter-spacing:.04em}
+}
+@media print{.site-footer,.back,.also{display:none}.t{break-inside:auto}tr{break-inside:avoid}}
