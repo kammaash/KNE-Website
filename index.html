@@ -607,8 +607,8 @@ window.addEventListener("load", function () { window.kneArrow(); });
   .field select option{color:#26201d}
   .f-err{margin:2px 0 0;font-size:12.5px;line-height:1.4;color:#b3261e}
   .field input[aria-invalid="true"],.field select[aria-invalid="true"],.field textarea[aria-invalid="true"],.f-consent input[aria-invalid="true"]{border-color:#b3261e}
-  .f-file{padding:10px 12px!important;font-size:13.5px!important;cursor:pointer}
-  .f-file::file-selector-button{margin-right:12px;padding:7px 14px;border:1px solid rgba(38,32,29,.18);border-radius:var(--radius-pill);background:#faf5f1;color:#16294d;font-family:inherit;font-weight:600;font-size:13px;cursor:pointer}
+  .f-cv-note{margin:2px 0 14px;font-size:13.5px;line-height:1.55;overflow-wrap:anywhere}
+  .f-cv-note a{color:inherit;text-decoration:underline;text-underline-offset:2px}
   .f-consent{display:flex;gap:10px;align-items:flex-start;margin:4px 0 14px;font-size:13.5px;line-height:1.45;color:#4a413c}
   .f-consent input{flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:#16294d;cursor:pointer}
   .f-consent label em{color:#e8541b;font-style:normal}
@@ -657,7 +657,7 @@ window.addEventListener("load", function () { window.kneArrow(); });
   .field label{font-size:12.5px;font-weight:600;color:#4a413c}
   .field label em{color:#e8541b;font-style:normal}
   .field input,.field select,.field textarea{width:100%;padding:12px 14px;border:1px solid rgba(38,32,29,.18);border-radius:var(--radius-sm);font-family:inherit;font-size:14.5px;background:#fff;color:#26201d;outline:none;transition:border-color .2s ease,box-shadow .2s ease}
-  .field input:not([type="checkbox"]):not(.f-file),.field select{height:48px;padding-top:0;padding-bottom:0}
+  .field input:not([type="checkbox"]),.field select{height:48px;padding-top:0;padding-bottom:0}
   .field textarea{resize:vertical;min-height:0}
   .field input:focus,.field select:focus,.field textarea:focus{border-color:#16294d;box-shadow:0 0 0 3px rgba(22,41,77,.12)}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -935,8 +935,7 @@ window.addEventListener("load", function () { window.kneArrow(); });
         </sc-if>
       </div>
       <sc-if value="{{ isFaculty }}" hint-placeholder-val="{{ false }}">
-      <div class="field"><label for="f-cv">Upload CV <span class="opt">(optional · PDF or Word, max 5 MB)</span></label><input id="f-cv" class="f-file" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-invalid="{{ cvInvalid }}" aria-describedby="f-cv-err" onChange="{{ onCv }}">
-        <sc-if value="{{ errors.cv }}" hint-placeholder-val="{{ false }}"><p class="f-err" id="f-cv-err">{{ errors.cv }}</p></sc-if></div>
+      <p class="f-cv-note">To share your CV, please email it to <a href="mailto:indusexamcorrections@kneducationalsociety.net">indusexamcorrections@kneducationalsociety.net</a>.</p>
       </sc-if>
       <div class="field"><label for="f-msg">Message <em>*</em></label><textarea id="f-msg" rows="3" placeholder="{{ msgPlaceholder }}" required aria-required="true" aria-invalid="{{ messageInvalid }}" aria-describedby="f-message-err" value="{{ form.message }}" onInput="{{ onMessage }}"></textarea>
           <sc-if value="{{ errors.message }}" hint-placeholder-val="{{ false }}"><p class="f-err" id="f-message-err">{{ errors.message }}</p></sc-if></div>
@@ -979,11 +978,10 @@ window.addEventListener("load", function () { window.kneArrow(); });
 <script type="text/x-dc" data-dc-script>
 /* ================== SITE SETTINGS — edit these ================== */
 
-/* Every enquiry from the form is emailed (via formsubmit.co) to indusexamcorrections@kneducationalsociety.net.
-   This is FormSubmit's alias for that address (from its activation email, 2026-12-17), so the form's
-   endpoint does not expose the address itself. Each new website address (localhost, the live domain)
-   needs a one-time "Activate Form" click in the email FormSubmit sends after its first enquiry. */
-const ENQUIRY_EMAIL = "e0c1c341109f1418db06fe6798044391";
+/* Every enquiry from the form is emailed (via web3forms.com, free plan: 250 a month, no file uploads)
+   to indusexamcorrections@kneducationalsociety.net. This access key is public by design; it only
+   lets a form send to that inbox. The same key is used in montessori-indus.html and monte-international.html. */
+const WEB3FORMS_KEY = "61be44f7-a1e2-4169-ae0d-497f79b1c236";
 
 /* Public contact email shown on the page. */
 const CONTACT_EMAIL = "indusexamcorrections@kneducationalsociety.net";
@@ -1000,7 +998,6 @@ const classOptionsFor = (shortName) => {
 };
 const SCHOOL_SHORT = window.KNE_SCHOOLS.SCHOOLS.map((x) => x.shortName);
 const ANY_SCHOOL = "Any school";
-const CV_MAX = 5 * 1024 * 1024;
 const RESEND_MS = 60 * 1000;
 const SEND_TIMEOUT_MS = 20 * 1000;   /* the form service must answer within this, or the visitor sees the error */
 
@@ -1563,7 +1560,6 @@ class Component extends DCLogic {
     if (f.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) errors.email = "That email address doesn't look right.";
     if (!faculty && !f.grade) errors.grade = "Please choose the class your child is enrolling in.";
     if (faculty && !f.subject.trim()) errors.subject = "Please enter the subject you teach.";
-    if (this.state.errors.cv && faculty) errors.cv = this.state.errors.cv;
     if (!f.message.trim()) errors.message = "Please write a short message.";
     if (!f.consent) errors.consent = "Please tick this box so we can contact you on WhatsApp.";
     return errors;
@@ -1584,7 +1580,7 @@ class Component extends DCLogic {
     const errors = this.validateForm();
     if (Object.keys(errors).length) {
       this.setState({ status: "idle", error: "", errors });
-      const first = document.querySelector(errors.name ? "#f-name" : errors.phone ? "#f-phone" : errors.email ? "#f-email" : errors.grade ? "#f-class" : errors.subject ? "#f-subject" : errors.cv ? "#f-cv" : errors.message ? "#f-msg" : "#f-consent");
+      const first = document.querySelector(errors.name ? "#f-name" : errors.phone ? "#f-phone" : errors.email ? "#f-email" : errors.grade ? "#f-class" : errors.subject ? "#f-subject" : errors.message ? "#f-msg" : "#f-consent");
       if (first) first.focus();
       return;
     }
@@ -1592,35 +1588,33 @@ class Component extends DCLogic {
     try { last = parseInt(localStorage.getItem("kneLastEnquiry") || "0", 10); } catch (e) {}
     if (Date.now() - last < RESEND_MS) return this.setState({ status: "error", error: "You've just sent a message. Please wait a minute before sending another.", errors: {} });
     const failMsg = "Something went wrong. Please write to us at " + CONTACT_EMAIL + ".";
-    if (!ENQUIRY_EMAIL) {
-      console.warn("ENQUIRY_EMAIL is not set in index.html — enquiries cannot be delivered.");
+    if (!WEB3FORMS_KEY) {
+      console.warn("WEB3FORMS_KEY is not set in index.html — enquiries cannot be delivered.");
       return this.setState({ status: "error", error: failMsg, errors: {} });
     }
     this.setState({ status: "sending", error: "", errors: {} });
     try {
       const fd = new FormData();
       const add = (k, v) => fd.append(k, v);
+      add("access_key", WEB3FORMS_KEY);
+      add("subject", (faculty ? "Faculty application — " : "Admission enquiry — ") + f.school);
+      add("from_name", "Montessori website");
       add("Type", faculty ? "Faculty" : "Admission");
       add(faculty ? "Name" : "Parent name", f.name.trim());
       add("WhatsApp", this.cleanPhone(f.phone));
-      add("Email", f.email.trim() || "—");
+      if (f.email.trim()) add("email", f.email.trim());   /* also becomes the reply-to address */
       add("School", f.school);
-      if (faculty) add("Subject", f.subject.trim() || "—");
+      if (faculty) add("Subject taught", f.subject.trim() || "—");
       else add("Child's class", f.grade || "—");
       add("Message", f.message.trim() || "—");
       add("Consent", "Agreed to be contacted on WhatsApp");
       add("Submitted at", new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" }) + " IST");
       add("Page", location.href);
-      add("_subject", (faculty ? "Faculty application — " : "Admission enquiry — ") + f.school);
-      add("_template", "table");
-      add("_captcha", "false");
-      if (f.email.trim()) add("_replyto", f.email.trim());
-      if (faculty && this._cvFile) add("attachment", this._cvFile, this._cvFile.name);
       /* never leave the button on "Sending…": give up after SEND_TIMEOUT_MS and show the error with our email */
       const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), SEND_TIMEOUT_MS);
       let res, data;
       try {
-        res = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(ENQUIRY_EMAIL), {
+        res = await fetch("https://api.web3forms.com/submit", {
           method: "POST",
           headers: { "Accept": "application/json" },
           body: fd,
@@ -1630,7 +1624,6 @@ class Component extends DCLogic {
       } finally { clearTimeout(timer); }
       if (!res.ok || String(data.success) !== "true") throw new Error(data.message || "Send failed");
       try { localStorage.setItem("kneLastEnquiry", String(Date.now())); } catch (e) {}
-      this._cvFile = null;
       this.setState({ status: "sent", sentName: f.name.trim().split(/\s+/)[0] || "", error: "", errors: {}, form: { ...this.state.form, name: "", phone: "", email: "", grade: "", subject: "", message: "", consent: false } });
     } catch (err) {
       console.warn("Enquiry failed:", err);
@@ -1690,15 +1683,6 @@ class Component extends DCLogic {
       onSchool: (e) => { const school = e.target.value; const f = this.state.form; this.setState({ form: { ...f, school, grade: classOptionsFor(school).includes(f.grade) ? f.grade : "" } }); },
       onSubject: set("subject"),
       onConsent: (e) => this.setState({ form: { ...this.state.form, consent: e.target.checked }, errors: { ...this.state.errors, consent: undefined } }),
-      onCv: (e) => {
-        const file = e.target.files && e.target.files[0];
-        let cv;
-        if (file && !/\.(pdf|docx?)$/i.test(file.name)) cv = "Please choose a PDF or Word file.";
-        else if (file && file.size > CV_MAX) cv = "That file is larger than 5 MB. Please choose a smaller one.";
-        this._cvFile = file && !cv ? file : null;
-        if (cv) e.target.value = "";
-        this.setState({ errors: { ...this.state.errors, cv } });
-      },
       segKey: (e) => {
         if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(e.key)) return;
         e.preventDefault();
@@ -1719,7 +1703,6 @@ class Component extends DCLogic {
       nameInvalid: String(!!this.state.errors.name),
       phoneInvalid: String(!!this.state.errors.phone),
       emailInvalid: String(!!this.state.errors.email),
-      cvInvalid: String(!!this.state.errors.cv),
       gradeInvalid: String(!!this.state.errors.grade),
       subjectInvalid: String(!!this.state.errors.subject),
       messageInvalid: String(!!this.state.errors.message),

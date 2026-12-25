@@ -524,11 +524,9 @@ class Component extends DCLogic {
         if (!String(f.name || "").trim() || String(f.phone || "").replace(/\D/g, "").length < 10) { this.setState({ sendState: "invalid" }); return; }
         this.setState({ sendState: "sending" });
         try {
-          const res = await fetch("https://formsubmit.co/ajax/indusexamcorrections@kneducationalsociety.net", {
-            method: "POST",
-            headers: { "Content-Type": "application/json", "Accept": "application/json" },
-            body: JSON.stringify({ ...{ "Parent / student name": f.name, "Phone": f.phone, "Programme": f.track, "Message": f.msg || "—", "School": "Monté International School" }, "Page": location.href, _subject: "New admission enquiry — Monté International", _template: "table", _captcha: "false" }),
-          });
+          const fd = new FormData();
+          Object.entries({ access_key: "61be44f7-a1e2-4169-ae0d-497f79b1c236", subject: "New admission enquiry — Monté International", from_name: "Montessori website", "Parent / student name": f.name, "Phone": f.phone, "Programme": f.track, "Message": f.msg || "—", "School": "Monté International School", "Page": location.href }).forEach(([k, v]) => fd.append(k, v));
+          const res = await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Accept": "application/json" }, body: fd });
           const data = await res.json().catch(() => ({}));
           if (!res.ok || String(data.success) !== "true") throw new Error(data.message || "Send failed");
           this.setState({ sendState: "sent", submitted: true });
