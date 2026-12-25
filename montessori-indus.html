@@ -1,273 +1,55 @@
 <!DOCTYPE html>
+<!-- Temporary page. The full school page is kept in git: branch "school-pages-full". -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Montessori Indus Residential School | Montessori School</title>
-<meta name="description" content="Montessori Indus Residential School, Kurnool — a fully residential CBSE school from kindergarten to Grade 10, established 2011. Home of MINDS, the residential CBSE programme with IIT coaching by Aakash for Grades 6–12.">
+<title>Montessori Indus Residential School | Website being built</title>
+<meta name="description" content="The Montessori Indus Residential School website is still being built.">
+<meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
 <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
-<script src="./support.js"></script>
-</head>
-<body>
-<x-dc>
-<helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,500&amp;family=Montserrat:wght@500;600;700&amp;family=Open+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&amp;family=Caveat:wght@600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;family=Hanken+Grotesk:wght@400;600&amp;family=Caveat:wght@600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site-footer.css">
-<link rel="stylesheet" href="assets/school-mobile.css">
 <style>
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:#ffffff;color:#333333;font-family:"Open Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-  a{color:inherit;text-decoration:none}
-  ::selection{background:#971A14;color:#fff}
-  img{display:block;max-width:100%}
-  @keyframes riseIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
-  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-  @keyframes loaderPop{0%{transform:scale(.82);opacity:0}55%{transform:scale(1.04);opacity:1}100%{transform:scale(1);opacity:1}}
-  @keyframes loaderBar{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
-  @keyframes wordFloat{from{opacity:0;letter-spacing:.04em}to{opacity:1;letter-spacing:.16em}}
+  body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:#fffaf5;color:#26201d;font-family:'Hanken Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:56px 20px}
+  .logo{display:block;width:auto;max-width:100%}
+  .crest{height:132px} .wide{height:104px}
+  .kicker{margin:32px 0 0;font-weight:600;font-size:12.5px;line-height:1.6;letter-spacing:.08em;text-transform:uppercase;color:#16294d}
+  h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(36px,6vw,54px);line-height:1.1;margin:12px 0 0;max-width:15em;text-wrap:balance}
+  .u{position:relative;white-space:nowrap}
+  .u svg{position:absolute;left:0;bottom:-9px;width:100%;height:9px;overflow:visible}
+  .u path{fill:none;stroke:#1C7E1B;stroke-width:2.2;stroke-linecap:round;vector-effect:non-scaling-stroke}
+  .lede{margin:26px 0 0;max-width:30em;font-size:16.5px;line-height:1.65;color:#5a504a}
+  .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:30px}
+  .btn{display:inline-flex;align-items:center;height:46px;padding:0 24px;border:1px solid rgba(38,32,29,.22);border-radius:999px;background:#fff;color:#26201d;font-weight:600;font-size:15px;text-decoration:none}
+  .btn:hover{border-color:#16294d}
+  .btn-primary{background:#16294d;border-color:#16294d;color:#fff}
+  .btn:focus-visible{outline:2px solid #e8541b;outline-offset:3px}
+  .site-footer .sf-bottom{justify-content:center}
 </style>
-</helmet>
-
-<div class="m-page" style="max-width:100%;overflow:hidden">
-
-<div ref="{{ loaderRef }}" style="position:fixed;inset:0;z-index:9998;background:#971A14;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:opacity .6s ease">
-  <div style="position:absolute;inset:0;background:radial-gradient(120% 90% at 85% 10%,rgba(232,84,27,.55),transparent 60%)"></div>
-  <span style="position:relative;display:flex;align-items:center;justify-content:center;width:220px;padding:18px 22px;background:#fff;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.35);animation:loaderPop .9s cubic-bezier(.2,.8,.2,1) both"><img src="assets/kne-logo.svg" alt="" style="width:100%;height:auto"></span>
-  <div style="position:relative;font-family:'Poppins',sans-serif;font-weight:600;font-size:24px;color:#fff;text-transform:uppercase;text-align:center;max-width:90vw;line-height:1.3;animation:wordFloat .9s ease .25s both">Montessori Indus School</div>
-  <div style="position:relative;width:180px;height:4px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden">
-    <div style="height:100%;background:#E8511A;transform-origin:left;animation:loaderBar 1.15s cubic-bezier(.4,0,.2,1) .1s both"></div>
-  </div>
-</div>
-
-<header ref="{{ navRef }}" class="m-head" style="position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(38,32,29,.1);transition:box-shadow .3s ease">
-  <nav class="m-nav" style="max-width:1240px;margin:0 auto;padding:13px 32px;display:flex;align-items:center;justify-content:space-between;gap:20px">
-    <a href="index.html" style="display:flex;align-items:center;gap:12px">
-      <img src="assets/kne-logo.svg" alt="Montessori School" style="height:48px;width:auto">
-      <span style="display:flex;flex-direction:column;line-height:1.05">
-        <span style="font-family:'Poppins',sans-serif;font-weight:700;font-size:15.2px">Montessori Indus</span>
-        <span style="font-family:'Poppins',sans-serif;font-weight:500;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#971A14;margin-top:3px">Residential School · Est. 2011</span>
-      </span>
-    </a>
-    <div class="m-nav-links" style="display:flex;align-items:center;gap:22px;font-size:14px;font-weight:500">
-      <a href="index.html" style="opacity:.8" style-hover="opacity:1">← Home</a>
-      <a href="#minds" style="opacity:.8" style-hover="opacity:1">MINDS Program</a>
-      <a href="monte-international.html" style="opacity:.8" style-hover="opacity:1">Monté</a>
-      <a href="#admissions" style="background:#971A14;color:#fff;padding:10px 20px;border-radius:999px;font-weight:600" style-hover="background:#7A1410">Apply</a>
-    </div>
-  </nav>
-</header>
-
-<section style="background:#971A14;color:#fff;position:relative;overflow:hidden">
-  <div style="position:absolute;inset:0;background:radial-gradient(120% 90% at 85% 10%,rgba(232,84,27,.55),transparent 60%)"></div>
-  <div class="m-stack m-sec" style="max-width:1240px;margin:0 auto;padding:84px 32px;display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:center;position:relative">
-    <div>
-      <div style="font-family:'Poppins',sans-serif;font-weight:500;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:#FFCB03;animation:fadeIn .8s ease both">Residential · CBSE · Est. 2011</div>
-      <h1 class="m-h1" style="font-family:'Poppins',sans-serif;font-weight:600;font-size:52.8px;line-height:1.02;margin:16px 0 0;animation:riseIn .9s ease both">A second home<br>for every boarder.</h1>
-      <p style="max-width:500px;font-size:18px;line-height:1.62;color:#f4ddd2;margin:22px 0 0;animation:riseIn .9s ease .1s both">A fully residential CBSE school from kindergarten to Grade 10, on a large green estate on NH 44 where the renowned Montessori method meets every amenity a full childhood needs, from smart labs to secure hostels.</p>
-      <div style="margin-top:34px;animation:riseIn .9s ease .2s both">
-        <div style="font-size:12px;color:#f0cdbf">Supporting facts to be added here</div>
-      </div>
-      <div style="margin-top:34px;animation:riseIn .9s ease .3s both">
-        <a href="#admissions" class="m-btn" style="background:#fff;color:#971A14;padding:14px 28px;border-radius:999px;font-weight:700;font-size:15px" style-hover="background:#FFCB03">Enquire about admission →</a>
-      </div>
-    </div>
-    <div class="m-hide" style="aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);display:flex;align-items:flex-end;padding:20px;animation:fadeIn 1s ease both">
-      <span style="font-family:'Poppins',sans-serif;font-weight:500;font-size:11px;color:#fff;background:rgba(0,0,0,.25);padding:6px 11px;border-radius:6px">indus campus — hero photo</span>
-    </div>
-  </div>
-</section>
-
-<section class="m-stack m-sec" style="max-width:1240px;margin:0 auto;padding:80px 32px;display:grid;grid-template-columns:.9fr 1.1fr;gap:56px">
-  <div>
-    <div style="font-family:'Poppins',sans-serif;font-weight:500;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#971A14">About the campus</div>
-    <h2 class="m-h2" style="font-family:'Poppins',sans-serif;font-weight:600;font-size:33.6px;line-height:1.08;margin:14px 0 0">A home away from<br>home, since 2011.</h2>
-  </div>
-  <div>
-    <p style="font-size:17px;line-height:1.66;color:#4D4D4D;margin:0">Set on a 13-acre green campus, Montessori Indus is a fully residential school from kindergarten to Grade 10, affiliated to CBSE. It embraces the Montessori teaching method — a student-centric approach that fosters independence, critical thinking and a love for exploration.</p>
-    <p style="font-size:17px;line-height:1.66;color:#4D4D4D;margin:18px 0 0">With separate secure hostels for boys and girls, dedicated science labs, a well-stocked library, a swimming pool and expansive playgrounds, day-to-day life balances rigorous academics with sport, music and the arts.</p>
-  </div>
-</section>
-
-<section style="background:#FFF1E3;border-top:1px solid rgba(38,32,29,.07);border-bottom:1px solid rgba(38,32,29,.07)">
-  <div class="m-sec" style="max-width:1240px;margin:0 auto;padding:76px 32px">
-    <h2 style="font-family:'Poppins',sans-serif;font-weight:600;font-size:32px;line-height:1.06;margin:0 0 34px">Life at Indus</h2>
-    <div class="m-cards" style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px">
-      <sc-for list="{{ programs }}" as="p" hint-placeholder-count="6">
-        <div data-reveal style="opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease;background:#fff;border:1px solid rgba(38,32,29,.1);border-radius:14px;padding:26px 24px">
-          <div style="width:40px;height:3px;background:#971A14;border-radius:2px"></div>
-          <h4 style="font-family:'Poppins',sans-serif;font-weight:700;font-size:17.6px;margin:16px 0 0">{{ p.title }}</h4>
-          <p style="font-size:14px;line-height:1.55;color:#5C5C5C;margin:8px 0 0">{{ p.desc }}</p>
-        </div>
-      </sc-for>
-    </div>
-  </div>
-</section>
-
-<section id="minds" style="font-family:'Open Sans',sans-serif;background:#FFF1F6;color:#2B2B2B;position:relative;overflow:hidden;scroll-margin-top:64px">
-  <div style="position:absolute;inset:0;background:radial-gradient(70% 70% at 85% 0%,rgba(244,16,103,.10),transparent 60%)"></div>
-  <div class="m-sec" style="max-width:1240px;margin:0 auto;padding:84px 32px;position:relative">
-    <div class="m-stack" style="display:grid;grid-template-columns:.95fr 1.05fr;gap:52px;align-items:center">
-      <div>
-        <div style="display:inline-flex;align-items:center;gap:9px;font-family:'Montserrat',sans-serif;font-weight:600;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:#F41067"><span style="width:8px;height:8px;border-radius:50%;background:#F41067;display:inline-block"></span>MINDS · Grades 6–12 · Since 2022</div>
-        <h2 class="m-h1" style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:41.6px;line-height:1.03;margin:16px 0 0;color:#36444E">Engineered for<br>the <em style="font-style:italic;color:#F41067">top</em>.</h2>
-        <p style="max-width:500px;font-size:17px;line-height:1.64;color:#4A5560;margin:20px 0 0">MINDS is a residential CBSE programme for Grades 6 to 12 on the Indus campus, equipped with the latest amenities and built to bridge school with national competitive exams.</p>
-        <p style="max-width:500px;font-size:17px;line-height:1.64;color:#4A5560;margin:16px 0 0">Operating on a philosophy of "differentiated schooling," MINDS groups students by learning capacity and problem-solving speed rather than a rigid uniform standard — prioritising deep conceptual logic, analytical thinking and multi-disciplinary application over memorisation.</p>
-        <p style="max-width:500px;font-size:17px;line-height:1.64;color:#4A5560;margin:16px 0 0">With IIT coaching delivered by Aakash, the track is recognised across Rayalaseema for city-topping scores and placements into IITs and NITs.</p>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:18px">
-        <div>
-          <div style="font-size:12px;color:#6B7780">Supporting facts to be added here</div>
-        </div>
-        <div class="m-cards" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px">
-          <sc-for list="{{ mindsPrograms }}" as="p" hint-placeholder-count="6">
-            <div data-reveal style="opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease;background:#FFFFFF;border:1px solid rgba(54,68,78,.12);border-radius:14px;padding:20px 20px">
-              <div style="width:36px;height:3px;background:#F41067;border-radius:2px"></div>
-              <h4 style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:15.2px;margin:12px 0 0;color:#36444E">{{ p.title }}</h4>
-              <p style="font-size:13px;line-height:1.5;color:#6B7780;margin:6px 0 0">{{ p.desc }}</p>
-            </div>
-          </sc-for>
-        </div>
-      </div>
-    </div>
-
-    <div style="margin-top:52px;padding-top:38px;border-top:1px solid rgba(54,68,78,.14)">
-      <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:26px">
-        <h3 style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:25.6px;margin:0;color:#36444E">A proven track record</h3>
-        <p style="max-width:360px;font-size:14px;line-height:1.6;color:#6B7780">City-topping scores year after year, and admissions into the country's most competitive institutes.</p>
-      </div>
-      <div>
-        <div data-reveal style="opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease;font-size:13px;color:#6B7780;line-height:1.45">Supporting facts to be added here</div>
-      </div>
-      <p style="font-size:14px;line-height:1.6;color:#6B7780;margin:26px 0 0;max-width:640px">The MINDS track begins with a school-specific entrance examination assessing mathematical, analytical and logical reasoning. Mention MINDS in the enquiry form below to register interest.</p>
-    </div>
-  </div>
-</section>
-
-<section class="m-sec" style="max-width:1240px;margin:0 auto;padding:78px 32px">
-  <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;margin-bottom:26px">
-    <h2 style="font-family:'Poppins',sans-serif;font-weight:600;font-size:32px;margin:0">Campus gallery</h2>
-    <span style="font-family:'Poppins',sans-serif;font-weight:500;font-size:12px;color:#971A14;letter-spacing:.04em">photos coming soon</span>
-  </div>
-  <div class="m-two" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
-    <div style="grid-column:span 2;aspect-ratio:16/10;border-radius:12px;background:repeating-linear-gradient(45deg,#f1e6e4 0 14px,#eaddd9 14px 28px);border:1px solid rgba(38,32,29,.08)"></div>
-    <div style="aspect-ratio:1;border-radius:12px;background:repeating-linear-gradient(45deg,#f1e6e4 0 12px,#eaddd9 12px 24px);border:1px solid rgba(38,32,29,.08)"></div>
-    <div style="aspect-ratio:1;border-radius:12px;background:repeating-linear-gradient(45deg,#f1e6e4 0 12px,#eaddd9 12px 24px);border:1px solid rgba(38,32,29,.08)"></div>
-    <div style="aspect-ratio:1;border-radius:12px;background:repeating-linear-gradient(45deg,#f1e6e4 0 12px,#eaddd9 12px 24px);border:1px solid rgba(38,32,29,.08)"></div>
-    <div style="aspect-ratio:1;border-radius:12px;background:repeating-linear-gradient(45deg,#f1e6e4 0 12px,#eaddd9 12px 24px);border:1px solid rgba(38,32,29,.08)"></div>
-    <div style="grid-column:span 2;aspect-ratio:16/10;border-radius:12px;background:repeating-linear-gradient(45deg,#f1e6e4 0 14px,#eaddd9 14px 28px);border:1px solid rgba(38,32,29,.08)"></div>
-  </div>
-</section>
-
-<section id="admissions" style="background:#7A1410;color:#fff">
-  <div class="m-stack m-sec" style="max-width:1240px;margin:0 auto;padding:80px 32px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center">
-    <div>
-      <div style="font-family:'Poppins',sans-serif;font-weight:500;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#ffb59a">Admissions 2026–27</div>
-      <h2 class="m-h2" style="font-family:'Poppins',sans-serif;font-weight:600;font-size:35.2px;line-height:1.05;margin:14px 0 0">Join Montessori Indus.</h2>
-      <p style="font-size:16px;line-height:1.62;color:#e6cfc6;margin:18px 0 0;max-width:430px">Boarding admissions are open from kindergarten to Grade 10 at Montessori Indus and Grades 6–12 at MINDS. Share your details and our team will guide you through the entrance assessment and enrolment.</p>
-    </div>
-    <div class="m-form" style="background:#fff;color:#333333;border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:28px">
-      <div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:17.6px;margin-bottom:16px">Enquire now</div>
-      <div style="display:flex;flex-direction:column;gap:12px">
-        <input value="{{ form.name }}" onInput="{{ onName }}" placeholder="Parent / student name" style="width:100%;padding:13px 15px;border:1px solid rgba(38,32,29,.18);border-radius:10px;font-family:inherit;font-size:14.5px;background:#fff;color:#333333;outline:none">
-        <input value="{{ form.phone }}" onInput="{{ onPhone }}" placeholder="Phone number" style="width:100%;padding:13px 15px;border:1px solid rgba(38,32,29,.18);border-radius:10px;font-family:inherit;font-size:14.5px;background:#fff;color:#333333;outline:none">
-        <input value="{{ form.grade }}" onInput="{{ onGrade }}" placeholder="Class / grade of interest" style="width:100%;padding:13px 15px;border:1px solid rgba(38,32,29,.18);border-radius:10px;font-family:inherit;font-size:14.5px;background:#fff;color:#333333;outline:none">
-        <button onClick="{{ submit }}" style="width:100%;padding:14px;border:none;border-radius:10px;background:#971A14;color:#fff;font-family:inherit;font-weight:600;font-size:15px;cursor:pointer" style-hover="background:#7A1410">{{ submitLabel }}</button>
-      </div>
-    </div>
-  </div>
-</section>
-
+</head>
+<body>
+<main>
+  <img class="logo crest" src="assets/indus-crest.png" alt="Montessori Indus Residential School crest">
+  <p class="kicker">Montessori Indus Residential School</p>
+  <h1>This website is still <span class="u">being built<svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 5C18 3 34 6 52 4S84 3 98 5"/></svg></span></h1>
+  <p class="lede">Please check back soon. If you have a question, we're happy to help.</p>
+  <div class="actions"><a class="btn btn-primary" href="index.html">Back to home</a><a class="btn" href="index.html#contact">Contact us</a></div>
+</main>
 <footer class="site-footer">
   <div class="sf-wrap">
     <div class="sf-bottom">
-      <p>© 2026 K.N. Educational Society<span class="sf-dot" aria-hidden="true">·</span><a href="privacy.html"><span class="sf-u">Privacy notice</span></a><span class="sf-dot" aria-hidden="true">·</span><a href="cbse-disclosure-indus.html"><span class="sf-u">CBSE disclosure</span></a></p>
-      <div class="sf-end">
-        <a href="#" class="sf-back">back to top <span class="sf-up" aria-hidden="true">↑</span><svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M2 5C18 3 34 6 52 4S84 3 98 5"/></svg></a>
-      </div>
+      <p>© 2026 K.N. Educational Society<span class="sf-dot" aria-hidden="true">·</span><a href="privacy.html"><span class="sf-u">Privacy notice</span></a><span class="sf-dot" aria-hidden="true">·</span><span class="sf-cbse">CBSE disclosure: <a href="cbse-disclosure-indus.html"><span class="sf-u">Montessori Indus</span></a>, <a href="cbse-disclosure-monte.html"><span class="sf-u">Monté International</span></a></span></p>
     </div>
   </div>
 </footer>
-
-</div>
-</x-dc>
-<script type="text/x-dc" data-dc-script>
-class Component extends DCLogic {
-  state = { form: { name: "", phone: "", grade: "" }, submitted: false };
-
-  componentDidMount() {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) {
-          const el = e.target;
-          const sibs = Array.from(el.parentElement ? el.parentElement.querySelectorAll(":scope > [data-reveal]") : [el]);
-          el.style.transitionDelay = (Math.max(0, sibs.indexOf(el)) * 80) + "ms";
-          el.style.opacity = "1"; el.style.transform = "translateY(0)";
-          io.unobserve(el);
-        }
-      });
-    }, { threshold: 0.12 });
-    document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
-    this._io = io;
-    const nav = this._navEl;
-    if (nav) { this._onScroll = () => { nav.style.boxShadow = window.scrollY > 12 ? "0 8px 30px rgba(38,32,29,.09)" : "none"; }; window.addEventListener("scroll", this._onScroll, { passive: true }); }
-
-    const loader = this._loaderEl;
-    if (loader) {
-      this._t1 = setTimeout(() => { loader.style.opacity = "0"; }, 1250);
-      this._t2 = setTimeout(() => { loader.style.display = "none"; }, 1900);
-    }
-  }
-  componentWillUnmount() { if (this._io) this._io.disconnect(); if (this._onScroll) window.removeEventListener("scroll", this._onScroll); clearTimeout(this._t1); clearTimeout(this._t2); }
-
-  renderVals() {
-    const set = (k) => (e) => this.setState({ form: { ...this.state.form, [k]: e.target.value }, sendState: ["invalid", "error"].includes(this.state.sendState) ? "" : this.state.sendState });
-    return {
-      navRef: (el) => { this._navEl = el; },
-      loaderRef: (el) => { this._loaderEl = el; },
-      mindsPrograms: [
-        { title: "Differentiated Speed Tracks", desc: "Students grouped by capacity and problem-solving pace, not a rigid uniform standard." },
-        { title: "Integrated Coaching", desc: "Specialised IIT coaching modules delivered with Aakash, aligned to live exam patterns." },
-        { title: "NTA-Pattern Testing", desc: "Frequent, timed assessments modelled on the National Testing Agency's computer-based format." },
-        { title: "Detailed Analytics", desc: "Performance tracked to surface weak chapters, concept gaps and time-management issues early." },
-        { title: "Modern Science Labs", desc: "Premium, updated labs for hands-on work reinforcing physics and chemistry modules." },
-        { title: "Balanced Well-being", desc: "Mandatory sport and green campus life to manage burnout through a demanding curriculum." },
-      ],
-      programs: [
-        { title: "Montessori Pedagogy", desc: "A student-centric method building independence, curiosity and critical thinking from the earliest years." },
-        { title: "Residential Boarding", desc: "Separate, highly secure boys' and girls' hostels with warm, structured daily routines." },
-        { title: "Smart Classrooms & Labs", desc: "Audio-visual smart classes and dedicated science labs for hands-on learning." },
-        { title: "Sports & Swimming", desc: "Expansive playgrounds, a swimming pool and daily physical education for every child." },
-        { title: "Arts & Culture", desc: "Music, dance, art clubs and exhibitions that nurture talent and teamwork." },
-        { title: "Care & Well-being", desc: "On-campus infirmary and a scholar's mess keeping students healthy and at home." },
-      ],
-      form: this.state.form,
-      onName: set("name"), onPhone: set("phone"), onGrade: set("grade"),
-      submitLabel: ({ sending: "Sending…", sent: "✓ Enquiry sent — we'll be in touch", invalid: "Please add a name and a 10-digit phone number", error: "Couldn't send — please try again" })[this.state.sendState] || "Send enquiry",
-      submit: async () => {
-        const f = this.state.form, st = this.state.sendState;
-        if (st === "sending") return;
-        if (!String(f.name || "").trim() || String(f.phone || "").replace(/\D/g, "").length < 10) { this.setState({ sendState: "invalid" }); return; }
-        this.setState({ sendState: "sending" });
-        try {
-          const fd = new FormData();
-          Object.entries({ access_key: "61be44f7-a1e2-4169-ae0d-497f79b1c236", subject: "New admission enquiry — Montessori Indus", from_name: "Montessori website", "Parent / student name": f.name, "Phone": f.phone, "Class / grade": f.grade || "—", "School": "Montessori Indus Residential School", "Page": location.href }).forEach(([k, v]) => fd.append(k, v));
-          const res = await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Accept": "application/json" }, body: fd });
-          const data = await res.json().catch(() => ({}));
-          if (!res.ok || String(data.success) !== "true") throw new Error(data.message || "Send failed");
-          this.setState({ sendState: "sent", submitted: true });
-        } catch (err) { console.warn("Enquiry failed:", err); this.setState({ sendState: "error" }); }
-      },
-    };
-  }
-}
-</script>
 </body>
 </html>
