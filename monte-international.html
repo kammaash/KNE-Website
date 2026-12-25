@@ -16,6 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;1,500&amp;family=Open+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&amp;family=Caveat:wght@600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site-footer.css">
+<link rel="stylesheet" href="assets/school-mobile.css">
 <style>
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -33,7 +34,7 @@
 </style>
 </helmet>
 
-<div style="max-width:100%;overflow:hidden">
+<div class="m-page" style="max-width:100%;overflow:hidden">
 
 <div ref="{{ loaderRef }}" style="position:fixed;inset:0;z-index:9998;background:#0C0F46;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:opacity .6s ease">
   <span style="display:block;background:#fff;border:4px solid #F6CF39;border-radius:12px;padding:8px;line-height:0;box-shadow:0 20px 50px rgba(0,0,0,.35);animation:loaderPop .9s cubic-bezier(.2,.8,.2,1) both">
@@ -46,25 +47,21 @@
 </div>
 
 <div style="background:#fff;border-bottom:1px solid #EEF0F5">
-  <div style="max-width:1280px;margin:0 auto;padding:16px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px">
+  <div class="m-brand" style="max-width:1280px;margin:0 auto;padding:16px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px">
     <a href="#top" style="display:flex;align-items:center;gap:18px">
       <span style="display:block;line-height:0">
         <img src="assets/monte-logo.png" alt="Monté International School" style="height:74px;width:auto;display:block">
       </span>
       <span style="display:flex;flex-direction:column;line-height:1.15">
-        <span style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:22.6px;letter-spacing:.06em;color:#0C0F46;text-transform:uppercase">Monté International School</span>
-        <span style="font-family:'Open Sans',sans-serif;font-size:15px;color:#5b6178;margin-top:4px">Help the child to help oneself</span>
+        <span class="m-brand-name" style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:22.6px;letter-spacing:.06em;color:#0C0F46;text-transform:uppercase">Monté International School</span>
+        <span class="m-brand-sub" style="font-family:'Open Sans',sans-serif;font-size:15px;color:#5b6178;margin-top:4px">Help the child to help oneself</span>
       </span>
     </a>
-    <div style="text-align:right">
-      <div style="font-size:14px;color:#5b6178">Don't hesitate to call</div>
-      <a href="tel:+918886637308" style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:20.7px;color:#0C0F46">+91 8886637308</a>
-    </div>
   </div>
 </div>
 
 <header ref="{{ navRef }}" style="{{ navHeaderStyle }}">
-  <nav style="{{ navBarStyle }}">
+  <nav class="m-hide" style="{{ navBarStyle }}">
     <div style="{{ menuRowStyle }}">
       <sc-for list="{{ menus }}" as="m" hint-placeholder-count="11">
         <div onMouseEnter="{{ m.open }}" onMouseLeave="{{ closeMenu }}" style="position:relative">
@@ -80,10 +77,27 @@
       </sc-for>
     </div>
   </nav>
+    <details class="m-menu">
+      <summary><span>Menu · {{ currentTab }}</span><span class="m-menu-ic" aria-hidden="true"></span></summary>
+      <div class="m-menu-list">
+        <sc-for list="{{ menus }}" as="m" hint-placeholder-count="10">
+          <div>
+            <sc-if value="{{ m.noItems }}" hint-placeholder-val="{{ false }}"><a href="{{ m.href }}" onClick="{{ closeMobile }}">{{ m.label }}</a></sc-if>
+            <sc-if value="{{ m.hasItems }}" hint-placeholder-val="{{ true }}">
+              <details>
+                <summary>{{ m.label }}</summary>
+                <a href="{{ m.href }}" onClick="{{ closeMobile }}">{{ m.overview }}</a>
+                <sc-for list="{{ m.items }}" as="it" hint-placeholder-count="4"><a href="{{ it.href }}" onClick="{{ closeMobile }}">{{ it.label }}</a></sc-for>
+              </details>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </details>
 </header>
 
 <sc-if value="{{ showPill }}" hint-placeholder-val="{{ false }}">
-  <div onMouseEnter="{{ pillEnter }}" onMouseLeave="{{ pillLeave }}" style="{{ pillWrapStyle }}">
+  <div onMouseEnter="{{ pillEnter }}" onMouseLeave="{{ pillLeave }}" class="m-hide" style="{{ pillWrapStyle }}">
     <div style="{{ pillCardStyle }}">
       <a href="{{ pillHref }}" style="{{ pillHeadStyle }}">
         <span>{{ currentTab }}</span>
@@ -98,32 +112,32 @@
   </div>
 </sc-if>
 
-<section id="top" style="display:grid;grid-template-columns:1fr 1fr;min-height:560px">
-  <div style="padding:70px 28px 70px max(28px,calc((100vw - 1280px)/2 + 28px));display:flex;flex-direction:column;justify-content:center">
+<section id="top" class="m-stack m-hero" style="display:grid;grid-template-columns:1fr 1fr;min-height:560px">
+  <div class="m-sec" style="padding:70px 28px 70px max(28px,calc((100vw - 1280px)/2 + 28px));display:flex;flex-direction:column;justify-content:center">
     <div style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:18.8px;color:#0C0F46;animation:fadeIn .8s ease both">Welcome to</div>
-    <h1 style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:48.9px;line-height:1.08;color:#0C0F46;margin:8px 0 0;animation:riseIn .9s ease both">Monté International School</h1>
+    <h1 class="m-h1" style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:48.9px;line-height:1.08;color:#0C0F46;margin:8px 0 0;animation:riseIn .9s ease both">Monté International School</h1>
     <p style="font-size:17.5px;line-height:1.7;color:#4a516e;margin:26px 0 0;max-width:560px;animation:riseIn .9s ease .1s both">Monté International is a co-educational &amp; semi-residential school, established in 2016. The school is spread over a verdant campus in lush green environs, on NH 44, Pandipadu — embodying state-of-the-art facilities in a specifically designed ambience replete with centralized AC classrooms and unique sporting facilities.</p>
     <p style="font-size:17.5px;line-height:1.7;color:#4a516e;margin:18px 0 0;max-width:560px;animation:riseIn .9s ease .2s both">Through modern learning-teaching techniques, Monté endeavours to make education a happy, value-based and progressive journey that creates the global citizens of tomorrow.</p>
-    <div style="display:flex;gap:13px;margin-top:32px;animation:riseIn .9s ease .3s both">
+    <div class="m-wrap" style="display:flex;gap:13px;margin-top:32px;animation:riseIn .9s ease .3s both">
       <a href="#admissions" style="background:#0C0F46;color:#fff;padding:14px 28px;border-radius:8px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:14.1px" style-hover="background:#080A33">Send enquiry →</a>
       <a href="#about" style="background:#F6CF39;color:#0C0F46;padding:14px 26px;border-radius:8px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:14.1px" style-hover="background:#F6CF39">Discover Monté</a>
     </div>
   </div>
-  <div style="position:relative;background:#EEF0F5;min-height:420px">
-    <div style="position:absolute;top:0;left:0;right:0;background:#F6CF39;color:#fff;padding:20px 30px;z-index:2">
+  <div class="m-hero-side" style="position:relative;background:#EEF0F5;min-height:420px">
+    <div class="m-quote" style="position:absolute;top:0;left:0;right:0;background:#F6CF39;color:#fff;padding:20px 30px;z-index:2">
       <p style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:20.7px;line-height:1.3;margin:0;text-align:center;text-shadow:0 1px 2px rgba(0,0,0,.15)">“ Make kindness an everyday practice for children, and see how humanity changes for the better! ”</p>
     </div>
-    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Monté International School" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0" loading="lazy">
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Monté International School" class="m-hide" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0" loading="lazy">
   </div>
 </section>
 
-<section id="about" style="max-width:1280px;margin:0 auto;padding:78px 28px;scroll-margin-top:110px">
+<section id="about" class="m-sec" style="max-width:1280px;margin:0 auto;padding:78px 28px;scroll-margin-top:110px">
   <div style="text-align:center;max-width:760px;margin:0 auto">
     <div style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:14.1px;letter-spacing:.14em;text-transform:uppercase;color:#0C0F46">Monté About</div>
-    <h2 style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:37.6px;line-height:1.1;color:#0C0F46;margin:12px 0 0">Explore, Experience &amp; Excel at Monté</h2>
+    <h2 class="m-h2" style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:37.6px;line-height:1.1;color:#0C0F46;margin:12px 0 0">Explore, Experience &amp; Excel at Monté</h2>
     <p style="font-size:17px;line-height:1.7;color:#4a516e;margin:20px 0 0">Through the pursuance of excellence in education, Monté — with the traditional values of empathy, respect and discipline — renders a liberal education where the mind flowers without fear. A vision that accentuates human excellence and moulds the younger generation for a meaningful and productive life in a globalized society.</p>
   </div>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:44px">
+  <div class="m-cards" style="display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:44px">
     <div style="background:#F7F8FB;border:1px solid #EEF0F5;border-radius:16px;padding:34px">
       <div style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:12.2px;letter-spacing:.1em;text-transform:uppercase;color:#0C0F46">Our Vision</div>
       <p style="font-size:17px;line-height:1.65;color:#2f3a63;margin:12px 0 0">To create citizens of tomorrow steeped in the traditional values of empathy, discipline and respect — where no fears prevail; a vision that leads to change.</p>
@@ -132,9 +146,9 @@
       <div style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:12.2px;letter-spacing:.1em;text-transform:uppercase;color:#F6CF39">Core Values</div>
       <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:16px;align-items:center">
         <span style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:24.4px;color:#F6CF39">Empathy</span>
-        <span style="opacity:.4">•</span>
+        <span class="m-hide" style="opacity:.4">•</span>
         <span style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:24.4px;color:#fff">Respect</span>
-        <span style="opacity:.4">•</span>
+        <span class="m-hide" style="opacity:.4">•</span>
         <span style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:24.4px;color:#F6CF39">Discipline</span>
       </div>
       <p style="font-size:15px;line-height:1.6;color:#c8cee6;margin:18px 0 0">The three pillars behind every classroom, playground and interaction at Monté.</p>
@@ -143,12 +157,12 @@
 </section>
 
 <section id="academics" style="background:#F7F8FB;border-top:1px solid #EEF0F5;border-bottom:1px solid #EEF0F5;scroll-margin-top:110px">
-  <div style="max-width:1280px;margin:0 auto;padding:74px 28px">
+  <div class="m-sec" style="max-width:1280px;margin:0 auto;padding:74px 28px">
     <div style="text-align:center;max-width:620px;margin:0 auto 40px">
       <div style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:14.1px;letter-spacing:.14em;text-transform:uppercase;color:#0C0F46">Teaching &amp; Learning</div>
-      <h2 style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:37.6px;color:#0C0F46;margin:12px 0 0">Our Academics</h2>
+      <h2 class="m-h2" style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:37.6px;color:#0C0F46;margin:12px 0 0">Our Academics</h2>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">
+    <div class="m-cards" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">
       <sc-for list="{{ academics }}" as="a" hint-placeholder-count="6">
         <div data-reveal style="opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease;background:#fff;border:1px solid #EEF0F5;border-radius:16px;padding:28px 26px;border-top:4px solid #F6CF39">
           <div style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:12.2px;color:#0C0F46;letter-spacing:.05em">{{ a.tag }}</div>
@@ -160,13 +174,13 @@
   </div>
 </section>
 
-<section id="life" style="max-width:1280px;margin:0 auto;padding:78px 28px;scroll-margin-top:110px">
-  <div style="display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center">
+<section id="life" class="m-sec" style="max-width:1280px;margin:0 auto;padding:78px 28px;scroll-margin-top:110px">
+  <div class="m-stack" style="display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center">
     <div>
       <div style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:14.1px;letter-spacing:.14em;text-transform:uppercase;color:#0C0F46">School Life &amp; Activities</div>
-      <h2 style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:37.6px;line-height:1.1;color:#0C0F46;margin:12px 0 0">A day, built around the child.</h2>
+      <h2 class="m-h2" style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:37.6px;line-height:1.1;color:#0C0F46;margin:12px 0 0">A day, built around the child.</h2>
       <p style="font-size:16.5px;line-height:1.65;color:#4a516e;margin:16px 0 0;max-width:490px">From timings and the house system to clubs, physical education and co-curricular activities, life at Monté balances rigorous academics with the joy of growing up.</p>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px">
+      <div class="m-cards" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px">
         <sc-for list="{{ life }}" as="l" hint-placeholder-count="4">
           <div style="border-left:3px solid #F6CF39;padding:2px 0 2px 14px">
             <div style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:16.9px;color:#0C0F46">{{ l.title }}</div>
@@ -189,10 +203,10 @@
 </section>
 
 <section style="background:#0C0F46;color:#fff">
-  <div style="max-width:1280px;margin:0 auto;padding:72px 28px;display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center">
+  <div class="m-stack m-sec" style="max-width:1280px;margin:0 auto;padding:72px 28px;display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center">
     <div>
       <div style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:14.1px;letter-spacing:.14em;text-transform:uppercase;color:#F6CF39">Students Showcase</div>
-      <h2 style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:35.7px;line-height:1.12;margin:12px 0 0">Creativity at the Grand Art Exhibition</h2>
+      <h2 class="m-h2" style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:35.7px;line-height:1.12;margin:12px 0 0">Creativity at the Grand Art Exhibition</h2>
       <p style="font-size:16px;line-height:1.65;color:#c8cee6;margin:16px 0 0;max-width:400px">Our students bring learning to life — in the studio, on the stage and across the campus. A glimpse of a day at Monté.</p>
     </div>
     <div style="border-radius:16px;overflow:hidden;border:3px solid #F6CF39;background:#000">
@@ -201,12 +215,12 @@
   </div>
 </section>
 
-<section id="campus" style="max-width:1280px;margin:0 auto;padding:78px 28px;scroll-margin-top:110px">
+<section id="campus" class="m-sec" style="max-width:1280px;margin:0 auto;padding:78px 28px;scroll-margin-top:110px">
   <div style="text-align:center;max-width:620px;margin:0 auto 40px">
     <div style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:14.1px;letter-spacing:.14em;text-transform:uppercase;color:#0C0F46">Campus &amp; Facilities</div>
-    <h2 style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:37.6px;color:#0C0F46;margin:12px 0 0">For complete growth, all at one place</h2>
+    <h2 class="m-h2" style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:37.6px;color:#0C0F46;margin:12px 0 0">For complete growth, all at one place</h2>
   </div>
-  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">
+  <div class="m-cards" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">
     <sc-for list="{{ facilities }}" as="f" hint-placeholder-count="6">
       <a href="{{ f.href }}" data-reveal style="opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .32s ease,box-shadow .3s ease,border-color .2s ease,background .25s ease;background:#fff;border:1px solid #EEF0F5;border-radius:16px;padding:28px 26px;display:block" style-hover="border-color:#F6CF39;transform:translateY(-8px);box-shadow:0 20px 40px rgba(23,35,92,.16);background:#FFF9E8">
         <div style="width:56px;height:56px;border-radius:13px;background:#FFF9E8;display:flex;align-items:center;justify-content:center;overflow:hidden">
@@ -225,23 +239,23 @@
 </section>
 
 <section id="transport" style="background:#F7F8FB;border-top:1px solid #EEF0F5;border-bottom:1px solid #EEF0F5;scroll-margin-top:110px">
-  <div style="max-width:1280px;margin:0 auto;padding:64px 28px;display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center">
+  <div class="m-stack m-sec" style="max-width:1280px;margin:0 auto;padding:64px 28px;display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center">
     <div>
       <div style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:14.1px;letter-spacing:.14em;text-transform:uppercase;color:#0C0F46">Transport</div>
-      <h2 style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:33.8px;line-height:1.12;color:#0C0F46;margin:12px 0 0">Safe rides, every route.</h2>
+      <h2 class="m-h2" style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:33.8px;line-height:1.12;color:#0C0F46;margin:12px 0 0">Safe rides, every route.</h2>
     </div>
     <p style="font-size:16.5px;line-height:1.7;color:#4a516e;margin:0">A GPS-enabled bus fleet covers routes across Kurnool and the surrounding areas, with trained attendants on every bus. Pick-up and drop timings are shared with parents at the start of each term, and detailed bus routes are available from the school office.</p>
   </div>
 </section>
 
-<section id="news" style="max-width:1280px;margin:0 auto;padding:78px 28px;scroll-margin-top:110px">
+<section id="news" class="m-sec" style="max-width:1280px;margin:0 auto;padding:78px 28px;scroll-margin-top:110px">
   <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px;margin-bottom:34px">
     <div>
       <div style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:14.1px;letter-spacing:.14em;text-transform:uppercase;color:#0C0F46">News Room</div>
-      <h2 style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:37.6px;color:#0C0F46;margin:12px 0 0">Latest &amp; upcoming</h2>
+      <h2 class="m-h2" style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:37.6px;color:#0C0F46;margin:12px 0 0">Latest &amp; upcoming</h2>
     </div>
   </div>
-  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">
+  <div class="m-cards" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">
     <sc-for list="{{ news }}" as="n" hint-placeholder-count="3">
       <div data-reveal style="opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease;background:#fff;border:1px solid #EEF0F5;border-radius:16px;overflow:hidden">
         <div style="height:120px;background:repeating-linear-gradient(45deg,#EEF0F5 0 14px,#EEF0F5 14px 28px)"></div>
@@ -256,15 +270,15 @@
 </section>
 
 <section id="gallery" style="background:#F7F8FB;border-top:1px solid #EEF0F5;border-bottom:1px solid #EEF0F5;scroll-margin-top:110px">
-  <div style="max-width:1280px;margin:0 auto;padding:74px 28px">
+  <div class="m-sec" style="max-width:1280px;margin:0 auto;padding:74px 28px">
     <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;margin-bottom:26px">
       <div>
         <div style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:14.1px;letter-spacing:.14em;text-transform:uppercase;color:#0C0F46">Gallery</div>
-        <h2 style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:37.6px;color:#0C0F46;margin:12px 0 0">Life in pictures</h2>
+        <h2 class="m-h2" style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:37.6px;color:#0C0F46;margin:12px 0 0">Life in pictures</h2>
       </div>
       <span style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:12.2px;color:#0C0F46">more photos coming soon</span>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
+    <div class="m-two" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
       <div style="grid-column:span 2;aspect-ratio:16/10;border-radius:12px;overflow:hidden;border:1px solid #EEF0F5"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" style="width:100%;height:100%;object-fit:cover" loading="lazy"></div>
       <div style="aspect-ratio:1;border-radius:12px;background:repeating-linear-gradient(45deg,#EEF0F5 0 12px,#EEF0F5 12px 24px);border:1px solid #EEF0F5"></div>
       <div style="aspect-ratio:1;border-radius:12px;background:repeating-linear-gradient(45deg,#EEF0F5 0 12px,#EEF0F5 12px 24px);border:1px solid #EEF0F5"></div>
@@ -276,11 +290,11 @@
 </section>
 
 <section id="admissions" style="background:#0C0F46;color:#fff;scroll-margin-top:110px">
-  <div style="max-width:1280px;margin:0 auto;padding:78px 28px">
-    <div style="display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:start">
+  <div class="m-sec" style="max-width:1280px;margin:0 auto;padding:78px 28px">
+    <div class="m-stack" style="display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:start">
       <div>
         <div style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:14.1px;letter-spacing:.14em;text-transform:uppercase;color:#F6CF39">Admissions 2026–27</div>
-        <h2 style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:37.6px;line-height:1.1;margin:12px 0 0">The admission procedure</h2>
+        <h2 class="m-h2" style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:37.6px;line-height:1.1;margin:12px 0 0">The admission procedure</h2>
         <div style="display:flex;flex-direction:column;gap:16px;margin-top:26px">
           <sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
             <div style="display:flex;gap:16px;align-items:flex-start">
@@ -297,7 +311,7 @@
           <a href="#admissions" style="border:1px solid rgba(255,255,255,.4);color:#fff;padding:12px 22px;border-radius:8px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:13.2px" style-hover="border-color:#fff">School fee</a>
         </div>
       </div>
-      <div style="background:#fff;color:#2B2B2B;border-radius:16px;padding:30px">
+      <div class="m-form" style="background:#fff;color:#2B2B2B;border-radius:16px;padding:30px">
         <div style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:20.7px;color:#0C0F46;margin-bottom:16px">Send an enquiry</div>
         <div style="display:flex;flex-direction:column;gap:12px">
           <input value="{{ form.name }}" onInput="{{ onName }}" placeholder="Parent / student name" style="width:100%;padding:13px 15px;border:1px solid #d8dcea;border-radius:9px;font-family:inherit;font-size:14.5px;background:#fff;color:#2B2B2B;outline:none">
@@ -426,7 +440,7 @@ class Component extends DCLogic {
     ];
     const menus = rawMenus.map((m, i) => ({
       label: m.label, href: m.href, items: m.items,
-      hasItems: m.items.length > 0,
+      hasItems: m.items.length > 0, noItems: m.items.length === 0, overview: m.label + " overview",
       isOpen: open === i,
       showDropdown: open === i && m.items.length > 0,
       color: i === 0 ? "#fff" : "#0C0F46",
@@ -515,9 +529,10 @@ class Component extends DCLogic {
         { n: "3", title: "Interaction / assessment", desc: "A friendly interaction to understand your child's learning needs." },
         { n: "4", title: "Confirmation", desc: "Complete enrolment and fee formalities to secure the seat." },
       ],
+      closeMobile: (e) => { const d = e.currentTarget.closest(".m-menu"); if (d) d.open = false; },
       form: this.state.form,
       onName: set("name"), onPhone: set("phone"), onTrack: set("track"), onMsg: set("msg"),
-      submitLabel: ({ sending: "Sending…", sent: "✓ Enquiry sent — we'll be in touch", invalid: "Please add a name and a 10-digit phone number", error: "Couldn't send — please try again or call us" })[this.state.sendState] || "Send enquiry",
+      submitLabel: ({ sending: "Sending…", sent: "✓ Enquiry sent — we'll be in touch", invalid: "Please add a name and a 10-digit phone number", error: "Couldn't send — please try again" })[this.state.sendState] || "Send enquiry",
       submit: async () => {
         const f = this.state.form, st = this.state.sendState;
         if (st === "sending") return;

@@ -35,7 +35,10 @@ h3{font-size:15px;font-weight:700;margin:22px 0 8px;color:#26201d}
   main{padding:32px 16px 64px}
   h1{font-size:34px}
   .t:not(.res) tr,.t:not(.res) th,.t:not(.res) td{display:block;width:auto}
-  .t:not(.res) tbody th{padding-bottom:2px}
+  .t:not(.res) tbody th{padding-bottom:2px;padding-left:40px;text-indent:-24px}   /* long labels wrap beside the number */
+  .t:not(.res) .n{text-indent:0}
+  .doc{min-height:36px}
+  .back{padding:8px 0;margin-bottom:20px}
   .t:not(.res) td{border-top:0;padding-top:4px;padding-left:40px}
   .res th,.res td{padding:10px 8px;font-size:14px}
   .res thead th{font-size:11px;letter-spacing:.04em}

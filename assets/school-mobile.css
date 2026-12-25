@@ -1,0 +1,58 @@
+/* Phone and small-tablet layout for the school pages (montessori-indus, monte-international, monte-subpage).
+   Those pages use inline styles, so the rules here need !important. Nothing here affects screens wider than 900px. */
+.m-menu{display:none}
+@media (max-width:900px){
+  .m-page{overflow:visible!important;overflow-x:clip!important}      /* clip (not hidden) lets the menu bar stay on screen */
+  .m-stack{grid-template-columns:minmax(0,1fr)!important;gap:32px!important}
+  .m-cards{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+  .m-two{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .m-hide{display:none!important}
+  .m-sec{padding:52px 20px!important}
+  .m-h1{font-size:38px!important;line-height:1.1!important}
+  .m-h2{font-size:30px!important;line-height:1.15!important}
+  .m-btn{display:inline-block!important;text-align:center}
+  .m-wrap{flex-wrap:wrap}
+  .m-wrap a{white-space:nowrap}
+  .m-page footer:not(.site-footer) a{padding:8px 0}
+  .m-form{padding:22px!important}
+  .m-form input,.m-form select,.m-form textarea{font-size:16px!important}   /* under 16px, iPhones zoom in on tap */
+  section[id]{scroll-margin-top:64px!important}
+
+  /* Montessori Indus header: brand on the first row, links on the second */
+  .m-head{top:-62px!important}      /* while scrolling, only the links row stays on screen */
+  .m-nav{flex-wrap:wrap;padding:12px 20px 6px!important;gap:4px 16px!important}
+  .m-nav-links{width:100%;justify-content:space-between;gap:10px!important;white-space:nowrap}
+  .m-nav-links a{padding:10px 0}
+
+  /* Monté: brand bar, then a menu bar that stays at the top */
+  .m-brand{padding:12px 20px!important}
+  .m-brand a{gap:12px!important}
+  .m-brand img{height:52px!important;max-width:none;flex:none}
+  .m-brand-name{font-size:16px!important}
+  .m-brand-sub{font-size:13.5px!important}
+  .m-quote{position:static!important;padding:24px 20px!important}
+  .m-quote p{font-size:18px!important}
+  .m-hero-side{min-height:0!important}
+  .m-hero{min-height:0!important;gap:0!important}
+
+  .m-menu{display:block;font-family:'Montserrat',sans-serif;color:#0C0F46}
+  .m-menu summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 20px;cursor:pointer;list-style:none;font-weight:600;font-size:15px}
+  .m-menu summary::-webkit-details-marker{display:none}
+  .m-menu summary:focus-visible,.m-menu a:focus-visible{outline:2px solid #0C0F46;outline-offset:-3px}
+  .m-menu > summary{min-height:52px;font-weight:700}
+  .m-menu-ic{position:relative;width:20px;height:12px;border-top:2px solid currentColor;border-bottom:2px solid currentColor}
+  .m-menu[open] > summary .m-menu-ic{border-color:transparent}
+  .m-menu[open] > summary .m-menu-ic::before,.m-menu[open] > summary .m-menu-ic::after{content:"";position:absolute;left:0;top:3px;width:20px;height:2px;background:currentColor;transform:rotate(45deg)}
+  .m-menu[open] > summary .m-menu-ic::after{transform:rotate(-45deg)}
+  .m-menu-list{max-height:calc(100vh - 52px);max-height:calc(100dvh - 52px);overflow-y:auto;overscroll-behavior:contain;background:#fff;border-bottom:1px solid #EEF0F5;box-shadow:0 18px 40px rgba(23,35,92,.18)}
+  .m-menu-list > *{border-top:1px solid #EEF0F5}
+  .m-menu-list a{display:flex;align-items:center;min-height:48px;padding:0 20px;font-weight:600;font-size:15px}
+  .m-menu-list details summary::after{content:"+";font-size:20px;font-weight:500}
+  .m-menu-list details[open] summary::after{content:"–"}
+  .m-menu-list details a{min-height:44px;padding-left:34px;font-family:'Open Sans',sans-serif;font-size:14.5px;background:#F7F8FB}
+}
+@media (max-width:374px){   /* very small phones: keep the Indus links row inside the screen */
+  .m-nav{padding-left:16px!important;padding-right:16px!important}
+  .m-nav-links{font-size:13px!important;gap:8px!important}
+  .m-nav-links a:last-child{padding:9px 14px!important}
+}

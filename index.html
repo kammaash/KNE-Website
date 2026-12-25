@@ -504,7 +504,13 @@ window.addEventListener("load", function () { window.kneArrow(); });
     .loc-link{white-space:normal;align-items:flex-start;text-wrap:balance}
     .loc-pin{margin-top:2px}
   }
-  @media (max-width:767px){.cmp{min-width:840px}}   /* phones already swipe the table: a little wider keeps the address to two lines */
+  @media (max-width:767px){
+    .cmp{min-width:790px}
+    .cmp thead th[data-s]{width:auto}
+    .cmp thead th:first-child{width:112px}   /* slim label column leaves room for the school's values */
+    .cmp th:first-child{padding-left:16px;padding-right:12px}
+    .cmp td,.cmp thead th[data-s]{padding-left:18px;padding-right:12px}
+  }   /* phones already swipe the table: a little wider keeps the address to two lines */
   .cmp tbody tr:hover > *{background:#FBF8F3}
   .cmp th:first-child{position:sticky;left:0;z-index:1}
   .cmp th:first-child::after{content:"";position:absolute;top:0;bottom:0;right:-10px;width:10px;pointer-events:none;background:linear-gradient(to right,rgba(38,32,29,.10),rgba(38,32,29,0));opacity:0;transition:opacity .2s ease}
@@ -659,6 +665,7 @@ window.addEventListener("load", function () { window.kneArrow(); });
   .field input,.field select,.field textarea{width:100%;padding:12px 14px;border:1px solid rgba(38,32,29,.18);border-radius:var(--radius-sm);font-family:inherit;font-size:14.5px;background:#fff;color:#26201d;outline:none;transition:border-color .2s ease,box-shadow .2s ease}
   .field input:not([type="checkbox"]),.field select{height:48px;padding-top:0;padding-bottom:0}
   .field textarea{resize:vertical;min-height:0}
+  @media (max-width:767px),(pointer:coarse){.field input,.field select,.field textarea{font-size:16px}.fine a,.c-det a{display:inline-block;padding:6px 0}}   /* under 16px, iPhones zoom in on tap */
   .field input:focus,.field select:focus,.field textarea:focus{border-color:#16294d;box-shadow:0 0 0 3px rgba(22,41,77,.12)}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .seg-label{font-size:12.5px;font-weight:600;color:#4a413c;margin-bottom:6px}
@@ -691,7 +698,10 @@ window.addEventListener("load", function () { window.kneArrow(); });
     .topbar .wrap{justify-content:center}
     .h2{font-size:34px}
     .pillars{grid-template-columns:1fr}
-    .row2{grid-template-columns:1fr}
+    .row2{grid-template-columns:1fr;gap:0}
+    .contact a[href^="mailto:"]{overflow-wrap:anywhere;max-width:100%}
+    @media (max-width:359px){.contact a[href^="mailto:"]{font-size:13px}}
+    .school .eyebrow{font-size:11px;letter-spacing:.06em}
     .form{padding:22px}
 
     .school .band,.school .desc,.school .facts,.school .actions{padding-left:22px;padding-right:22px}
@@ -935,7 +945,7 @@ window.addEventListener("load", function () { window.kneArrow(); });
         </sc-if>
       </div>
       <sc-if value="{{ isFaculty }}" hint-placeholder-val="{{ false }}">
-      <p class="f-cv-note">To share your CV, please email it to <a href="mailto:indusexamcorrections@kneducationalsociety.net">indusexamcorrections@kneducationalsociety.net</a>.</p>
+      <p class="f-cv-note">To share your CV, please email it to <a href="mailto:indusexamcorrections@kneducationalsociety.net">indusexamcorrections@<wbr>kneducationalsociety.net</a>.</p>
       </sc-if>
       <div class="field"><label for="f-msg">Message <em>*</em></label><textarea id="f-msg" rows="3" placeholder="{{ msgPlaceholder }}" required aria-required="true" aria-invalid="{{ messageInvalid }}" aria-describedby="f-message-err" value="{{ form.message }}" onInput="{{ onMessage }}"></textarea>
           <sc-if value="{{ errors.message }}" hint-placeholder-val="{{ false }}"><p class="f-err" id="f-message-err">{{ errors.message }}</p></sc-if></div>

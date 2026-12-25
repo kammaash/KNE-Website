@@ -16,6 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,500&amp;family=Montserrat:wght@500;600;700&amp;family=Open+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&amp;family=Caveat:wght@600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site-footer.css">
+<link rel="stylesheet" href="assets/school-mobile.css">
 <style>
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -31,7 +32,7 @@
 </style>
 </helmet>
 
-<div style="max-width:100%;overflow:hidden">
+<div class="m-page" style="max-width:100%;overflow:hidden">
 
 <div ref="{{ loaderRef }}" style="position:fixed;inset:0;z-index:9998;background:#971A14;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:opacity .6s ease">
   <div style="position:absolute;inset:0;background:radial-gradient(120% 90% at 85% 10%,rgba(232,84,27,.55),transparent 60%)"></div>
@@ -42,8 +43,8 @@
   </div>
 </div>
 
-<header ref="{{ navRef }}" style="position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(38,32,29,.1);transition:box-shadow .3s ease">
-  <nav style="max-width:1240px;margin:0 auto;padding:13px 32px;display:flex;align-items:center;justify-content:space-between;gap:20px">
+<header ref="{{ navRef }}" class="m-head" style="position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(38,32,29,.1);transition:box-shadow .3s ease">
+  <nav class="m-nav" style="max-width:1240px;margin:0 auto;padding:13px 32px;display:flex;align-items:center;justify-content:space-between;gap:20px">
     <a href="index.html" style="display:flex;align-items:center;gap:12px">
       <img src="assets/kne-logo.svg" alt="Montessori School" style="height:48px;width:auto">
       <span style="display:flex;flex-direction:column;line-height:1.05">
@@ -51,7 +52,7 @@
         <span style="font-family:'Poppins',sans-serif;font-weight:500;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#971A14;margin-top:3px">Residential School · Est. 2011</span>
       </span>
     </a>
-    <div style="display:flex;align-items:center;gap:22px;font-size:14px;font-weight:500">
+    <div class="m-nav-links" style="display:flex;align-items:center;gap:22px;font-size:14px;font-weight:500">
       <a href="index.html" style="opacity:.8" style-hover="opacity:1">← Home</a>
       <a href="#minds" style="opacity:.8" style-hover="opacity:1">MINDS Program</a>
       <a href="monte-international.html" style="opacity:.8" style-hover="opacity:1">Monté</a>
@@ -62,28 +63,28 @@
 
 <section style="background:#971A14;color:#fff;position:relative;overflow:hidden">
   <div style="position:absolute;inset:0;background:radial-gradient(120% 90% at 85% 10%,rgba(232,84,27,.55),transparent 60%)"></div>
-  <div style="max-width:1240px;margin:0 auto;padding:84px 32px;display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:center;position:relative">
+  <div class="m-stack m-sec" style="max-width:1240px;margin:0 auto;padding:84px 32px;display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:center;position:relative">
     <div>
       <div style="font-family:'Poppins',sans-serif;font-weight:500;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:#FFCB03;animation:fadeIn .8s ease both">Residential · CBSE · Est. 2011</div>
-      <h1 style="font-family:'Poppins',sans-serif;font-weight:600;font-size:52.8px;line-height:1.02;margin:16px 0 0;animation:riseIn .9s ease both">A second home<br>for every boarder.</h1>
+      <h1 class="m-h1" style="font-family:'Poppins',sans-serif;font-weight:600;font-size:52.8px;line-height:1.02;margin:16px 0 0;animation:riseIn .9s ease both">A second home<br>for every boarder.</h1>
       <p style="max-width:500px;font-size:18px;line-height:1.62;color:#f4ddd2;margin:22px 0 0;animation:riseIn .9s ease .1s both">A fully residential CBSE school from kindergarten to Grade 10, on a large green estate on NH 44 where the renowned Montessori method meets every amenity a full childhood needs, from smart labs to secure hostels.</p>
       <div style="margin-top:34px;animation:riseIn .9s ease .2s both">
         <div style="font-size:12px;color:#f0cdbf">Supporting facts to be added here</div>
       </div>
       <div style="margin-top:34px;animation:riseIn .9s ease .3s both">
-        <a href="#admissions" style="background:#fff;color:#971A14;padding:14px 28px;border-radius:999px;font-weight:700;font-size:15px" style-hover="background:#FFCB03">Enquire about admission →</a>
+        <a href="#admissions" class="m-btn" style="background:#fff;color:#971A14;padding:14px 28px;border-radius:999px;font-weight:700;font-size:15px" style-hover="background:#FFCB03">Enquire about admission →</a>
       </div>
     </div>
-    <div style="aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);display:flex;align-items:flex-end;padding:20px;animation:fadeIn 1s ease both">
+    <div class="m-hide" style="aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);display:flex;align-items:flex-end;padding:20px;animation:fadeIn 1s ease both">
       <span style="font-family:'Poppins',sans-serif;font-weight:500;font-size:11px;color:#fff;background:rgba(0,0,0,.25);padding:6px 11px;border-radius:6px">indus campus — hero photo</span>
     </div>
   </div>
 </section>
 
-<section style="max-width:1240px;margin:0 auto;padding:80px 32px;display:grid;grid-template-columns:.9fr 1.1fr;gap:56px">
+<section class="m-stack m-sec" style="max-width:1240px;margin:0 auto;padding:80px 32px;display:grid;grid-template-columns:.9fr 1.1fr;gap:56px">
   <div>
     <div style="font-family:'Poppins',sans-serif;font-weight:500;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#971A14">About the campus</div>
-    <h2 style="font-family:'Poppins',sans-serif;font-weight:600;font-size:33.6px;line-height:1.08;margin:14px 0 0">A home away from<br>home, since 2011.</h2>
+    <h2 class="m-h2" style="font-family:'Poppins',sans-serif;font-weight:600;font-size:33.6px;line-height:1.08;margin:14px 0 0">A home away from<br>home, since 2011.</h2>
   </div>
   <div>
     <p style="font-size:17px;line-height:1.66;color:#4D4D4D;margin:0">Set on a 13-acre green campus, Montessori Indus is a fully residential school from kindergarten to Grade 10, affiliated to CBSE. It embraces the Montessori teaching method — a student-centric approach that fosters independence, critical thinking and a love for exploration.</p>
@@ -92,9 +93,9 @@
 </section>
 
 <section style="background:#FFF1E3;border-top:1px solid rgba(38,32,29,.07);border-bottom:1px solid rgba(38,32,29,.07)">
-  <div style="max-width:1240px;margin:0 auto;padding:76px 32px">
+  <div class="m-sec" style="max-width:1240px;margin:0 auto;padding:76px 32px">
     <h2 style="font-family:'Poppins',sans-serif;font-weight:600;font-size:32px;line-height:1.06;margin:0 0 34px">Life at Indus</h2>
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px">
+    <div class="m-cards" style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px">
       <sc-for list="{{ programs }}" as="p" hint-placeholder-count="6">
         <div data-reveal style="opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease;background:#fff;border:1px solid rgba(38,32,29,.1);border-radius:14px;padding:26px 24px">
           <div style="width:40px;height:3px;background:#971A14;border-radius:2px"></div>
@@ -108,11 +109,11 @@
 
 <section id="minds" style="font-family:'Open Sans',sans-serif;background:#FFF1F6;color:#2B2B2B;position:relative;overflow:hidden;scroll-margin-top:64px">
   <div style="position:absolute;inset:0;background:radial-gradient(70% 70% at 85% 0%,rgba(244,16,103,.10),transparent 60%)"></div>
-  <div style="max-width:1240px;margin:0 auto;padding:84px 32px;position:relative">
-    <div style="display:grid;grid-template-columns:.95fr 1.05fr;gap:52px;align-items:center">
+  <div class="m-sec" style="max-width:1240px;margin:0 auto;padding:84px 32px;position:relative">
+    <div class="m-stack" style="display:grid;grid-template-columns:.95fr 1.05fr;gap:52px;align-items:center">
       <div>
         <div style="display:inline-flex;align-items:center;gap:9px;font-family:'Montserrat',sans-serif;font-weight:600;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:#F41067"><span style="width:8px;height:8px;border-radius:50%;background:#F41067;display:inline-block"></span>MINDS · Grades 6–12 · Since 2022</div>
-        <h2 style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:41.6px;line-height:1.03;margin:16px 0 0;color:#36444E">Engineered for<br>the <em style="font-style:italic;color:#F41067">top</em>.</h2>
+        <h2 class="m-h1" style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:41.6px;line-height:1.03;margin:16px 0 0;color:#36444E">Engineered for<br>the <em style="font-style:italic;color:#F41067">top</em>.</h2>
         <p style="max-width:500px;font-size:17px;line-height:1.64;color:#4A5560;margin:20px 0 0">MINDS is a residential CBSE programme for Grades 6 to 12 on the Indus campus, equipped with the latest amenities and built to bridge school with national competitive exams.</p>
         <p style="max-width:500px;font-size:17px;line-height:1.64;color:#4A5560;margin:16px 0 0">Operating on a philosophy of "differentiated schooling," MINDS groups students by learning capacity and problem-solving speed rather than a rigid uniform standard — prioritising deep conceptual logic, analytical thinking and multi-disciplinary application over memorisation.</p>
         <p style="max-width:500px;font-size:17px;line-height:1.64;color:#4A5560;margin:16px 0 0">With IIT coaching delivered by Aakash, the track is recognised across Rayalaseema for city-topping scores and placements into IITs and NITs.</p>
@@ -121,7 +122,7 @@
         <div>
           <div style="font-size:12px;color:#6B7780">Supporting facts to be added here</div>
         </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px">
+        <div class="m-cards" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px">
           <sc-for list="{{ mindsPrograms }}" as="p" hint-placeholder-count="6">
             <div data-reveal style="opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease;background:#FFFFFF;border:1px solid rgba(54,68,78,.12);border-radius:14px;padding:20px 20px">
               <div style="width:36px;height:3px;background:#F41067;border-radius:2px"></div>
@@ -146,12 +147,12 @@
   </div>
 </section>
 
-<section style="max-width:1240px;margin:0 auto;padding:78px 32px">
+<section class="m-sec" style="max-width:1240px;margin:0 auto;padding:78px 32px">
   <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;margin-bottom:26px">
     <h2 style="font-family:'Poppins',sans-serif;font-weight:600;font-size:32px;margin:0">Campus gallery</h2>
     <span style="font-family:'Poppins',sans-serif;font-weight:500;font-size:12px;color:#971A14;letter-spacing:.04em">photos coming soon</span>
   </div>
-  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
+  <div class="m-two" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
     <div style="grid-column:span 2;aspect-ratio:16/10;border-radius:12px;background:repeating-linear-gradient(45deg,#f1e6e4 0 14px,#eaddd9 14px 28px);border:1px solid rgba(38,32,29,.08)"></div>
     <div style="aspect-ratio:1;border-radius:12px;background:repeating-linear-gradient(45deg,#f1e6e4 0 12px,#eaddd9 12px 24px);border:1px solid rgba(38,32,29,.08)"></div>
     <div style="aspect-ratio:1;border-radius:12px;background:repeating-linear-gradient(45deg,#f1e6e4 0 12px,#eaddd9 12px 24px);border:1px solid rgba(38,32,29,.08)"></div>
@@ -162,13 +163,13 @@
 </section>
 
 <section id="admissions" style="background:#7A1410;color:#fff">
-  <div style="max-width:1240px;margin:0 auto;padding:80px 32px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center">
+  <div class="m-stack m-sec" style="max-width:1240px;margin:0 auto;padding:80px 32px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center">
     <div>
       <div style="font-family:'Poppins',sans-serif;font-weight:500;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#ffb59a">Admissions 2026–27</div>
-      <h2 style="font-family:'Poppins',sans-serif;font-weight:600;font-size:35.2px;line-height:1.05;margin:14px 0 0">Join Montessori Indus.</h2>
+      <h2 class="m-h2" style="font-family:'Poppins',sans-serif;font-weight:600;font-size:35.2px;line-height:1.05;margin:14px 0 0">Join Montessori Indus.</h2>
       <p style="font-size:16px;line-height:1.62;color:#e6cfc6;margin:18px 0 0;max-width:430px">Boarding admissions are open from kindergarten to Grade 10 at Montessori Indus and Grades 6–12 at MINDS. Share your details and our team will guide you through the entrance assessment and enrolment.</p>
     </div>
-    <div style="background:#fff;color:#333333;border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:28px">
+    <div class="m-form" style="background:#fff;color:#333333;border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:28px">
       <div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:17.6px;margin-bottom:16px">Enquire now</div>
       <div style="display:flex;flex-direction:column;gap:12px">
         <input value="{{ form.name }}" onInput="{{ onName }}" placeholder="Parent / student name" style="width:100%;padding:13px 15px;border:1px solid rgba(38,32,29,.18);border-radius:10px;font-family:inherit;font-size:14.5px;background:#fff;color:#333333;outline:none">
@@ -245,7 +246,7 @@ class Component extends DCLogic {
       ],
       form: this.state.form,
       onName: set("name"), onPhone: set("phone"), onGrade: set("grade"),
-      submitLabel: ({ sending: "Sending…", sent: "✓ Enquiry sent — we'll be in touch", invalid: "Please add a name and a 10-digit phone number", error: "Couldn't send — please try again or call us" })[this.state.sendState] || "Send enquiry",
+      submitLabel: ({ sending: "Sending…", sent: "✓ Enquiry sent — we'll be in touch", invalid: "Please add a name and a 10-digit phone number", error: "Couldn't send — please try again" })[this.state.sendState] || "Send enquiry",
       submit: async () => {
         const f = this.state.form, st = this.state.sendState;
         if (st === "sending") return;
