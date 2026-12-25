@@ -279,38 +279,45 @@ window.addEventListener("load", function () { window.kneArrow(); });
     .nav-row{height:64px}
     .brand-logo{--lift:-69px;height:38px}
     html.nav-solid .brand-logo{--lift:-82px;height:32px;transform:translateY(1px)}
-    /* phones + tablets: the tabs stay in the header; the arrow beside "Our Schools" opens a list of the schools */
-    .menu .nl{margin-right:28px}
-    .menu .nl[data-sec="schools"]{margin-right:0}
-    .drop-btn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:44px;margin-right:14px;padding:0;border:0;background:transparent;color:#16294d;cursor:pointer;border-radius:var(--radius-sm)}
-    .drop-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease}
+    /* phones + tablets: a pill names the section on screen and opens the list; Contact stays its own button */
+    .menu{gap:10px}
+    .menu .nl{display:none}
+    .drop-btn{display:inline-flex;align-items:center;justify-content:space-between;gap:8px;min-width:146px;height:40px;padding:0 14px 0 18px;border:1.5px solid rgba(22,41,77,.22);background:#fff;color:#16294d;font-family:inherit;font-size:15px;font-weight:600;line-height:1;white-space:nowrap;cursor:pointer;border-radius:var(--radius-pill)}
+    .drop-btn[aria-expanded="true"]{border-color:#16294d}
+    .drop-btn svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease}
     .drop-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+    .now span{display:none}
+    html:not([data-now]):not([data-active="contact"]) .now .n-top,
+    html[data-now="top"]:not([data-active="contact"]) .now .n-top,
+    html[data-now="about"]:not([data-active="contact"]) .now .n-about,
+    html[data-now="schools"]:not([data-active="contact"]) .now .n-schools,
+    html[data-now="partners"]:not([data-active="contact"]) .now .n-partners,
+    html[data-active="contact"] .now .n-menu{display:inline}
+    html[data-active="contact"] .menu .nav-cta{background:#16294d;color:#fff}
+    .menu .nav-cta .nl-line{display:none}
     .school-drop{display:block;position:absolute;top:calc(100% + 4px);right:20px;width:min(320px,calc(100vw - 40px));padding:6px;background:#fff;border:1px solid var(--card-border);border-radius:var(--radius-md);box-shadow:0 14px 34px rgba(22,41,77,.16);animation:dropIn .2s ease-out both}
     .school-drop a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:8px 14px;border-radius:10px;color:#16294d;font-size:15px;font-weight:500;line-height:1.3}
     .school-drop a + a{border-top:1px solid rgba(38,32,29,.08);border-radius:0 0 10px 10px}
     .school-drop a:active{background:#faf5f1}
+    .school-drop a.sd-sub{min-height:44px;padding-left:30px;font-size:14.5px;font-weight:400}
     .sd-arr{color:#e8541b}
     @keyframes dropIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
   }
   @media (max-width:640px){
     .nav-row{gap:10px}
     .brand-logo,html.nav-solid .brand-logo{height:32px}
-    .menu .nl{font-size:14.5px;margin-right:14px;white-space:nowrap;padding:12px 0}
-    .menu .nl-line{bottom:3px}
-    .drop-btn{width:30px;margin-right:6px}
-    .drop-btn svg{width:16px;height:16px}
-    .menu .nav-cta{height:36px;padding:0 13px;font-size:14px}
+    .menu{gap:8px}
+    .drop-btn{height:38px;min-width:138px;padding:0 12px 0 16px;font-size:14.5px}
+    .menu .nav-cta{height:38px;padding:0 14px;font-size:14px}
     .menu .cta-arr{display:none}
     .menu .cta-t{transform:none}
   }
-  @media (max-width:409px){.brand-logo,html.nav-solid .brand-logo{height:30px}.menu .nl{font-size:14px;margin-right:12px}.drop-btn{width:28px;margin-right:4px}.menu .nav-cta{padding:0 12px;font-size:13.5px}}
   @media (max-width:374px){
     .brand-logo,html.nav-solid .brand-logo{height:27px}
-    .menu .nl{font-size:13.5px;margin-right:10px}
-    .drop-btn{width:26px;margin-right:4px}
-    .menu .nav-cta{padding:0 10px;font-size:13px}
+    .drop-btn{min-width:128px;padding:0 10px 0 13px;font-size:14px}
+    .menu .nav-cta{padding:0 12px;font-size:13.5px}
   }
-  @media (max-width:339px){.brand-logo,html.nav-solid .brand-logo{height:23px}.menu .nl{font-size:12.5px;margin-right:8px}.drop-btn{width:22px}.nav-row{gap:6px}}
+  @media (max-width:339px){.brand-logo,html.nav-solid .brand-logo{height:24px}.nav-row,.menu{gap:6px}}
   @media (prefers-reduced-motion:reduce){
     .nav,.nav *{transition:none!important;animation:none!important}
   }
@@ -773,15 +780,19 @@ window.addEventListener("load", function () { window.kneArrow(); });
     <div class="menu">
       <a href="#about" class="nl" data-sec="about"><span>Our Story</span><svg class="nl-line" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M2 5C18 3 34 6 52 4S84 3 98 5"/></svg></a>
       <a href="#schools" class="nl" data-sec="schools"><span>Our Schools</span><svg class="nl-line" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M2 5C18 3 34 6 52 4S84 3 98 5"/></svg></a>
-      <button type="button" class="drop-btn" onClick="{{ toggleMenu }}" aria-label="{{ dropLabel }}" aria-expanded="{{ menuOpenStr }}" aria-controls="school-drop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button>
+      <button type="button" class="drop-btn" onClick="{{ toggleMenu }}" aria-expanded="{{ menuOpenStr }}" aria-controls="school-drop"><span class="now"><span class="n-top">Home</span><span class="n-about">Our Story</span><span class="n-schools">Our Schools</span><span class="n-partners">Our Partners</span><span class="n-menu">Menu</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button>
       <a href="#contact" class="nav-cta"><span class="cta-t">Contact<svg class="nl-line" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M2 5C18 3 34 6 52 4S84 3 98 5"/></svg></span><span class="cta-arr" aria-hidden="true">→</span></a>
     </div>
   </nav>
   <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
     <div class="school-drop" id="school-drop">
+      <a href="#top" onClick="{{ closeMenu }}"><span>Home</span></a>
+      <a href="#about" onClick="{{ closeMenu }}"><span>Our Story</span></a>
+      <a href="#schools" onClick="{{ closeMenu }}"><span>Our Schools</span></a>
       <sc-for list="{{ schools }}" as="s" hint-placeholder-count="3">
-        <a href="{{ s.url }}" onClick="{{ closeMenu }}"><span>{{ s.name }}</span><span class="sd-arr" aria-hidden="true">→</span></a>
+        <a class="sd-sub" href="{{ s.url }}" onClick="{{ closeMenu }}"><span>{{ s.name }}</span><span class="sd-arr" aria-hidden="true">→</span></a>
       </sc-for>
+      <a href="#partners" onClick="{{ closeMenu }}"><span>Our Partners</span></a>
     </div>
   </sc-if>
 </header>
@@ -1126,6 +1137,7 @@ class Component extends DCLogic {
         if (!e.isIntersecting) return;
         const id = e.target.id || "";
         if (id === "contact" && this._revealOn && this._revealOn()) return;   /* pinned under the sheet: initReveal decides when it counts */
+        if (id && id !== "contact") root.setAttribute("data-now", id === "journey" ? "about" : id);   /* names the section in the phone header pill */
         if (navFor[id]) root.setAttribute("data-active", navFor[id]); else root.removeAttribute("data-active");
         const hash = id && id !== "top" ? "#" + id : "";
         if (location.hash !== hash) history.replaceState(null, "", location.pathname + location.search + hash);
@@ -1133,7 +1145,7 @@ class Component extends DCLogic {
     }, { rootMargin: "-45% 0px -50% 0px" });
     document.querySelectorAll("section").forEach((el) => { if (!el.parentElement.closest("section")) secIO.observe(el); });
     this._secIO = secIO;
-    /* the schools dropdown closes on a tap elsewhere or when the page scrolls */
+    /* the header dropdown closes on a tap elsewhere or when the page scrolls */
     this._onAway = (e) => { if (this.state.menuOpen && !(e.target.closest && e.target.closest(".drop-btn,.school-drop"))) this.setMenu(false); };
     document.addEventListener("click", this._onAway);
     this._onDropScroll = () => { if (this.state.menuOpen) this.setMenu(false); };
@@ -1732,7 +1744,6 @@ class Component extends DCLogic {
       navRef: (el) => { this._navEl = el; },
       menuOpen: this.state.menuOpen,
       menuOpenStr: String(this.state.menuOpen),
-      dropLabel: this.state.menuOpen ? "Hide the list of schools" : "Show the list of schools",
       toggleMenu: () => this.setMenu(!this.state.menuOpen),
       closeMenu: () => this.setMenu(false),
       ...this.schoolVals(pick),
