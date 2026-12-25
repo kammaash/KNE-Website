@@ -282,8 +282,10 @@ window.addEventListener("load", function () { window.kneArrow(); });
     /* phones + tablets: a pill names the section on screen and opens the list; Contact stays its own button */
     .menu{gap:10px}
     .menu .nl{display:none}
-    .drop-btn{display:inline-flex;align-items:center;justify-content:space-between;gap:8px;min-width:146px;height:40px;padding:0 14px 0 18px;border:1.5px solid rgba(22,41,77,.22);background:#fff;color:#16294d;font-family:inherit;font-size:15px;font-weight:600;line-height:1;white-space:nowrap;cursor:pointer;border-radius:var(--radius-pill)}
-    .drop-btn[aria-expanded="true"]{border-color:#16294d}
+    .drop-btn{display:inline-flex;align-items:center;justify-content:space-between;gap:8px;min-width:146px;height:40px;padding:0 14px 0 18px;border:1px solid #16294d;background:#16294d;color:#fff;font-family:inherit;font-size:15px;font-weight:600;line-height:1;white-space:nowrap;cursor:pointer;border-radius:var(--radius-pill)}
+    /* same language as the form toggle and card buttons: navy = where you are, thin outline = the other choice */
+    .menu .nav-cta{border:1px solid rgba(38,32,29,.22);background:#fff;color:#26201d}
+    html[data-active="contact"] .drop-btn{background:#fff;color:#26201d;border-color:rgba(38,32,29,.22)}
     .drop-btn svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease}
     .drop-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
     .now span{display:none}
@@ -293,13 +295,20 @@ window.addEventListener("load", function () { window.kneArrow(); });
     html[data-now="schools"]:not([data-active="contact"]) .now .n-schools,
     html[data-now="partners"]:not([data-active="contact"]) .now .n-partners,
     html[data-active="contact"] .now .n-menu{display:inline}
-    html[data-active="contact"] .menu .nav-cta{background:#16294d;color:#fff}
+    html[data-active="contact"] .menu .nav-cta{background:#16294d;border-color:#16294d;color:#fff}
     .menu .nav-cta .nl-line{display:none}
-    .school-drop{display:block;position:absolute;top:calc(100% + 4px);right:20px;width:min(320px,calc(100vw - 40px));padding:6px;background:#fff;border:1px solid var(--card-border);border-radius:var(--radius-md);box-shadow:0 14px 34px rgba(22,41,77,.16);animation:dropIn .2s ease-out both}
-    .school-drop a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:8px 14px;border-radius:10px;color:#16294d;font-size:15px;font-weight:500;line-height:1.3}
-    .school-drop a + a{border-top:1px solid rgba(38,32,29,.08);border-radius:0 0 10px 10px}
-    .school-drop a:active{background:#faf5f1}
-    .school-drop a.sd-sub{min-height:44px;padding-left:30px;font-size:14.5px;font-weight:400}
+    .school-drop{display:block;position:absolute;top:calc(100% + 4px);right:20px;width:min(320px,calc(100vw - 40px));padding:8px 22px 12px;background:#fff;border:1px solid var(--card-border);border-radius:var(--radius-md);box-shadow:0 6px 16px rgba(0,0,0,.07);animation:dropIn .2s ease-out both}
+    .school-drop a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:22px;line-height:1.2;color:#26201d}
+    .school-drop a:not(.sd-sub) + a:not(.sd-sub),.school-drop .sd-sub + a:not(.sd-sub){border-top:1px solid var(--card-border)}
+    .school-drop a:active{color:#e8541b}
+    .school-drop a.sd-sub{min-height:44px;font-family:inherit;font-size:14.5px;font-weight:400;color:#5a504a}
+    .school-drop .sd-sub + a:not(.sd-sub){margin-top:6px}
+    .sd-t{position:relative}
+    .sd-t .nl-line{bottom:-5px}
+    html[data-now="top"]:not([data-active="contact"]) .sd-t[data-t="top"] path,
+    html[data-now="about"]:not([data-active="contact"]) .sd-t[data-t="about"] path,
+    html[data-now="schools"]:not([data-active="contact"]) .sd-t[data-t="schools"] path,
+    html[data-now="partners"]:not([data-active="contact"]) .sd-t[data-t="partners"] path{stroke-dashoffset:0;opacity:1}
     .sd-arr{color:#e8541b}
     @keyframes dropIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
   }
@@ -786,13 +795,13 @@ window.addEventListener("load", function () { window.kneArrow(); });
   </nav>
   <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
     <div class="school-drop" id="school-drop">
-      <a href="#top" onClick="{{ closeMenu }}"><span>Home</span></a>
-      <a href="#about" onClick="{{ closeMenu }}"><span>Our Story</span></a>
-      <a href="#schools" onClick="{{ closeMenu }}"><span>Our Schools</span></a>
+      <a href="#top" onClick="{{ closeMenu }}"><span class="sd-t" data-t="top">Home<svg class="nl-line" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M2 5C18 3 34 6 52 4S84 3 98 5"/></svg></span></a>
+      <a href="#about" onClick="{{ closeMenu }}"><span class="sd-t" data-t="about">Our Story<svg class="nl-line" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M2 5C18 3 34 6 52 4S84 3 98 5"/></svg></span></a>
+      <a href="#schools" onClick="{{ closeMenu }}"><span class="sd-t" data-t="schools">Our Schools<svg class="nl-line" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M2 5C18 3 34 6 52 4S84 3 98 5"/></svg></span></a>
       <sc-for list="{{ schools }}" as="s" hint-placeholder-count="3">
         <a class="sd-sub" href="{{ s.url }}" onClick="{{ closeMenu }}"><span>{{ s.name }}</span><span class="sd-arr" aria-hidden="true">→</span></a>
       </sc-for>
-      <a href="#partners" onClick="{{ closeMenu }}"><span>Our Partners</span></a>
+      <a href="#partners" onClick="{{ closeMenu }}"><span class="sd-t" data-t="partners">Our Partners<svg class="nl-line" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M2 5C18 3 34 6 52 4S84 3 98 5"/></svg></span></a>
     </div>
   </sc-if>
 </header>
